@@ -38,6 +38,10 @@
 		{
 			"Name": "Fab",
 			"Enabled": false
+		},
+		{
+			"Name": "Bridge",
+			"Enabled": false
 		}
 	]
 }
