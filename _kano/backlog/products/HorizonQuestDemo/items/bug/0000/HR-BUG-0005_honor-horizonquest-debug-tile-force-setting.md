@@ -3,7 +3,7 @@ id: HR-BUG-0005
 uid: 019fe4f7-d38f-700c-b105-65389c628e30
 type: Bug
 title: Honor HorizonQuest debug tile force setting
-state: Ready
+state: Review
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -67,7 +67,7 @@ With bForce=false the debug tile does not bypass quest checks; with bForce=true 
 
 # Risks / Dependencies
 
-UMG widget rebuild and click delegates may require a dedicated Slate-capable automation fixture, so this item remains queued outside the current runtime wave.
+Regression depends on a real but renderer-independent UMG rebuild fixture; host/widget lifetime and delegate cleanup must remain explicit. Delivery is stacked on the prior event/force review branch.
 
 # Worklog
 
@@ -78,3 +78,12 @@ UMG widget rebuild and click delegates may require a dedicated Slate-capable aut
 2026-08-09 13:24 [agent=codex] State: Proposed -> Ready: Ready and queued for a separate widget-lifecycle wave; not included in current implementation.
 2026-08-09 13:54 [agent=codex] Relation added: relates HorizonQuestDemo:HR-BUG-0004
 2026-08-09 14:04 [agent=codex] Queued follow-up publication verified: ticket_commit=56054e7f10832d1d6aceee473dde0ead85742bf3; remote_publication=origin/personal/dorgon/horizonquest-event-force-contracts@56054e7f10832d1d6aceee473dde0ead85742bf3; relates=HR-BUG-0004; implementation_commit=none. State remains Ready for a separate UMG lifecycle wave.
+2026-08-09 14:53 [agent=codex] Reactivation Review: no drift. Current source still hardcodes true in the debug-tile click path while bForce remains configurable; HR-BUG-0004 is related but its runtime scope remains separate and in Review. Ready gate and source-changing work-order admission pass. Resume the existing approach with a real UMG rebuild/click regression; stop if the installed UE 5.8 lifecycle cannot provide a stable fixture.
+2026-08-09 14:53 [agent=codex] State: Ready -> InProgress: Starting scoped implementation on personal/dorgon/horizonquest-debug-tile-force: propagate bForce through the debug-tile click handler and add the narrowest UE 5.8 widget-lifecycle regression. Preserve the HR-BUG-0004 boundary, quest semantics, debug UI design, and Build/Base scripts.
+2026-08-09 15:04 [agent=codex] Implementation validation (pre-commit): changed Source/HorizonQuest/Private/Widget/HorizonQuestDebugTileView.cpp and Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp. UE 5.8 HorizonQuestDemoEditor build succeeded. Direct game-mode full automation Plugin.HorizonQuest report: succeeded=17, succeededWithWarnings=0, failed=0, notRun=0; Honors the debug tile force setting=Success with warnings=0 and errors=0. Report=Intermediate/TestReports/HR-BUG-0005-final/index.json. Two independent pre-commit reviews found no actionable issues in lifecycle, regression discrimination, cleanup, or scope.
+2026-08-09 15:05 [agent=codex] Implementation commit created: implementation_commit=cf09d2451e60066adc5724218c56831ab2573f85; implementation_branch=personal/dorgon/horizonquest-debug-tile-force. Remote plugin publication and nested demo gitlink evidence remain pending.
+2026-08-09 15:06 [agent=codex] Updated Ready fields: Risks / Dependencies
+2026-08-09 15:06 [agent=codex] Reactivation clarification: the earlier queued-state wording is superseded by this dedicated widget-lifecycle wave; the stable UMG fixture remains a validation stop condition.
+2026-08-09 15:06 [agent=codex] Remote plugin publication verified: implementation_commit=cf09d2451e60066adc5724218c56831ab2573f85; implementation_branch=personal/dorgon/horizonquest-debug-tile-force; remote_publication=origin/personal/dorgon/horizonquest-debug-tile-force@cf09d2451e60066adc5724218c56831ab2573f85; reachable_from_remote_branch=true; nested_gitlink=HorizonQuestDemo/Plugins/HorizonQuest currently resolves to cf09d2451e60066adc5724218c56831ab2573f85. Demo commit remains pending.
+2026-08-09 15:06 [agent=codex] Do Not Compliance - Task completion: OK - bForce propagation and real UMG rebuild/click regression validated; Parent alignment: WARN - no parent documented; Non-Goals checked: OK - HR-BUG-0004 runtime scope, quest semantics, debug UI design, and Build/Base remain unchanged; Validation evidence: UE 5.8 Editor build succeeded and Plugin.HorizonQuest succeeded=17, warnings=0, failed=0, notRun=0; Limitations: stacked review branch. Blocked convergence: branch=personal/dorgon/horizonquest-debug-tile-force; reason=stacked review branch is not merged into plugin release_5.8.0, demo main, or outer Horizon main gitlink; next=maintainer review, linear target convergence, then an isolated outer gitlink update; blocker=maintainer review plus outer main ahead 30/behind 4 with five unrelated dirty gitlinks and _worktrees/.
+2026-08-09 15:06 [agent=codex] State: InProgress -> Review: Implementation, widget regression, independent review, plugin commit, and remote publication are complete; retaining Review pending target-branch and outer-gitlink convergence.

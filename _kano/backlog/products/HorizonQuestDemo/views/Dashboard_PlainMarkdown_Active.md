@@ -15,6 +15,7 @@ Agent: codex
 - [HR-BUG-0002 Fail closed when quest acceptance inputs are null [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0002_fail-closed-when-quest-acceptance-inputs-are-null.md)
 - [HR-BUG-0003 Preserve HorizonQuest state transition and native completion events [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0003_preserve-horizonquest-state-transition-and-native.md)
 - [HR-BUG-0004 Propagate HorizonQuest force and completion outcome parameters [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0004_propagate-horizonquest-force-and-completion-outcom.md)
+- [HR-BUG-0005 Honor HorizonQuest debug tile force setting [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0005_honor-horizonquest-debug-tile-force-setting.md)
 
 ### Issue
 
