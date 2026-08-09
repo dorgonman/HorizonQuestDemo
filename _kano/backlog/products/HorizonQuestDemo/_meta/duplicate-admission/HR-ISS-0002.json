@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-ISS-0002",
+  "item_uid": "019fe4b8-83f5-7002-8c75-a02743874419",
+  "recorded_at": "2026-08-09T04:12:05Z",
+  "search_query": "release package internal .kano metadata GenericGraph license",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching product item was found by exact Markdown search; native FTS was unavailable because the product chunks DB is absent."
+}

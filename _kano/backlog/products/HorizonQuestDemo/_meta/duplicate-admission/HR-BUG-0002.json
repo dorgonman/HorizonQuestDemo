@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-BUG-0002",
+  "item_uid": "019fe4b8-7a94-7000-8b18-4a21c3b47ba3",
+  "recorded_at": "2026-08-09T04:12:03Z",
+  "search_query": "IsQuestAcceptable null QuestGraph fail closed",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching product item was found by exact Markdown search; native FTS was unavailable because the product chunks DB is absent."
+}

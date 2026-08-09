@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-ISS-0001",
+  "item_uid": "019fe4b8-7f80-7005-9e18-5ef79f9d5774",
+  "recorded_at": "2026-08-09T04:12:04Z",
+  "search_query": "Android signing credentials SecurityToken DefaultEngine.ini",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching product item was found by exact Markdown search; native FTS was unavailable because the product chunks DB is absent."
+}
