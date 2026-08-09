@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-BUG-0006",
+  "item_uid": "019fe58f-739d-7008-a024-5dddc14473f2",
+  "recorded_at": "2026-08-09T08:06:51Z",
+  "search_query": "HorizonQuestFlag ItemCacheMap archive deserialization stale cache",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": ["HR-TSK-0004","HR-TSK-0005","HR-BUG-0001","HR-ISS-0002"],
+  "candidates_read": ["HR-TSK-0004","HR-TSK-0005","HR-BUG-0001","HR-ISS-0002"],
+  "decision": "create",
+  "override_requested": true,
+  "rationale": "No existing item covers stale runtime lookup cache after flag archive deserialization; lexical archive matches concern stale planning, excluded archive scope, or release-package contents. Native FTS was unavailable because the product chunks DB is absent."
+}
