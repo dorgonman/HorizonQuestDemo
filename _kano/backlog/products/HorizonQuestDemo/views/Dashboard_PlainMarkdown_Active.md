@@ -1,23 +1,23 @@
-# InProgress Work
+# Active Work
 
 Source: items
 Agent: codex
 
-## InProgress
+## Active
 
 ### Task
 
-- [HR-TSK-0005 Resolve intent drift from HR-TSK-0004 [Intent: implementation]](../items/task/0000/HR-TSK-0005_resolve-intent-drift-from-hr-tsk-0004.md)
+- [HR-TSK-0005 Resolve intent drift from HR-TSK-0004 [State: Review | Intent: implementation]](../items/task/0000/HR-TSK-0005_resolve-intent-drift-from-hr-tsk-0004.md)
 
 ### Bug
 
-- [HR-BUG-0001 Fix valid HorizonQuest flag trigger overlaps [Intent: implementation]](../items/bug/0000/HR-BUG-0001_fix-valid-horizonquest-flag-trigger-overlaps.md)
-- [HR-BUG-0002 Fail closed when quest acceptance inputs are null [Intent: implementation]](../items/bug/0000/HR-BUG-0002_fail-closed-when-quest-acceptance-inputs-are-null.md)
-- [HR-BUG-0003 Preserve HorizonQuest state transition and native completion events [Intent: implementation]](../items/bug/0000/HR-BUG-0003_preserve-horizonquest-state-transition-and-native.md)
-- [HR-BUG-0004 Propagate HorizonQuest force and completion outcome parameters [Intent: implementation]](../items/bug/0000/HR-BUG-0004_propagate-horizonquest-force-and-completion-outcom.md)
+- [HR-BUG-0001 Fix valid HorizonQuest flag trigger overlaps [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0001_fix-valid-horizonquest-flag-trigger-overlaps.md)
+- [HR-BUG-0002 Fail closed when quest acceptance inputs are null [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0002_fail-closed-when-quest-acceptance-inputs-are-null.md)
+- [HR-BUG-0003 Preserve HorizonQuest state transition and native completion events [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0003_preserve-horizonquest-state-transition-and-native.md)
+- [HR-BUG-0004 Propagate HorizonQuest force and completion outcome parameters [State: Review | Intent: implementation]](../items/bug/0000/HR-BUG-0004_propagate-horizonquest-force-and-completion-outcom.md)
 
 ### Issue
 
-- [HR-ISS-0001 Audit tracked Android signing credential exposure [Intent: implementation]](../items/issue/0000/HR-ISS-0001_audit-tracked-android-signing-credential-exposure.md)
-- [HR-ISS-0002 Remove internal metadata and correct release package license [Intent: implementation]](../items/issue/0000/HR-ISS-0002_remove-internal-metadata-and-correct-release-packa.md)
+- [HR-ISS-0001 Audit tracked Android signing credential exposure [State: Blocked | Intent: implementation]](../items/issue/0000/HR-ISS-0001_audit-tracked-android-signing-credential-exposure.md)
+- [HR-ISS-0002 Remove internal metadata and correct release package license [State: Blocked | Intent: implementation]](../items/issue/0000/HR-ISS-0002_remove-internal-metadata-and-correct-release-packa.md)
 
