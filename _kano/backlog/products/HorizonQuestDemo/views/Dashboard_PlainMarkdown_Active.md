@@ -13,6 +13,8 @@ Agent: codex
 
 - [HR-BUG-0001 Fix valid HorizonQuest flag trigger overlaps [Intent: implementation]](../items/bug/0000/HR-BUG-0001_fix-valid-horizonquest-flag-trigger-overlaps.md)
 - [HR-BUG-0002 Fail closed when quest acceptance inputs are null [Intent: implementation]](../items/bug/0000/HR-BUG-0002_fail-closed-when-quest-acceptance-inputs-are-null.md)
+- [HR-BUG-0003 Preserve HorizonQuest state transition and native completion events [Intent: implementation]](../items/bug/0000/HR-BUG-0003_preserve-horizonquest-state-transition-and-native.md)
+- [HR-BUG-0004 Propagate HorizonQuest force and completion outcome parameters [Intent: implementation]](../items/bug/0000/HR-BUG-0004_propagate-horizonquest-force-and-completion-outcom.md)
 
 ### Issue
 

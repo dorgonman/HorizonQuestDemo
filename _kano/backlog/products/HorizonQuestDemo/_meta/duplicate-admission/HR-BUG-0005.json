@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-BUG-0005",
+  "item_uid": "019fe4f7-d38f-700c-b105-65389c628e30",
+  "recorded_at": "2026-08-09T05:21:14Z",
+  "search_query": "HorizonQuestDebugTileView bForce TriggerQuest hardcoded true",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching product item was found by exact Markdown search; native FTS is unavailable because the product chunks DB is absent."
+}

@@ -1,0 +1,83 @@
+---
+id: HR-BUG-0003
+uid: 019fe4f7-d20f-7006-94ed-a3d3a7717069
+type: Bug
+title: Preserve HorizonQuest state transition and native completion events
+state: Review
+priority: P2
+parent: ~
+duplicate_of: ~
+owner: ~
+area: general
+iteration: backlog
+work_intent: implementation
+execution_mode: ~
+result_contract: ~
+evidence_requirement: ~
+follow_up_policy: ~
+no_go_or_defer_policy: ~
+intent.author: ~
+intent.source: ~
+intent.owner: ~
+intent.rationale: ~
+intent.reviewers:
+  []
+intent.provenance_refs:
+  []
+intent.conflicts_with:
+  []
+intent.supersedes:
+  []
+created: 2026-08-09
+updated: 2026-08-09
+external:
+  {}
+links:
+  relates:
+    []
+  blocks:
+    []
+  blocked_by:
+    []
+decisions:
+  []
+tags:
+  []
+---
+
+# Context
+
+UHorizonQuestManagerComponent overwrites QuestState before broadcasting its previous/current payload, and CompleteQuest broadcasts only the dynamic completion delegate even though native subscribers are registered.
+
+# Goal
+
+Deliver truthful quest state transition payloads and notify native completion subscribers exactly when the paired dynamic event fires.
+
+# Non-Goals / Do Not
+
+Do not rename delegate APIs, change replication semantics, alter quest progression rules, or modify Build/Base scripts.
+
+# Approach
+
+Snapshot the previous state before mutation, pair the native completion broadcast with the existing dynamic broadcast, and add a map-fixture regression that binds and removes native delegate handles.
+
+# Acceptance Criteria
+
+MQ001 acceptance reports Init to InProgress; successful completion reports InProgress to Success; native completion fires exactly once with MQ001, its completion context, and success=true; scoped and full HorizonQuest automation plus HorizonQuestDemoEditor build pass.
+
+# Risks / Dependencies
+
+Delegate handles must be removed to avoid cross-test callbacks; the regression depends on the existing demo map and quest contexts; delivery is stacked on the prior runtime-hardening review branch.
+
+# Worklog
+
+2026-08-09 13:21 [agent=codex] Created item; Duplicate admission: query=HorizonQuest previous current state native completion delegate broadcast; scope=HorizonQuestDemo; candidates=none; read=none; decision=create; override=false; rationale=No matching product item was found by exact Markdown search; native FTS is unavailable because the product chunks DB is absent.
+2026-08-09 13:22 [agent=codex] Updated Ready fields: Context, Goal, Non-Goals / Do Not, Approach, Acceptance Criteria, Risks / Dependencies
+2026-08-09 13:24 [agent=codex] Bug origin: last_good=none, first_bad=600a318999032403c56d587fc014a2bba607e49c, suspect=600a318999032403c56d587fc014a2bba607e49c (reason: the manager implementation introduced overwritten previous-state arguments and a native completion delegate/subscriber without a matching broadcast), evidence=git blame/git log -S/git show.
+2026-08-09 13:24 [agent=codex] Intent Preflight - Active item: HR-BUG-0003; intent stack: active Bug only, no parent documented; inherited intent: preserve existing public delegate semantics; local goal: correct event payload and native completion delivery; Do Not: no API rename, replication change, progression change, or Build/Base edit; approach: two manager call-site fixes plus one delegate regression; stop conditions: fixture cannot isolate callbacks or existing behavior conflicts with named delegate contract.
+2026-08-09 13:24 [agent=codex] State: Proposed -> InProgress: Starting scoped event-contract fixes and native delegate regression coverage.
+2026-08-09 13:37 [agent=codex] Implementation validation (pre-commit): changed Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp and Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp. git diff --check passed. UE 5.8 HorizonQuestDemoEditor build succeeded. Direct game-mode automation Plugin.HorizonQuest report: succeeded=14, failed=0, notRun=0; Dispatches accurate native quest events completed with Success. Report=Intermediate/TestReports/HR-BUG-0003/index.json.
+2026-08-09 13:40 [agent=codex] Implementation commit created: implementation_commit=4ca88ff40efae2ccf74029fd0611a689d411493e; implementation_branch=personal/dorgon/horizonquest-event-force-contracts. Remote publication and nested demo gitlink evidence remain pending until both current-wave Bugs are validated.
+2026-08-09 13:58 [agent=codex] Remote plugin publication verified: implementation_commit=4ca88ff40efae2ccf74029fd0611a689d411493e; implementation_branch=personal/dorgon/horizonquest-event-force-contracts; remote_publication=origin/personal/dorgon/horizonquest-event-force-contracts@de64c7d26866d1a367f40454afa1c1d8b1d43704; reachable_from_remote_branch=true; nested_gitlink=HorizonQuestDemo/Plugins/HorizonQuest currently resolves to de64c7d26866d1a367f40454afa1c1d8b1d43704. Demo commit remains pending.
+2026-08-09 13:58 [agent=codex] Do Not Compliance - Task completion: OK - event payload and native completion regressions validated; Parent alignment: WARN - no parent documented; Non-Goals checked: OK - no API rename, replication/progression change, or Build/Base edit; Intent amendments resolved: OK - none; Validation evidence: UE 5.8 Editor build plus Plugin.HorizonQuest 14/14 at HR-BUG-0003 and final 16/16 full-wave suite; Limitations: stacked review branch. Blocked convergence: branch=personal/dorgon/horizonquest-event-force-contracts; reason=not merged into plugin release_5.8.0, demo main, or outer workspace gitlink; next=maintainer review and target-branch convergence; blocker=maintainer review.
+2026-08-09 13:58 [agent=codex] State: InProgress -> Review: Implementation, runtime validation, code review, and plugin branch publication are complete; keeping Review pending target-branch and outer gitlink convergence.
