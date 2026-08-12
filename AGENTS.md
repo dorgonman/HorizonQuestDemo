@@ -1,6 +1,6 @@
 # AGENTS.md — HorizonQuestDemo
 
-Unreal Engine 5.7 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.8 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 
@@ -31,14 +31,17 @@ Run from Git Bash on Windows unless noted otherwise.
 ./Build/Script/win64/editor/test.sh
 ```
 
-**Run single automation test:**
+The wrapper selects the required `full` semantic suite by default. To select it explicitly:
 ```sh
-export EXTRA_PARAMETERS='-ExecCmds="Automation RunTests Plugin.HorizonQuest; Quit"'
-AUTOMATION_TEST_FILTER='Plugin.HorizonQuest' ./Build/Script/win64/editor/test.sh
+KANOBUILD_GAUNTLET_TEST_SUITE=full ./Build/Script/win64/editor/test.sh
 ```
 
-Available tests (from `Plugins/HorizonQuest/Source/HorizonQuest/`):
+Raw positional routing arguments are unsupported. Define named suites in
+`.kano/kano_cpp_test_config.toml`; the shared router owns the final Automation command.
+
+Available tests (from `Plugins/HorizonQuest/Source/`):
 - `Plugin.HorizonQuest`
+- `Plugin.HorizonQuestFlag` (included by the full prefix)
 
 ## Code Style & Conventions
 

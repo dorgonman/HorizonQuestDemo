@@ -2,6 +2,11 @@
 # HorizonQuestDemo - Win64 editor gauntlet test runner
 set -euo pipefail
 
+if [[ "$#" -ne 0 ]]; then
+    printf 'HorizonQuestDemo test wrapper does not accept positional arguments; set KANOBUILD_GAUNTLET_TEST_SUITE instead.\n' >&2
+    exit 64
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "${SCRIPT_DIR}/../../../../Build/Base/Script/common.sh"
 
@@ -11,8 +16,10 @@ TARGET_CONFIGURATION="${TARGET_CONFIGURATION:-Development}"
 KANOBUILD_GAUNTLET_BUILD_KIND="${KANOBUILD_GAUNTLET_BUILD_KIND:-Editor}"
 KANOBUILD_GAUNTLET_TEST_BUILD_PATH="${KANOBUILD_GAUNTLET_TEST_BUILD_PATH:--build=editor}"
 KANOBUILD_GAUNTLET_ENABLE_COVERAGE="${KANOBUILD_GAUNTLET_ENABLE_COVERAGE:-true}"
+KANOBUILD_GAUNTLET_TEST_SUITE="${KANOBUILD_GAUNTLET_TEST_SUITE:-full}"
 
 export HOST_PLATFORM TARGET_PLATFORM TARGET_CONFIGURATION
 export KANOBUILD_GAUNTLET_BUILD_KIND KANOBUILD_GAUNTLET_TEST_BUILD_PATH KANOBUILD_GAUNTLET_ENABLE_COVERAGE
+export KANOBUILD_GAUNTLET_TEST_SUITE
 
-build_run_gauntlet_test "$@"
+build_run_gauntlet_test

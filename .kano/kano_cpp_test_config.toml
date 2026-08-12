@@ -1,0 +1,10 @@
+coverage.modules = ["*HorizonQuest*.dll"]
+
+[test.suites]
+full = "Plugin.HorizonQuest"
+
+[test.required]
+full = "HorizonQuest runtime and flag regressions are required."
+
+[test.timeout_seconds]
+full = 300
