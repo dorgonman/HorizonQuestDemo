@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-12
-updated: 2026-08-12
+updated: 2026-08-13
 external:
   owner_source: explicit
 links:
@@ -105,3 +105,4 @@ The recorded Build/Base pin cannot execute the new semantic contract, and review
 2026-08-12 19:57 [agent=codex] Do Not Compliance Report: PASS. No plugin/runtime/test source changed; no fake smoke lane was added; Build/Base source and recorded gitlink stayed unchanged; no sibling or outer gitlink changed; all HorizonQuest UAT runs were serialized except one externally restarted Dialogue race, where only the owned Quest process tree was stopped and the invalid run was discarded; no Jenkins/release flow changed; preserved ZIP, horizon_ci_scripts/, and ue_ci_scripts/ remain untouched. The installed UE canary used only an isolated junction that was removed by guarded cleanup. Unrelated HorizonRPG source-editor PID 85932 was read-only audited and excluded from HR evidence.
 2026-08-12 19:59 [agent=codex] Updated Ready fields: Context, Goal, Intent Amendments
 2026-08-12 20:03 [agent=codex] Implementation commit: bb9dfc772488f94b3050d71c73947c2a8c2b4282 on personal/dorgon/horizonquest-gauntlet-routing. KOG exact-path commit included only the eight authorized product/backlog paths and preserved Plugins/release_5.8.0_99_HorizonQuest.zip, horizon_ci_scripts/, and ue_ci_scripts/. Push status: not attempted because origin is a private Azure DevOps remote and explicit external-write authorization is required; the shared prerequisite commit 9d2e84d is likewise local-only.
+2026-08-13 01:08 [agent=codex] Remote publication evidence: implementation_commit=bb9dfc772488f94b3050d71c73947c2a8c2b4282 and evidence_commit=a8405522030fa99076b650869f49a02c342a1305 are published at origin/personal/dorgon/horizonquest-gauntlet-routing; KOG push completed successfully on 2026-08-13. Shared prerequisite 9d2e84dbd0168fc0692a3c80a8264974b1caa042 is published at origin/personal/dorgon/hup-bug-0018-windows-argv. Blocked convergence remains: HorizonQuest origin/main=4aa07b65d1d52e966a8d3d9b4ea204c1df554bd2 does not contain the adoption branch or shared 9d2e84d, and its recorded Build/Base pin is c32da341e73d235776950c8e496a7ee7d5d11ea9. Next: shared review/main integration, then a fresh current-main product convergence branch pinned to the integrated shared SHA and an authoritative wrapper canary.
