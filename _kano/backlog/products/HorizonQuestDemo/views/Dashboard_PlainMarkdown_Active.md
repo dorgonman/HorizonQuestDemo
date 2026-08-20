@@ -8,7 +8,6 @@ Agent: codex
 ### Task
 
 - [HR-TSK-0005 Resolve intent drift from HR-TSK-0004 [State: Review | Intent: implementation]](../items/task/0000/HR-TSK-0005_resolve-intent-drift-from-hr-tsk-0004.md)
-- [HR-TSK-0007 Separate HorizonQuest provider startup allowance from the 300-second automation budget [State: Review | Intent: implementation]](../items/task/0000/HR-TSK-0007_separate-horizonquest-provider-startup-allowance-f.md)
 
 ### Bug
 
