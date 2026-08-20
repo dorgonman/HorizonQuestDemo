@@ -3,7 +3,7 @@ id: HR-TSK-0006
 uid: 019ff562-f885-7001-80be-fae5f1bdbc49
 type: Task
 title: Adopt fail-closed Gauntlet suite routing in HorizonQuestDemo
-state: Review
+state: InProgress
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-12
-updated: 2026-08-13
+updated: 2026-08-20
 external:
   owner_source: explicit
 links:
@@ -106,3 +106,4 @@ The recorded Build/Base pin cannot execute the new semantic contract, and review
 2026-08-12 19:59 [agent=codex] Updated Ready fields: Context, Goal, Intent Amendments
 2026-08-12 20:03 [agent=codex] Implementation commit: bb9dfc772488f94b3050d71c73947c2a8c2b4282 on personal/dorgon/horizonquest-gauntlet-routing. KOG exact-path commit included only the eight authorized product/backlog paths and preserved Plugins/release_5.8.0_99_HorizonQuest.zip, horizon_ci_scripts/, and ue_ci_scripts/. Push status: not attempted because origin is a private Azure DevOps remote and explicit external-write authorization is required; the shared prerequisite commit 9d2e84d is likewise local-only.
 2026-08-13 01:08 [agent=codex] Remote publication evidence: implementation_commit=bb9dfc772488f94b3050d71c73947c2a8c2b4282 and evidence_commit=a8405522030fa99076b650869f49a02c342a1305 are published at origin/personal/dorgon/horizonquest-gauntlet-routing; KOG push completed successfully on 2026-08-13. Shared prerequisite 9d2e84dbd0168fc0692a3c80a8264974b1caa042 is published at origin/personal/dorgon/hup-bug-0018-windows-argv. Blocked convergence remains: HorizonQuest origin/main=4aa07b65d1d52e966a8d3d9b4ea204c1df554bd2 does not contain the adoption branch or shared 9d2e84d, and its recorded Build/Base pin is c32da341e73d235776950c8e496a7ee7d5d11ea9. Next: shared review/main integration, then a fresh current-main product convergence branch pinned to the integrated shared SHA and an authoritative wrapper canary.
+2026-08-20 13:11 [agent=codex] State: Review -> InProgress: Reactivation review: refresh and continue. Shared Build/Base main now contains the validated routing, startup telemetry, and coverage-usability chain at 616d788f753ef97044146440a7983e13def743cb. Resume only the fresh-current-main product replay, coordinated Build/Base gitlink update, focused contract/build, and one serialized installed UE 5.8 default-wrapper canary. Preserve plugin gitlink b73f28a and the archive/CI-script paths; stop on any concurrent UAT, route duplication, non-18/18 result, failed required evidence, or unusable HorizonQuest native coverage. [Ready gate validated]

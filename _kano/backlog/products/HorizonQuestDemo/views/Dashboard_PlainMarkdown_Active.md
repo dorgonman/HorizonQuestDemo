@@ -8,7 +8,7 @@ Agent: codex
 ### Task
 
 - [HR-TSK-0005 Resolve intent drift from HR-TSK-0004 [State: Review | Intent: implementation]](../items/task/0000/HR-TSK-0005_resolve-intent-drift-from-hr-tsk-0004.md)
-- [HR-TSK-0006 Adopt fail-closed Gauntlet suite routing in HorizonQuestDemo [State: Review | Intent: implementation]](../items/task/0000/HR-TSK-0006_adopt-fail-closed-gauntlet-suite-routing-in-horizo.md)
+- [HR-TSK-0006 Adopt fail-closed Gauntlet suite routing in HorizonQuestDemo [State: InProgress | Intent: implementation]](../items/task/0000/HR-TSK-0006_adopt-fail-closed-gauntlet-suite-routing-in-horizo.md)
 
 ### Bug
 
