@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Configuration Condition="'$(Configuration)' == ''">Development</Configuration>
+    <Configurations>Debug;Release;Development</Configurations>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UnrealEngineRoot Condition="'$(UnrealEngineRoot)' == ''">$(UNREAL_ENGINE_ROOT)</UnrealEngineRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../HorizonQuestDemo.Automation/HorizonQuestDemo.Automation.csproj" />
+    <Reference Include="Gauntlet.Automation">
+      <HintPath>$(UnrealEngineRoot)/Engine/Binaries/DotNET/AutomationTool/AutomationScripts/Gauntlet/net10.0/Gauntlet.Automation.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="AutomationUtils.Automation">
+      <HintPath>$(UnrealEngineRoot)/Engine/Binaries/DotNET/AutomationTool/AutomationUtils/net10.0/AutomationUtils.Automation.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

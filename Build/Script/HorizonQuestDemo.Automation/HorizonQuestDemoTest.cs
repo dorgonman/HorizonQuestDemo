@@ -2,9 +2,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AutomationTool;
 using Gauntlet;
 using System.IO;
 using System.IO.Compression;
@@ -38,15 +40,45 @@ namespace UnrealGame
 	}
 	public class HorizonQuestDemoTest : UnrealTestNode<HorizonQuestDemoTestConfig>
 	{
+		private const int AutomationBudgetSeconds = 5 * 60;
+		private const string CoverageStartupAllowanceParameter = "CoverageStartupAllowanceSeconds";
+		private const string InvalidCoverageStartupAllowanceMessage =
+			"Invalid CoverageStartupAllowanceSeconds; expected zero or one non-negative integer that keeps MaxDuration within Int32.";
+
 		public HorizonQuestDemoTest(UnrealTestContext InContext) : base(InContext)
 		{
+		}
+
+		private static int GetMaxDurationSeconds(Params TestParams)
+		{
+			List<string> RawAllowances = TestParams.ParseValues(CoverageStartupAllowanceParameter);
+			if (RawAllowances.Count > 1)
+			{
+				throw new AutomationException(InvalidCoverageStartupAllowanceMessage);
+			}
+
+			string RawAllowance = RawAllowances.Count == 0 ? "0" : RawAllowances[0];
+			if (!int.TryParse(RawAllowance, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int StartupAllowanceSeconds) ||
+				StartupAllowanceSeconds < 0)
+			{
+				throw new AutomationException(InvalidCoverageStartupAllowanceMessage);
+			}
+
+			try
+			{
+				return checked(AutomationBudgetSeconds + StartupAllowanceSeconds);
+			}
+			catch (OverflowException)
+			{
+				throw new AutomationException(InvalidCoverageStartupAllowanceMessage);
+			}
 		}
 
 		public override HorizonQuestDemoTestConfig GetConfiguration()
 		{
 			// just need a single client
 			HorizonQuestDemoTestConfig Config = base.GetConfiguration();
-			Config.MaxDuration = 5 * 60;		// 5min should be plenty
+			Config.MaxDuration = GetMaxDurationSeconds(Context.TestParams);
 			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
 			bool WithServer = Context.TestParams.ParseParam("server");
 
