@@ -3,7 +3,7 @@ id: HR-BUG-0003
 uid: 019fe4f7-d20f-7006-94ed-a3d3a7717069
 type: Bug
 title: Preserve HorizonQuest state transition and native completion events
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-22
 external:
   {}
 links:
@@ -82,3 +82,5 @@ Delegate handles must be removed to avoid cross-test callbacks; the regression d
 2026-08-09 13:58 [agent=codex] Do Not Compliance - Task completion: OK - event payload and native completion regressions validated; Parent alignment: WARN - no parent documented; Non-Goals checked: OK - no API rename, replication/progression change, or Build/Base edit; Intent amendments resolved: OK - none; Validation evidence: UE 5.8 Editor build plus Plugin.HorizonQuest 14/14 at HR-BUG-0003 and final 16/16 full-wave suite; Limitations: stacked review branch. Blocked convergence: branch=personal/dorgon/horizonquest-event-force-contracts; reason=not merged into plugin release_5.8.0, demo main, or outer workspace gitlink; next=maintainer review and target-branch convergence; blocker=maintainer review.
 2026-08-09 13:58 [agent=codex] State: InProgress -> Review: Implementation, runtime validation, code review, and plugin branch publication are complete; keeping Review pending target-branch and outer gitlink convergence.
 2026-08-09 14:04 [agent=codex] Demo delivery verified: demo_commit=56054e7f10832d1d6aceee473dde0ead85742bf3; remote_publication=origin/personal/dorgon/horizonquest-event-force-contracts@56054e7f10832d1d6aceee473dde0ead85742bf3; nested_gitlink=Plugins/HorizonQuest@de64c7d26866d1a367f40454afa1c1d8b1d43704; plugin_remote=origin/personal/dorgon/horizonquest-event-force-contracts@de64c7d26866d1a367f40454afa1c1d8b1d43704. Review remains correct until plugin release_5.8.0, demo main, and outer workspace gitlink converge.
+2026-08-22 01:32 [agent=sisyphus] [model=openai/gpt-5.6-sol] Closure evidence: closure_authority=human-approved-product-only; product_pin=7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; plugin_main_pin=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; build_base_pin=616d788f753ef97044146440a7983e13def743cb; implementation_commit=4ca88ff40efae2ccf74029fd0611a689d411493e; implementation_subject=Preserve quest event contracts; reachable_from_target=true; ancestry_exit=0; product_nested_gitlink=product pin 7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; accepted_validation=18/18; warnings=0; failed=0; notRun=0; inProcess=0; required_evidence=passed; discovered=18; executed=18; matched=14; coverage=515/820; 62.80%; classes=68; bytes=183792; no_unreal_rerun=true; accepted_artifacts=HR-TSK-0006 immutable Worklog; outer_root_convergence=unresolved-workspace-governance-limitation; do_not_compliance=PASS.
+2026-08-22 01:32 [agent=sisyphus] State: Review -> Done: Closed under human-approved product-only authority; item-specific closure evidence appended.
