@@ -1,0 +1,12 @@
+{
+  "item_id": "HR-TSK-0008",
+  "item_uid": "01a0255c-8014-7008-a556-65d02695bc47",
+  "recorded_at": "2026-08-21T17:26:54Z",
+  "search_query": "outer root HorizonQuestDemo gitlink convergence close delivered review wave",
+  "search_scope": "HorizonQuestDemo",
+  "candidates": ["HR-TSK-0005","HR-BUG-0001","HR-BUG-0002","HR-BUG-0003","HR-BUG-0004","HR-BUG-0005","HR-BUG-0006"],
+  "candidates_read": ["HR-TSK-0005","HR-BUG-0001","HR-BUG-0002","HR-BUG-0003","HR-BUG-0004","HR-BUG-0005","HR-BUG-0006"],
+  "decision": "create",
+  "override_requested": true,
+  "rationale": "Existing Review items own completed plugin fixes or drift resolution; none owns isolated outer-root pointer convergence plus coordinated append-only closeout."
+}
