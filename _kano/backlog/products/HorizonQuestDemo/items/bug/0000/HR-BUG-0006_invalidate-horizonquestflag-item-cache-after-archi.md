@@ -3,7 +3,7 @@ id: HR-BUG-0006
 uid: 019fe58f-739d-7008-a024-5dddc14473f2
 type: Bug
 title: Invalidate HorizonQuestFlag item cache after archive load
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-22
 external:
   {}
 links:
@@ -87,3 +87,5 @@ The regression requires two distinct valid gameplay tags from the demo-map fixtu
 2026-08-09 16:18 [agent=codex] State: InProgress -> Review: Implementation, archive regression, UE 5.8 build, focused/full automation, independent review, plugin commit, and remote publication are complete; retaining Review pending plugin release, demo main, and outer gitlink convergence.
 2026-08-09 16:19 [agent=codex] Updated Ready fields: Acceptance Criteria
 2026-08-09 16:21 [agent=codex] Demo delivery verified: demo_commit=1f88d92c3156b29a352bcfe00a64ea89174df5ba; remote_publication=origin/personal/dorgon/horizonquest-flag-archive-cache@1f88d92c3156b29a352bcfe00a64ea89174df5ba; nested_gitlink=Plugins/HorizonQuest@b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; plugin_remote=origin/personal/dorgon/horizonquest-flag-archive-cache@b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5. Review remains correct until plugin release_5.8.0, demo main, and the outer Horizon gitlink converge.
+2026-08-22 01:33 [agent=sisyphus] [model=openai/gpt-5.6-sol] Closure evidence: closure_authority=human-approved-product-only; product_pin=7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; plugin_main_pin=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; build_base_pin=616d788f753ef97044146440a7983e13def743cb; implementation_commit=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; implementation_subject=Invalidate archive lookup cache; reachable_from_target=true; ancestry_exit=0; product_nested_gitlink=product pin 7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; accepted_validation=18/18; warnings=0; failed=0; notRun=0; inProcess=0; required_evidence=passed; discovered=18; executed=18; matched=14; coverage=515/820; 62.80%; classes=68; bytes=183792; no_unreal_rerun=true; accepted_artifacts=HR-TSK-0006 immutable Worklog; outer_root_convergence=unresolved-workspace-governance-limitation; do_not_compliance=PASS.
+2026-08-22 01:33 [agent=sisyphus] State: Review -> Done: Closed under human-approved product-only authority; item-specific closure evidence appended.
