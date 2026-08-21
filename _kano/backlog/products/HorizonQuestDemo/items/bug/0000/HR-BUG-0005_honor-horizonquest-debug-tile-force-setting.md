@@ -3,7 +3,7 @@ id: HR-BUG-0005
 uid: 019fe4f7-d38f-700c-b105-65389c628e30
 type: Bug
 title: Honor HorizonQuest debug tile force setting
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-22
 external:
   {}
 links:
@@ -88,3 +88,5 @@ Regression depends on a real but renderer-independent UMG rebuild fixture; host/
 2026-08-09 15:06 [agent=codex] Do Not Compliance - Task completion: OK - bForce propagation and real UMG rebuild/click regression validated; Parent alignment: WARN - no parent documented; Non-Goals checked: OK - HR-BUG-0004 runtime scope, quest semantics, debug UI design, and Build/Base remain unchanged; Validation evidence: UE 5.8 Editor build succeeded and Plugin.HorizonQuest succeeded=17, warnings=0, failed=0, notRun=0; Limitations: stacked review branch. Blocked convergence: branch=personal/dorgon/horizonquest-debug-tile-force; reason=stacked review branch is not merged into plugin release_5.8.0, demo main, or outer Horizon main gitlink; next=maintainer review, linear target convergence, then an isolated outer gitlink update; blocker=maintainer review plus outer main ahead 30/behind 4 with five unrelated dirty gitlinks and _worktrees/.
 2026-08-09 15:06 [agent=codex] State: InProgress -> Review: Implementation, widget regression, independent review, plugin commit, and remote publication are complete; retaining Review pending target-branch and outer-gitlink convergence.
 2026-08-09 15:07 [agent=codex] Demo delivery verified: demo_commit=4c14a5d8bafb5324e6071be386d784660fe19d26; remote_publication=origin/personal/dorgon/horizonquest-debug-tile-force@4c14a5d8bafb5324e6071be386d784660fe19d26; nested_gitlink=Plugins/HorizonQuest@cf09d2451e60066adc5724218c56831ab2573f85; plugin_remote=origin/personal/dorgon/horizonquest-debug-tile-force@cf09d2451e60066adc5724218c56831ab2573f85. Review remains correct until plugin release_5.8.0, demo main, and the outer Horizon gitlink converge.
+2026-08-22 01:33 [agent=sisyphus] [model=openai/gpt-5.6-sol] Closure evidence: closure_authority=human-approved-product-only; product_pin=7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; plugin_main_pin=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; build_base_pin=616d788f753ef97044146440a7983e13def743cb; implementation_commit=cf09d2451e60066adc5724218c56831ab2573f85; implementation_subject=Honor debug tile force setting; reachable_from_target=true; ancestry_exit=0; product_nested_gitlink=product pin 7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; accepted_validation=18/18; warnings=0; failed=0; notRun=0; inProcess=0; required_evidence=passed; discovered=18; executed=18; matched=14; coverage=515/820; 62.80%; classes=68; bytes=183792; no_unreal_rerun=true; accepted_artifacts=HR-TSK-0006 immutable Worklog; outer_root_convergence=unresolved-workspace-governance-limitation; do_not_compliance=PASS.
+2026-08-22 01:33 [agent=sisyphus] State: Review -> Done: Closed under human-approved product-only authority; item-specific closure evidence appended.
