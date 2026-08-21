@@ -3,7 +3,7 @@ id: HR-TSK-0005
 uid: 019fe4b8-2607-7003-83e4-70caf0582156
 type: Task
 title: Resolve intent drift from HR-TSK-0004
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-22
 external:
   {}
 links:
@@ -80,3 +80,5 @@ Automation may require map or UObject lifecycle setup. Nested plugin and demo br
 2026-08-09 12:45 [agent=codex] Do Not Compliance - Task completion: OK, stale premise preserved and two focused Bugs created. Parent alignment: WARN, no parent intent chain exists. Non-Goals checked: no archive expansion, credential rotation, or package publication. Intent amendments resolved: OK through this resolution item. Validation evidence: Ready checks, relations, UE editor build, 13/13 automation, plugin commits and remote branch. Limitations: target-branch and outer gitlink convergence remain pending review.
 2026-08-09 12:46 [agent=codex] State: InProgress -> Review: The stale intent is resolved into two implemented and related Bugs; delivery evidence is ready for review.
 2026-08-09 12:49 [agent=codex] Post-push delivery evidence: demo_delivery_commit=a3870c0; demo_remote_publication=origin/personal/dorgon/horizonquest-runtime-hardening; nested_gitlink=Plugins/HorizonQuest@3951f5d; plugin remote branch contains implementation commits f666f3b and 3951f5d. Review status is retained because release_5.8.0, demo main, and the outer Horizon root gitlink have not converged.
+2026-08-22 01:32 [agent=sisyphus] [model=openai/gpt-5.6-sol] Human-approved product-only authority: close HR-TSK-0005 against HorizonQuestDemo product evidence only. Stale-premise decomposition acceptance is satisfied by delivered, independently verified fixes HR-BUG-0001 and HR-BUG-0002. Product=7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; plugin=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; Build/Base=616d788f753ef97044146440a7983e13def743cb. HR-BUG-0001 implementation=f666f3b602edb1570d2722cf2fec6a02b3d7d486 and HR-BUG-0002 implementation=3951f5d60e3a6bfe18ee82852614ea715707aafa are both Done with reachable_from_target=true. Accepted serialized UE 5.8 evidence covers all 18/18 required checks; no_unreal_rerun=true. HR-TSK-0004 remains stale Proposed history and is not a delivery dependency. Outer convergence remains an unresolved governance limitation, not a delivery gate for this product-only resolution.
+2026-08-22 01:32 [agent=sisyphus] State: Review -> Done: Done: human-approved product-only closure. Linked Bugs HR-BUG-0001 and HR-BUG-0002 are Done with verified reachable delivery; their accepted serialized UE 5.8 18/18 evidence satisfies this task's stale-premise decomposition acceptance. Outer convergence remains a governance limitation outside this delivery gate.
