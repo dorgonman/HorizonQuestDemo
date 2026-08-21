@@ -3,7 +3,7 @@ id: HR-TSK-0009
 uid: 01a0255e-236a-7004-9067-631579253f8b
 type: Task
 title: Resolve intent drift from HR-TSK-0008
-state: InProgress
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -82,3 +82,5 @@ Authoritative product or plugin main may advance, existing validation evidence m
 2026-08-22 01:29 [agent=sisyphus] State: Proposed -> Ready: [model=openai/gpt-5.6-sol] Ready for human-approved product-only closeout; HR-TSK-0008 remains Blocked and outer convergence remains an unresolved workspace-governance limitation.
 2026-08-22 01:29 [agent=sisyphus] [model=openai/gpt-5.6-sol] Operator classification: current deterministic KOB evidence is no-drift and handoff allowed. Human-approved product-only closeout boundary confirmed. HR-TSK-0008 remains Blocked; outer-root convergence remains outside this delivery boundary.
 2026-08-22 01:29 [agent=sisyphus] State: Ready -> InProgress: [model=openai/gpt-5.6-sol] Ready gate validated. Beginning human-approved product-only closeout after fresh no-drift preflight; handoff allowed. [Ready gate validated]
+2026-08-22 01:35 [agent=sisyphus] [model=openai/gpt-5.6-sol] Final product-only resolution evidence. Authority: product=7016ecaf17b8b40de44102f1fd8e1bbb2f4ccefa; plugin=b73f28a6e3a71f85d1cb5bfc0113ad88c1d0e6f5; Build/Base=616d788f753ef97044146440a7983e13def743cb. Implementation ancestry checks: six checks exit 0. Accepted validation: serialized UE 5.8 18/18; warnings=0; failed=0; notRun=0; inProcess=0; required evidence passed 18/18/14; coverage=515/820 (62.80%), 68 classes, 183792 bytes; no_unreal_rerun=true. Closure candidates confirmed Done: HR-BUG-0001, HR-BUG-0002, HR-BUG-0003, HR-BUG-0004, HR-BUG-0005, HR-BUG-0006, HR-TSK-0005. HR-TSK-0008 remains unchanged Blocked. Do Not Compliance: task completion OK - product-only resolution record is complete; root-scoped product-only alignment OK; no outer writes, force, unrelated merge, structural gitlink, Build/Base, runtime, test, timeout, release, Jenkins, security, or license changes; validation evidence accepted; limitation explicit: outer convergence remains unresolved governance work and is owned by unchanged Blocked HR-TSK-0008. DoneClaim: HR-TSK-0009 product-only closure is supported by the accepted authority and validation evidence.
+2026-08-22 01:35 [agent=sisyphus] State: InProgress -> Done: DoneClaim: product-only closure complete; accepted authority and validation evidence are recorded in the preceding append-only worklog; outer convergence remains explicitly unresolved under HR-TSK-0008.
