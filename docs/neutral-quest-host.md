@@ -32,3 +32,38 @@ not implement selected-row restore or network restore.
 
 The focused automation filter is `Plugin.HorizonQuestDemo.HostConditions`
 (`KANOBUILD_GAUNTLET_TEST_SUITE=host_conditions`).
+
+## Explicit hand-in (HQST-TSK-0013)
+
+`UHorizonQuestDemoHandIn` is a host-owned boundary for a pending hand-in action.
+Bind it to the manager, context, and active step. It issues a new opaque `FGuid`
+for each accepted operation; a quest row name alone is not an attempt identity.
+The host may call `CanSubmit(token)` repeatedly to decide whether to show a
+hand-in affordance. That query changes neither quest state nor rewards.
+
+`Submit(token)` calls the plugin's checked
+`CompleteQuest(QuestInfo, Context, true, false)`. It marks the operation
+consumed/in-flight before entering that synchronous call, so a completion
+callback cannot submit the same operation again. A checked rejection is
+retryable only while the same token still names an in-progress operation; a
+successful completion or loss of that operation invalidates it. A later valid
+acceptance receives a new token and may earn the next repeatable reward.
+
+Cancel and expiry invalidate the host token without changing plugin quest
+state. Drop and completion notifications invalidate it too, including when the
+same row is subsequently accepted again. Whole-manager restore must go through
+`RestoreArchive`: it invalidates pre-restore callbacks before calling
+`SetArchiveData`, and issues a fresh token only if the restored step is in
+progress. Also call the condition observer's `RefreshAfterRestore` when an
+eligibility display is bound. `SkipPresentation(token)` broadcasts a host-only
+presentation event; it never submits or changes quest state.
+
+This wrapper demonstrates a single-host callback boundary. It does not add a
+plugin submission API, alter the built-in `AcceptAndSuccess` trigger default,
+change public quest states, provide selected-row or network restore, or claim a
+distributed exactly-once reward transaction. A caller that bypasses this host
+boundary must provide its own stale-callback protection.
+
+The focused automation filter is `Plugin.HorizonQuestDemo.HostHandIn`
+(`KANOBUILD_GAUNTLET_TEST_SUITE=host_handin`). The pre-existing plugin suite
+remains `Plugin.HorizonQuest` (`KANOBUILD_GAUNTLET_TEST_SUITE=full`).
