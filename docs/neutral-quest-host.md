@@ -67,3 +67,18 @@ boundary must provide its own stale-callback protection.
 The focused automation filter is `Plugin.HorizonQuestDemo.HostHandIn`
 (`KANOBUILD_GAUNTLET_TEST_SUITE=host_handin`). The pre-existing plugin suite
 remains `Plugin.HorizonQuest` (`KANOBUILD_GAUNTLET_TEST_SUITE=full`).
+
+## Whole-manager Archive (HQST-TSK-0015)
+
+`GetArchiveData` and `SetArchiveData` capture and restore the manager's quest
+rows as a whole. The host coordinates that snapshot with its own inventory,
+world facts, and external reward ledger; those systems are not rolled back by
+the quest Archive. Restore is silent, so the host must invalidate old operation
+tokens and explicitly refresh cached eligibility and presentation. Silence
+does not guarantee exactly-once external rewards when a quest is legitimately
+completed again after restore.
+
+The focused automation filter is `Plugin.HorizonQuestDemo.HostArchive`
+(`KANOBUILD_GAUNTLET_TEST_SUITE=host_archive`). The [coverage matrix and
+limits](audits/HQST-TSK-0015.md) distinguish this contract from unimplemented
+same-manager selected-row restore and unverified network Archive restore.

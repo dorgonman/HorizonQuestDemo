@@ -4,13 +4,16 @@ coverage.modules = ["*HorizonQuest*.dll"]
 full = "Plugin.HorizonQuest"
 host_conditions = "Plugin.HorizonQuestDemo.HostConditions"
 host_handin = "Plugin.HorizonQuestDemo.HostHandIn"
+host_archive = "Plugin.HorizonQuestDemo.HostArchive"
 
 [test.required]
 full = "HorizonQuest runtime and flag regressions are required."
 host_conditions = "The neutral host-condition regressions are required."
 host_handin = "The neutral host hand-in regressions are required."
+host_archive = "The neutral whole-manager archive regressions are required."
 
 [test.timeout_seconds]
 full = 300
 host_conditions = 300
 host_handin = 300
+host_archive = 300
