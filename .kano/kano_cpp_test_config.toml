@@ -2,9 +2,12 @@ coverage.modules = ["*HorizonQuest*.dll"]
 
 [test.suites]
 full = "Plugin.HorizonQuest"
+host_conditions = "Plugin.HorizonQuestDemo.HostConditions"
 
 [test.required]
 full = "HorizonQuest runtime and flag regressions are required."
+host_conditions = "The neutral host-condition regressions are required."
 
 [test.timeout_seconds]
 full = 300
+host_conditions = 300
