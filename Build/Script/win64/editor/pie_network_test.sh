@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the two Editor-context PIE network regressions outside game-mode Gauntlet.
+# Run the four Editor-context PIE network regressions outside game-mode Gauntlet.
 set -euo pipefail
 
 if [[ "$#" -ne 0 ]]; then

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed admission and raw-report checks for the two PIE network cases."""
+"""Fail-closed admission and raw-report checks for the four PIE network cases."""
 
 from __future__ import annotations
 
@@ -18,6 +18,10 @@ REQUIRED_CASES = frozenset(
         "QuestReplacement_InvalidatesClientLookupBeforeEvent",
         "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
         "FlagReplacement_InvalidatesClientLookupBeforeEvent",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "QuestArchiveRestore_ConvergesClientAfterCheckedCompletion",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "FlagArchiveRestore_ConvergesClientAfterCountChange",
     }
 )
 TIMESTAMP_FORMAT = "%Y.%m.%d-%H.%M.%S"
@@ -81,7 +85,7 @@ def validate_engine(project_file: Path, unreal_engine_root: Path) -> Path:
 
 
 def validate_report(report_dir: Path, started_epoch: float) -> dict:
-    """Validate a fresh, Editor-context raw report with both exact PIE cases."""
+    """Validate a fresh, Editor-context raw report with four exact PIE cases."""
     if not math.isfinite(started_epoch) or started_epoch <= 0:
         raise GuardError("start epoch must be a positive finite UTC timestamp")
 
@@ -168,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             data = validate_report(args.report_dir, args.started_epoch)
             print(
-                "ok: PIE network report: 2/2 exact cases succeeded on WindowsEditor "
+                "ok: PIE network report: 4/4 exact cases succeeded on WindowsEditor "
                 f"(cases_with_warnings={data['succeededWithWarnings']})"
             )
     except GuardError as exc:

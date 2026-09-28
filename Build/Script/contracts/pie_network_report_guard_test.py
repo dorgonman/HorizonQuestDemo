@@ -23,6 +23,10 @@ SOURCE_CONFIRMED_CASES = frozenset(
         "QuestReplacement_InvalidatesClientLookupBeforeEvent",
         "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
         "FlagReplacement_InvalidatesClientLookupBeforeEvent",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "QuestArchiveRestore_ConvergesClientAfterCheckedCompletion",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "FlagArchiveRestore_ConvergesClientAfterCountChange",
     }
 )
 
@@ -44,7 +48,7 @@ class PieNetworkReportGuardTest(unittest.TestCase):
         return {
             "devices": [{"instance": "synthetic-editor", "platform": "WindowsEditor"}],
             "reportCreatedOn": self._stamp(self.now),
-            "succeeded": 2,
+            "succeeded": len(cases),
             "succeededWithWarnings": 0,
             "failed": 0,
             "notRun": 0,
@@ -72,13 +76,13 @@ class PieNetworkReportGuardTest(unittest.TestCase):
         with self.assertRaisesRegex(guard.GuardError, text):
             guard.validate_report(self._write_report(), self.started_epoch)
 
-    def test_accepts_two_exact_editor_successes(self) -> None:
+    def test_accepts_four_exact_editor_successes(self) -> None:
         self.assertEqual(guard.REQUIRED_CASES, SOURCE_CONFIRMED_CASES)
         self.assertEqual(guard.validate_report(self._write_report(), self.started_epoch), self.report)
 
     def test_accepts_successful_cases_with_engine_warnings(self) -> None:
         self.report["succeeded"] = 0
-        self.report["succeededWithWarnings"] = 2
+        self.report["succeededWithWarnings"] = len(SOURCE_CONFIRMED_CASES)
         for case in self.report["tests"]:
             case["warnings"] = 14
         guard.validate_report(self._write_report(), self.started_epoch)
@@ -116,7 +120,7 @@ class PieNetworkReportGuardTest(unittest.TestCase):
                 self.report["tests"] = [
                     case for case in self.report["tests"] if case["fullTestPath"] != missing
                 ]
-                self.report["succeeded"] = 1
+                self.report["succeeded"] = len(SOURCE_CONFIRMED_CASES) - 1
                 self._rejects("case discovery mismatch")
 
     def test_rejects_no_cases(self) -> None:

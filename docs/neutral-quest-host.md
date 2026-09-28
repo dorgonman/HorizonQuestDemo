@@ -82,3 +82,19 @@ The focused automation filter is `Plugin.HorizonQuestDemo.HostArchive`
 (`KANOBUILD_GAUNTLET_TEST_SUITE=host_archive`). The [coverage matrix and
 limits](audits/HQST-TSK-0015.md) distinguish this contract from unimplemented
 same-manager selected-row restore and unverified network Archive restore.
+
+## Existing-client network Archive restore (HQST-TSK-0017)
+
+An Editor-context PIE server and one existing client validate whole-manager
+Quest and Flag Archive restoration under the plugin's opt-in FastArray mode.
+The server owns `GetArchiveData` and `SetArchiveData`; after checked mutations
+reach and are queried on the client, restored quest state/count and flag
+tag/count converge through actual replication. Client refresh notifications
+rebuild lookup caches without replaying completion or reward effects. The
+[PIE evidence and field/limit matrix](audits/HQST-TSK-0017.md) distinguish
+replicated container state from host facts and external effects.
+
+This does not make the neutral host's condition or hand-in wrappers network
+transactions. Archive timestamps, other replication modes, late join,
+reconnect, selected-row restore, and distributed exactly-once rewards remain
+outside the validated contract.
