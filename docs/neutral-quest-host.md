@@ -98,3 +98,30 @@ This does not make the neutral host's condition or hand-in wrappers network
 transactions. Archive timestamps, other replication modes, late join,
 reconnect, selected-row restore, and distributed exactly-once rewards remain
 outside the validated contract.
+
+## Operable teaching examples (HQST-TSK-0020)
+
+Open `/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap` in Play In Editor or a
+Demo game build. The private Demo command `HorizonQuestDemo.Teaching <action>`
+creates one transient neutral session for that world. Run `status` after any
+action to read collection count, recorded interaction, eligibility, quest
+state, reward count, current operation, and Archive availability in Output Log.
+The three automation cases dispatch this same console command and inspect the
+manager, context, and hand-in directly. `reset-*` discards the old session;
+leaving the world removes its subscriptions and data.
+
+| Example | Console actions in order | Expected observation |
+| --- | --- | --- |
+| A: explicit hand-in | `reset-a`, `accept`, `handin`, `collect` three times, `unavailable`, `handin`, `ready`, `lose`, `handin`, `collect`, `handin`, `handin` | Premature, unavailable, and lost-condition hand-ins are rejected; a valid hand-in completes once and grants one reward; the final duplicate is rejected. Collection uses a transient host counter, not an Inventory system. |
+| B: early interaction | `reset-b`, `interact`, `handin`, `accept`, `status`, `handin` | The early fact is recorded without quest progress or reward. Acceptance recognizes it; only the later hand-in completes. |
+| C: Archive restore | `reset-c`, `accept`, `snapshot`, `handin`, `unavailable`, `restore`, `stale`, `restore`, `status` | Restore returns quest progress to the snapshot without replaying completion or reward. The external reward count stays at one, the provider remains unavailable, and the old operation cannot submit. |
+
+Use the complete command prefix for each action, for example
+`HorizonQuestDemo.Teaching collect`. The operator command is intentionally
+Demo-private and does not add a plugin API or a new persistent asset. The
+automation filter is `Game.HorizonQuestDemo.Teaching` (`teaching` named suite).
+Running automation verifies the command path in a loaded map; an interactive
+human/UI smoke remains a separate observation and must not be inferred from
+automation results alone. The cases assert explicit session release and
+subscription cleanup, but do not independently exercise an actual world-unload
+callback; treat that lifecycle edge as unverified until a separate reload run.

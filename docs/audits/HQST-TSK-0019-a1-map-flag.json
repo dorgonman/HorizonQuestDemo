@@ -1,0 +1,118 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-route",
+  "schemaVersion": 1,
+  "phase": "named intent route",
+  "intent": "real-map functional/integration",
+  "provider": "opencppcoverage",
+  "buildIdentity": {
+    "engine": "5.8.1",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "e0306890611587e1bf6aacb75e71624b21498858",
+    "pluginRevision": "16d490be2a89acc94f969df80a3b01c5570d0a33",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "9f2e8e25c177dbaac27d851e38094971de02a9445a33e50743a30fa2d7e897c6",
+        "HorizonQuestFlag": "ac677da4114611a4ce6d191bdff0f87419cf4ef45076364403b1390f9e916270",
+        "HorizonQuestDemo": "27803549531c4d217a2a62aa2c961120d0685406eea906540b60911acbd2f883",
+        "HorizonQuestEditor": "07ae4e248ed04d11af473e7cb40c29d5cb3a1019b45161ea53f0bf30e0a31534",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "91197da8cbbbfa6827caf3a0999183ee9494d21db02b4da33565efa63f1ca0cb"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "b58fdef4db02edf9663df6266054bca0b1db66469d0459a6a4afb4bc4a06fc56"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "26b498b8ab2312eb2287182235350804483077e2813c587602d0ba6880ba663a"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "4530c55836b136fc1c07d8f04ec73948dbfa9e30514ed793f0de92f592cd4262"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "a87c548b6a174285291ed19889012cb2d03783b01f0a9decbc164ea970406722"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "d469baab1e91c1fa7dd58ce42ada0e34167a3cb734d7c52ef36553c8301ad366"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "ebfe116b586da4b20621a213996e0ddea19ea2af6800274907f3cb26992dee9a"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "db9a130c1020bbf3fedb18fa536c8b0319a0baba686b4c761a70ed9925b2ab7c"
+        }
+      }
+    }
+  },
+  "rawEvidence": {
+    "cobertura": {
+      "name": "cobertura.xml",
+      "sha256": "e730e3505e7527079927bb230af7e37e363bb8112c78921692da8de8cd018d5d",
+      "covered": 997,
+      "valid": 4092
+    },
+    "automation": {
+      "name": "index.json",
+      "sha256": "a89a740ff368cba34280e39704e19937c252f23dd2dde0c2bb4a5c8e99bad9ae"
+    },
+    "testFilter": "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"
+  },
+  "tests": {
+    "createdUtc": "2026.09.29-08.53.22",
+    "count": 4,
+    "success": 4,
+    "successWithWarnings": 0,
+    "groups": {
+      "real-map functional/integration": {
+        "count": 4,
+        "sourceTestNames": [
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap"
+        ]
+      }
+    },
+    "perIntentLineSets": "not measured: one combined coverage collection cannot attribute hits to intent groups"
+  },
+  "modules": {
+    "HorizonQuest": {
+      "covered": 436,
+      "valid": 1752,
+      "percent": 24.89
+    },
+    "HorizonQuestFlag": {
+      "covered": 120,
+      "valid": 185,
+      "percent": 64.86
+    },
+    "HorizonQuestDemo": {
+      "covered": 57,
+      "valid": 444,
+      "percent": 12.84
+    },
+    "HorizonQuestEditor": {
+      "covered": 0,
+      "valid": 0,
+      "percent": null
+    }
+  }
+}

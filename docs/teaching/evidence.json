@@ -1,0 +1,261 @@
+{
+  "schemaName": "hqst.teaching.docs-evidence",
+  "schemaVersion": 1,
+  "summary": {
+    "schemaName": "kano.bdd.summary",
+    "schemaVersion": 1,
+    "scenarios": [
+      {
+        "style": "bdd",
+        "layer": "functional",
+        "feature": "Explicit quest hand-in",
+        "scenarioId": "HQST-BDD-001",
+        "scenarioTitle": "A collection goal needs an explicit hand-in",
+        "featured": true,
+        "docVisibility": "public",
+        "automationStatus": "automated",
+        "diagramType": "flowchart",
+        "sourceTestName": "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+        "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+        "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "intent": "functional",
+        "visibility": "public",
+        "evidenceType": "automation_result",
+        "domain": "unreal",
+        "domainEvidenceType": "spec_behavior_tree",
+        "authoringStyle": "bdd_friendly",
+        "classificationConfidence": "explicit",
+        "classificationSource": "metadata",
+        "publicVisibility": "public_safe",
+        "internalOnlyReason": null,
+        "adapterId": "unreal-test-adapter-v1",
+        "framework": "unreal",
+        "evidence": {
+          "kind": "automation_result",
+          "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+        },
+        "tags": [
+          "bdd",
+          "scenario:HQST-BDD-001",
+          "promotion:promoted_feature",
+          "area:gameplay",
+          "privacy:public_safe"
+        ],
+        "steps": [
+          "Given an accepted collection quest with an explicit hand-in goal",
+          "When the player reaches the required count and uses the hand-in action",
+          "Then the quest completes and its reward is delivered once"
+        ],
+        "actors": [
+          "Player",
+          "Quest host"
+        ],
+        "traces": [
+          "HQST-TSK-0020"
+        ],
+        "relatedArtifacts": [],
+        "environment": {
+          "context": "WindowsEditor",
+          "buildVersion": "5.8.0.192.243",
+          "engineAssociation": "5.8"
+        },
+        "lane": "teaching",
+        "project": "HorizonQuestDemo",
+        "latestResult": {
+          "status": "passed",
+          "matchedBy": "sourceTestName",
+          "testcase": "Game.HorizonQuestDemo.Teaching.ExplicitHandIn"
+        }
+      },
+      {
+        "style": "bdd",
+        "layer": "functional",
+        "feature": "Early interaction",
+        "scenarioId": "HQST-BDD-002",
+        "scenarioTitle": "An interaction before quest activation is recognized later",
+        "featured": true,
+        "docVisibility": "public",
+        "automationStatus": "automated",
+        "diagramType": "flowchart",
+        "sourceTestName": "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+        "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+        "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "intent": "functional",
+        "visibility": "public",
+        "evidenceType": "automation_result",
+        "domain": "unreal",
+        "domainEvidenceType": "spec_behavior_tree",
+        "authoringStyle": "bdd_friendly",
+        "classificationConfidence": "explicit",
+        "classificationSource": "metadata",
+        "publicVisibility": "public_safe",
+        "internalOnlyReason": null,
+        "adapterId": "unreal-test-adapter-v1",
+        "framework": "unreal",
+        "evidence": {
+          "kind": "automation_result",
+          "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+        },
+        "tags": [
+          "bdd",
+          "scenario:HQST-BDD-002",
+          "promotion:promoted_feature",
+          "area:gameplay",
+          "privacy:public_safe"
+        ],
+        "steps": [
+          "Given the player can interact before the quest is active",
+          "When the player interacts and later accepts the quest",
+          "Then the earlier interaction counts without completing the inactive quest"
+        ],
+        "actors": [
+          "Player",
+          "Quest host"
+        ],
+        "traces": [
+          "HQST-TSK-0020"
+        ],
+        "relatedArtifacts": [],
+        "environment": {
+          "context": "WindowsEditor",
+          "buildVersion": "5.8.0.192.243",
+          "engineAssociation": "5.8"
+        },
+        "lane": "teaching",
+        "project": "HorizonQuestDemo",
+        "latestResult": {
+          "status": "passed",
+          "matchedBy": "sourceTestName",
+          "testcase": "Game.HorizonQuestDemo.Teaching.EarlyInteraction"
+        }
+      },
+      {
+        "style": "bdd",
+        "layer": "functional",
+        "feature": "Archive restore",
+        "scenarioId": "HQST-BDD-003",
+        "scenarioTitle": "Restoring a whole-manager Archive does not replay effects",
+        "featured": true,
+        "docVisibility": "public",
+        "automationStatus": "automated",
+        "diagramType": "flowchart",
+        "sourceTestName": "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+        "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+        "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "intent": "functional",
+        "visibility": "public",
+        "evidenceType": "automation_result",
+        "domain": "unreal",
+        "domainEvidenceType": "spec_behavior_tree",
+        "authoringStyle": "bdd_friendly",
+        "classificationConfidence": "explicit",
+        "classificationSource": "metadata",
+        "publicVisibility": "public_safe",
+        "internalOnlyReason": null,
+        "adapterId": "unreal-test-adapter-v1",
+        "framework": "unreal",
+        "evidence": {
+          "kind": "automation_result",
+          "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+        },
+        "tags": [
+          "bdd",
+          "scenario:HQST-BDD-003",
+          "promotion:promoted_feature",
+          "area:gameplay",
+          "privacy:public_safe"
+        ],
+        "steps": [
+          "Given a whole-manager Archive snapshot and an independent effect observer",
+          "When checked gameplay operations change state and the host restores the snapshot twice",
+          "Then restored state is visible without replayed reward or completion effects"
+        ],
+        "actors": [
+          "Host",
+          "Quest manager"
+        ],
+        "traces": [
+          "HQST-TSK-0020"
+        ],
+        "relatedArtifacts": [],
+        "environment": {
+          "context": "WindowsEditor",
+          "buildVersion": "5.8.0.192.243",
+          "engineAssociation": "5.8"
+        },
+        "lane": "teaching",
+        "project": "HorizonQuestDemo",
+        "latestResult": {
+          "status": "passed",
+          "matchedBy": "sourceTestName",
+          "testcase": "Game.HorizonQuestDemo.Teaching.ArchiveRestore"
+        }
+      }
+    ],
+    "validation": {
+      "errors": [],
+      "warnings": [],
+      "errorCount": 0,
+      "warningCount": 0
+    }
+  },
+  "manifest": {
+    "schemaName": "hqst.bdd.unreal-run",
+    "schemaVersion": 1,
+    "scenarioIds": [
+      "HQST-BDD-001",
+      "HQST-BDD-002",
+      "HQST-BDD-003"
+    ],
+    "sourceTestNames": [
+      "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+      "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+      "Game.HorizonQuestDemo.Teaching.ArchiveRestore"
+    ],
+    "context": "WindowsEditor",
+    "buildVersion": "5.8.0.192.243",
+    "engineAssociation": "5.8",
+    "demoCommit": "e0306890611587e1bf6aacb75e71624b21498858",
+    "pluginCommit": "16d490be2a89acc94f969df80a3b01c5570d0a33",
+    "sourceSha256": "097ddbfed9640a762ea2edec70833d640004e7daf07fe5e8ededb8f26d1d6523",
+    "metadataSha256": "57cb838d822e0b9726cb2c153bd38f111f1bbe5f6ab4b1ec42dc76685000e4b1",
+    "binarySha256": "a87c548b6a174285291ed19889012cb2d03783b01f0a9decbc164ea970406722",
+    "pdbSha256": "d469baab1e91c1fa7dd58ce42ada0e34167a3cb734d7c52ef36553c8301ad366",
+    "unrealIndexSha256": "2a68e88869e5d84127406a24a602d4f30e155f632c5b3150f6657c63e9953dc4",
+    "unrealJunitSha256": "5aaf231a026626df9bbf35d4d384fd0e343540558ab5583cf94ada4e34355d90",
+    "startedEpoch": 1790669878.2849529,
+    "reportCreatedOn": "2026.09.29-08.19.11"
+  },
+  "diagnostics": {
+    "adapterId": "unreal-test-adapter-v1",
+    "status": "verified",
+    "sourceCases": 3,
+    "classificationConfidence": {
+      "explicit": 3
+    },
+    "internalOnlyArtifactsDetected": 0,
+    "publicSanitizationRequired": false,
+    "rawUnrealReportStaged": false
+  },
+  "normalized": {
+    "sha256": "bf440ae52a0894ca1ca8d110c2fe14497c60e955c71397473239fecaff19faf2",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "cases": [
+      {
+        "name": "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+        "status": "passed"
+      },
+      {
+        "name": "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+        "status": "passed"
+      },
+      {
+        "name": "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+        "status": "passed"
+      }
+    ]
+  }
+}

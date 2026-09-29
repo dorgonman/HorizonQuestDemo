@@ -12,6 +12,7 @@ public class HorizonQuestDemo : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[] { 
 			"Core", "CoreUObject", "Engine", "InputCore",
 			"HorizonQuest"});
+		PrivateIncludePaths.Add(Path.GetFullPath(Path.Combine(ModuleDirectory, "../../Plugins/HorizonQuest/Tests/Private")));
 		string ProjectPath = Path.GetFullPath(Path.Combine(ModuleDirectory, "../../"));
 		if(Target.ProjectFile != null)
 		{

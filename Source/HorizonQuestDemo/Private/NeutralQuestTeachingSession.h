@@ -1,0 +1,63 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "NeutralQuestHostModel.h"
+#include "NeutralQuestHandIn.h"
+#include "Serialization/HorizonQuestArchive.h"
+
+class UWorld;
+
+enum class ENeutralQuestTeachingAction : uint8
+{
+    ResetHandIn,
+    ResetEarlyInteraction,
+    ResetArchive,
+    Accept,
+    Collect,
+    LoseSample,
+    Interact,
+    ProviderReady,
+    ProviderUnavailable,
+    Submit,
+    Snapshot,
+    Restore,
+    SubmitStale,
+};
+
+// One private, transient session per loaded Demo map. Console and automation use Perform alike.
+class FNeutralQuestTeachingSession
+{
+public:
+    FNeutralQuestTeachingSession() = default;
+    ~FNeutralQuestTeachingSession();
+
+    static FNeutralQuestTeachingSession* FindOrCreate(UWorld* World);
+    static void Release(UWorld* World);
+    static void Shutdown();
+    static void RunConsole(const TArray<FString>& Args, UWorld* World);
+
+    bool Perform(ENeutralQuestTeachingAction Action);
+    void LogStatus() const;
+
+    const FNeutralQuestHostModel* GetModel() const { return Model.Get(); }
+    UHorizonQuestDemoHandIn* GetHandIn() const { return HandIn.Get(); }
+    UHorizonQuestDemoConditionObserver* GetObserver() const { return Observer.Get(); }
+    int32 GetCollectedCount() const { return CollectedCount; }
+    bool WasLastActionAccepted() const { return bLastActionAccepted; }
+
+private:
+    enum class EScenario : uint8 { None, HandIn, EarlyInteraction, Archive };
+
+    bool Reset(EScenario NewScenario);
+    void Clear();
+
+    TUniquePtr<FNeutralQuestHostModel> Model;
+    TStrongObjectPtr<UHorizonQuestDemoHandIn> HandIn;
+    TStrongObjectPtr<UHorizonQuestDemoConditionObserver> Observer;
+    FHorizonQuestArchiveData SavedArchive;
+    FGuid SnapshotToken;
+    EScenario Scenario = EScenario::None;
+    int32 CollectedCount = 0;
+    bool bHasArchive = false;
+    bool bLastActionAccepted = false;
+};

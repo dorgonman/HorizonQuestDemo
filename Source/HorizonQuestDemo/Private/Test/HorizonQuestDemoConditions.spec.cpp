@@ -4,9 +4,6 @@
 
 #include "Misc/AutomationTest.h"
 
-const FName FNeutralQuestHostFixture::ParentId(TEXT("NeutralParent"));
-const FName FNeutralQuestHostFixture::StepId(TEXT("NeutralStep"));
-
 namespace
 {
 constexpr EAutomationTestFlags NeutralQuestTestFlags =
