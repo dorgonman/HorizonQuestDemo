@@ -1,0 +1,99 @@
+{
+  "schemaName": "hqst.teaching.ui-evidence",
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaName": "hqst.teaching.ui-run",
+    "schemaVersion": 1,
+    "startedEpoch": 1790788826.4365783,
+    "buildVersion": "5.8.0.192.244",
+    "engineAssociation": "5.8",
+    "engineVersion": "5.8.1",
+    "engineChangelist": 56057345,
+    "engineBuildSha256": "d35d3d5f4de0636fbb62386b63dee8056889fb2baf199d012dc32ee77f7a2997",
+    "demoCommit": "f32f7faec9865e93e9c43764f201a6c42a0ce99e",
+    "pluginCommit": "16d490be2a89acc94f969df80a3b01c5570d0a33",
+    "sourceSha256": "273077d1edbfb210fc48f9a7343d5a8154209e52b8564805ce12037a4869ad8c",
+    "metadataSha256": "980c5a483ef2067b32a91ec33736bc0564b22c70d401d88483ae0c3383561290",
+    "uiSourceHashes": {
+      "Source/HorizonQuestDemo/Private/NeutralQuestTeachingPanel.h": "dfcac77861d9a79b39040cff040dab71bc76cc243c6976762a8a46ae1c81ea7a",
+      "Source/HorizonQuestDemo/Private/NeutralQuestTeachingPanel.cpp": "b60c507382604089daaab16cb7bc470ceffb8760eeacbbf04c8c28b4ce89aeba",
+      "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingUI.spec.cpp": "a867d498aa007dcc6bd905ea4c8274a25ff596961e142f3cdf9c07bb06d04851",
+      "Source/HorizonQuestDemo/Private/NeutralQuestTeachingSession.h": "29f67d5d0ba1d2a366368bd9315862b075335ba49c0aeb90dafe0f74aaf6a780",
+      "Source/HorizonQuestDemo/Private/NeutralQuestTeachingSession.cpp": "11ca79cb65856d499aa1a7a14ab5efb1bd1bcf5ef170bdbea3a1768b5aac3be6",
+      "Source/HorizonQuestDemo/Private/HorizonQuestDemo.cpp": "2bc2eb8bd7f9256cde1398486cee64109f240a076f755c2e4a766f4d4db28140",
+      "Source/HorizonQuestDemo/HorizonQuestDemo.Build.cs": "b0c67be7ef1fd3719085bc0e2f2aeadadbcb51c5e6be21e9cff0ab5097060ef3",
+      "Source/HorizonQuestDemo/Public/NeutralQuestHost.h": "1d01228553e9e555880b2e41b114d65437f776dbd275cfb7787cd20a50a4f46c",
+      "Source/HorizonQuestDemo/Private/Test/HorizonQuestTeachingPIEFixture.h": "95c0c58c9a33fc296109516a19204ca32a5ac731850d507632b974437599b7fe"
+    },
+    "context": "WindowsEditor",
+    "reportCreatedOn": "2026.09.30-17.39.01",
+    "unrealIndexSha256": "872c38b4c800bb76af8a2568bb8c89eb275062fff56b7e6fa7a0fc9249fe14a1",
+    "binarySha256": "f5e522bb83d22fdfcd568c11c2c5733a21e0d7816e34047d48872d52611d0057",
+    "pdbSha256": "df882fdf003c3dbf40829cfc969680a8048bb575179ffcc00bdbec33b1efcfdb"
+  },
+  "cases": [
+    {
+      "sourceTestName": "Game.HorizonQuestDemo.TeachingUI.OriginalScenariosViaRoutedPointerInput",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 12
+    },
+    {
+      "sourceTestName": "Game.HorizonQuestDemo.TeachingUI.KeyboardFocusAndClose",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 13
+    },
+    {
+      "sourceTestName": "Game.HorizonQuestDemo.TeachingUI.WorldUnloadAndFreshPanel",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 12
+    },
+    {
+      "sourceTestName": "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 12
+    }
+  ],
+  "captures": [
+    {
+      "scenarioId": "HQST-BDD-001",
+      "path": "docs/teaching/images/explicit-hand-in.png",
+      "sha256": "e47433d8789c85c7e2c24a0f627156b8ed9c74adc885100129aa6ff5a94c663e",
+      "width": 806,
+      "height": 510
+    },
+    {
+      "scenarioId": "HQST-BDD-002",
+      "path": "docs/teaching/images/early-interaction.png",
+      "sha256": "4b96099eb41d4a640b62f48eff17759d0190cde0995a735bd2ad54a303e2eb66",
+      "width": 806,
+      "height": 510
+    },
+    {
+      "scenarioId": "HQST-BDD-003",
+      "path": "docs/teaching/images/archive-restore.png",
+      "sha256": "709604203aeda3c3e4db4ccf94a0e7662d1b85167934545fa9bc6b68bcf27a3f",
+      "width": 806,
+      "height": 510
+    }
+  ],
+  "warningReview": {
+    "status": "reviewed",
+    "count": 49,
+    "categories": {
+      "existing_demo_static_lighting": 48,
+      "engine_motion_vector_render_thread": 1
+    }
+  },
+  "publicReview": {
+    "status": "public_safe",
+    "scope": "panel_only",
+    "method": "visual_review"
+  },
+  "interactionMode": "automated_slate_pointer_keyboard",
+  "humanWalkthrough": "not_performed",
+  "visualRegression": "not_performed"
+}

@@ -82,9 +82,11 @@ _Generated from Kano scenario metadata and a staged Unreal Automation result; do
 
 ### Verification
 
-- Verification: **unverified; no current verified result**.
-- Reason: scenario source or metadata changed after the run.
-- Recorded outcome: `unavailable`.
+- Verification: **passed for the captured source/build snapshot** (not a future run).
+- Run: `WindowsEditor`, UE `5.8`, build `5.8.0.192.244`; report `2026.09.30-17.37.05` UTC.
+- Source revisions: Demo `f32f7faec9865e93e9c43764f201a6c42a0ce99e`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
+- Evidence: the Unreal adapter admitted five public-safe exact native cases; Kano report validation had zero errors and warnings.
+- Raw Unreal index/JUnit were validated upstream but are not in this public-safe stage; this page does not re-hash them.
 
 The result covers the native automation case only. It does not prove a human/UI walkthrough.
 <!-- HQST-TEACHING-GENERATED:END HQST-BDD-004 -->

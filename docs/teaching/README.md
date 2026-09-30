@@ -1,7 +1,7 @@
 # Teaching page maintenance
 
 The prose in `index.md` and the five tutorials is maintained by hand. Only
-the `HQST-TEACHING-GENERATED` blocks are generated. The product-local
+the marked `HQST-TEACHING-GENERATED` and `HQST-TEACHING-UI` blocks are generated. The product-local
 [`hqst_teaching_docs.py`](../../Build/Script/utilities/hqst_teaching_docs.py)
 reads the existing Kano BDD metadata and the accepted staged run; it does not
 run tests or create a second reporting platform.

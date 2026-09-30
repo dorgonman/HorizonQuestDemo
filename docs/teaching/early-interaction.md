@@ -80,9 +80,11 @@ _Generated from Kano scenario metadata and a staged Unreal Automation result; do
 
 ### Verification
 
-- Verification: **historical pass only; no current verified result**.
-- Reason: scenario source or metadata changed after the run.
-- Prior run source revision: Demo `e0306890611587e1bf6aacb75e71624b21498858`.
+- Verification: **passed for the captured source/build snapshot** (not a future run).
+- Run: `WindowsEditor`, UE `5.8`, build `5.8.0.192.244`; report `2026.09.30-17.37.05` UTC.
+- Source revisions: Demo `f32f7faec9865e93e9c43764f201a6c42a0ce99e`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
+- Evidence: the Unreal adapter admitted five public-safe exact native cases; Kano report validation had zero errors and warnings.
+- Raw Unreal index/JUnit were validated upstream but are not in this public-safe stage; this page does not re-hash them.
 
 The result covers the native automation case only. It does not prove a human/UI walkthrough.
 <!-- HQST-TEACHING-GENERATED:END HQST-BDD-002 -->
@@ -92,8 +94,15 @@ The result covers the native automation case only. It does not prove a human/UI 
 
 _Generated separately from semantic BDD verification; do not edit this block._
 
-- Automated routed-input verification: **unverified; no current verified UI result**.
-- Reason: no admitted UI evidence.
+- Automated routed-input verification: **passed with reviewed warnings for the captured source/build snapshot** (not a future run).
+- Run: `WindowsEditor`, UE `5.8.1` CL `56057345`, build `5.8.0.192.244`; report `2026.09.30-17.39.01` UTC.
+- Source revisions: Demo `f32f7faec9865e93e9c43764f201a6c42a0ce99e`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
+- Scope: all four native UI cases passed using automated Slate-routed pointer/keyboard input, focus/close checks, world-unload checks, and real panel render capture.
+- Warnings: `49` reviewed and allowlisted (48 existing Demo static-lighting transform warnings; 1 Engine motion-vector render-thread warnings); not a warning-free run.
+
+![Captured neutral teaching panel](images/early-interaction.png)
+
+The panel-only PNG was visually reviewed for public safety and its content hash is checked against the admitted receipt.
 
 Human mouse/keyboard walkthrough: **not performed**. Automated Engine input is not OS-physical input or human certification.
 Screenshots document rendered panel state; **no visual-regression comparison was performed**. UI evidence does not promote semantic BDD results.

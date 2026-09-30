@@ -54,11 +54,11 @@ that evidence is admitted.
 
 _Generated from the same metadata and admitted result as the tutorial blocks._
 
-- [A collection goal needs an explicit hand-in](explicit-hand-in.md) (`HQST-BDD-001`): historical only.
-- [An interaction before quest activation is recognized later](early-interaction.md) (`HQST-BDD-002`): historical only.
-- [Restoring a whole-manager Archive does not replay effects](archive-restore.md) (`HQST-BDD-003`): historical only.
-- [A checked prerequisite gates a target while an optional step can remain unfinished](checked-dependency-optional.md) (`HQST-BDD-004`): unverified.
-- [A finite repeat cap counts successful and failed terminal rounds](finite-repeat.md) (`HQST-BDD-005`): unverified.
+- [A collection goal needs an explicit hand-in](explicit-hand-in.md) (`HQST-BDD-001`): passed snapshot.
+- [An interaction before quest activation is recognized later](early-interaction.md) (`HQST-BDD-002`): passed snapshot.
+- [Restoring a whole-manager Archive does not replay effects](archive-restore.md) (`HQST-BDD-003`): passed snapshot.
+- [A checked prerequisite gates a target while an optional step can remain unfinished](checked-dependency-optional.md) (`HQST-BDD-004`): passed snapshot.
+- [A finite repeat cap counts successful and failed terminal rounds](finite-repeat.md) (`HQST-BDD-005`): passed snapshot.
 
 These are revision-bound automation outcomes, not an evergreen project status or a manual/UI certification.
 <!-- HQST-TEACHING-GENERATED:END INDEX -->
@@ -68,8 +68,11 @@ These are revision-bound automation outcomes, not an evergreen project status or
 
 _Generated separately from semantic BDD verification; do not edit this block._
 
-- Automated routed-input verification: **unverified; no current verified UI result**.
-- Reason: no admitted UI evidence.
+- Automated routed-input verification: **passed with reviewed warnings for the captured source/build snapshot** (not a future run).
+- Run: `WindowsEditor`, UE `5.8.1` CL `56057345`, build `5.8.0.192.244`; report `2026.09.30-17.39.01` UTC.
+- Source revisions: Demo `f32f7faec9865e93e9c43764f201a6c42a0ce99e`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
+- Scope: all four native UI cases passed using automated Slate-routed pointer/keyboard input, focus/close checks, world-unload checks, and real panel render capture.
+- Warnings: `49` reviewed and allowlisted (48 existing Demo static-lighting transform warnings; 1 Engine motion-vector render-thread warnings); not a warning-free run.
 
 Human mouse/keyboard walkthrough: **not performed**. Automated Engine input is not OS-physical input or human certification.
 Screenshots document rendered panel state; **no visual-regression comparison was performed**. UI evidence does not promote semantic BDD results.

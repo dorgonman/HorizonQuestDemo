@@ -7,8 +7,8 @@ Open the [neutral teaching map](index.md) in Play In Editor and enter
 `NeutralStep` with `bRepeatable=true` and `MaxRepeatableNum=2`. A positive cap
 counts all terminal rounds, not two extra repeats after an initial attempt.
 Success and Failed each consume one round; a rejected request consumes none.
-The provider starts unavailable, and `ready` fixes the continuous readiness
-fact required by checked terminal operations. `status` reports the terminal
+The provider starts available with its continuous condition unsatisfied.
+`ready` satisfies that condition for checked terminal operations. `status` reports the terminal
 counts, active state, provider fact, reward count, and host operation token.
 
 ## Walkthrough
@@ -29,7 +29,8 @@ HorizonQuestDemo.Teaching accept
 HorizonQuestDemo.Teaching status
 ```
 
-The first unavailable `handin` and `fail` are rejected. They neither create a
+The first `handin` and `fail` are rejected because the condition is unsatisfied.
+They neither create a
 Failed terminal round nor grant rewards. After `ready`, checked hand-in succeeds:
 the first terminal round is Success and records one reward. Reaccepting starts
 round two and issues a fresh host operation token. A consumed callback from the
@@ -75,9 +76,11 @@ _Generated from Kano scenario metadata and a staged Unreal Automation result; do
 
 ### Verification
 
-- Verification: **unverified; no current verified result**.
-- Reason: scenario source or metadata changed after the run.
-- Recorded outcome: `unavailable`.
+- Verification: **passed for the captured source/build snapshot** (not a future run).
+- Run: `WindowsEditor`, UE `5.8`, build `5.8.0.192.244`; report `2026.09.30-17.37.05` UTC.
+- Source revisions: Demo `f32f7faec9865e93e9c43764f201a6c42a0ce99e`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
+- Evidence: the Unreal adapter admitted five public-safe exact native cases; Kano report validation had zero errors and warnings.
+- Raw Unreal index/JUnit were validated upstream but are not in this public-safe stage; this page does not re-hash them.
 
 The result covers the native automation case only. It does not prove a human/UI walkthrough.
 <!-- HQST-TEACHING-GENERATED:END HQST-BDD-005 -->

@@ -1,0 +1,116 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-route",
+  "schemaVersion": 1,
+  "phase": "named intent route",
+  "intent": "teaching functional",
+  "provider": "opencppcoverage",
+  "buildIdentity": {
+    "engine": "5.8.1",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "f32f7faec9865e93e9c43764f201a6c42a0ce99e",
+    "pluginRevision": "16d490be2a89acc94f969df80a3b01c5570d0a33",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "9f2e8e25c177dbaac27d851e38094971de02a9445a33e50743a30fa2d7e897c6",
+        "HorizonQuestFlag": "ac677da4114611a4ce6d191bdff0f87419cf4ef45076364403b1390f9e916270",
+        "HorizonQuestDemo": "e156d23795b0aa61093853e36ba132e176a5d1495abe339e64dc2928d61be03b",
+        "HorizonQuestEditor": "07ae4e248ed04d11af473e7cb40c29d5cb3a1019b45161ea53f0bf30e0a31534",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "91197da8cbbbfa6827caf3a0999183ee9494d21db02b4da33565efa63f1ca0cb"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "b58fdef4db02edf9663df6266054bca0b1db66469d0459a6a4afb4bc4a06fc56"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "26b498b8ab2312eb2287182235350804483077e2813c587602d0ba6880ba663a"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "4530c55836b136fc1c07d8f04ec73948dbfa9e30514ed793f0de92f592cd4262"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "f5e522bb83d22fdfcd568c11c2c5733a21e0d7816e34047d48872d52611d0057"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "df882fdf003c3dbf40829cfc969680a8048bb575179ffcc00bdbec33b1efcfdb"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "ebfe116b586da4b20621a213996e0ddea19ea2af6800274907f3cb26992dee9a"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "db9a130c1020bbf3fedb18fa536c8b0319a0baba686b4c761a70ed9925b2ab7c"
+        }
+      }
+    }
+  },
+  "rawEvidence": {
+    "cobertura": {
+      "name": "cobertura.xml",
+      "sha256": "19ea99261d0d825d962c240f473970ed8483333bd8f24b83c9109b4a0e6fd0c0",
+      "covered": 1459,
+      "valid": 5029
+    },
+    "automation": {
+      "name": "index.json",
+      "sha256": "57e0c1219a5e306c8106c54e6e94e7344338f8c7996ac8363f142b5b1b982253"
+    },
+    "testFilter": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat"
+  },
+  "tests": {
+    "createdUtc": "2026.09.30-17.34.19",
+    "count": 2,
+    "success": 2,
+    "successWithWarnings": 0,
+    "groups": {
+      "teaching functional": {
+        "count": 2,
+        "sourceTestNames": [
+          "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+          "Game.HorizonQuestDemo.Teaching.FiniteRepeat"
+        ]
+      }
+    },
+    "perIntentLineSets": "not measured: one combined coverage collection cannot attribute hits to intent groups"
+  },
+  "modules": {
+    "HorizonQuest": {
+      "covered": 646,
+      "valid": 1752,
+      "percent": 36.87
+    },
+    "HorizonQuestFlag": {
+      "covered": 19,
+      "valid": 185,
+      "percent": 10.27
+    },
+    "HorizonQuestDemo": {
+      "covered": 370,
+      "valid": 675,
+      "percent": 54.81
+    },
+    "HorizonQuestEditor": {
+      "covered": 0,
+      "valid": 0,
+      "percent": null
+    }
+  }
+}

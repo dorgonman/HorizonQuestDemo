@@ -56,7 +56,7 @@
         "relatedArtifacts": [],
         "environment": {
           "context": "WindowsEditor",
-          "buildVersion": "5.8.0.192.243",
+          "buildVersion": "5.8.0.192.244",
           "engineAssociation": "5.8"
         },
         "lane": "teaching",
@@ -118,7 +118,7 @@
         "relatedArtifacts": [],
         "environment": {
           "context": "WindowsEditor",
-          "buildVersion": "5.8.0.192.243",
+          "buildVersion": "5.8.0.192.244",
           "engineAssociation": "5.8"
         },
         "lane": "teaching",
@@ -180,7 +180,7 @@
         "relatedArtifacts": [],
         "environment": {
           "context": "WindowsEditor",
-          "buildVersion": "5.8.0.192.243",
+          "buildVersion": "5.8.0.192.244",
           "engineAssociation": "5.8"
         },
         "lane": "teaching",
@@ -189,6 +189,130 @@
           "status": "passed",
           "matchedBy": "sourceTestName",
           "testcase": "Game.HorizonQuestDemo.Teaching.ArchiveRestore"
+        }
+      },
+      {
+        "style": "bdd",
+        "layer": "functional",
+        "feature": "Checked dependency and optional step",
+        "scenarioId": "HQST-BDD-004",
+        "scenarioTitle": "A checked prerequisite gates a target while an optional step can remain unfinished",
+        "featured": true,
+        "docVisibility": "public",
+        "automationStatus": "automated",
+        "diagramType": "flowchart",
+        "sourceTestName": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+        "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+        "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "intent": "functional",
+        "visibility": "public",
+        "evidenceType": "automation_result",
+        "domain": "unreal",
+        "domainEvidenceType": "spec_behavior_tree",
+        "authoringStyle": "bdd_friendly",
+        "classificationConfidence": "explicit",
+        "classificationSource": "metadata",
+        "publicVisibility": "public_safe",
+        "internalOnlyReason": null,
+        "adapterId": "unreal-test-adapter-v1",
+        "framework": "unreal",
+        "evidence": {
+          "kind": "automation_result",
+          "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+        },
+        "tags": [
+          "bdd",
+          "scenario:HQST-BDD-004",
+          "promotion:promoted_feature",
+          "area:gameplay",
+          "privacy:public_safe"
+        ],
+        "steps": [
+          "Given an accepted parent quest with a required prerequisite, an optional step, and a gated target",
+          "When checked operations complete the prerequisite and hand in the target with or without the optional step",
+          "Then optional completion alone cannot unlock the target and the required path completes the parent once"
+        ],
+        "actors": [
+          "Player",
+          "Quest host"
+        ],
+        "traces": [
+          "HQST-TSK-0022"
+        ],
+        "relatedArtifacts": [],
+        "environment": {
+          "context": "WindowsEditor",
+          "buildVersion": "5.8.0.192.244",
+          "engineAssociation": "5.8"
+        },
+        "lane": "teaching",
+        "project": "HorizonQuestDemo",
+        "latestResult": {
+          "status": "passed",
+          "matchedBy": "sourceTestName",
+          "testcase": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep"
+        }
+      },
+      {
+        "style": "bdd",
+        "layer": "functional",
+        "feature": "Finite repeat",
+        "scenarioId": "HQST-BDD-005",
+        "scenarioTitle": "A finite repeat cap counts successful and failed terminal rounds",
+        "featured": true,
+        "docVisibility": "public",
+        "automationStatus": "automated",
+        "diagramType": "flowchart",
+        "sourceTestName": "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
+        "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+        "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "intent": "functional",
+        "visibility": "public",
+        "evidenceType": "automation_result",
+        "domain": "unreal",
+        "domainEvidenceType": "spec_behavior_tree",
+        "authoringStyle": "bdd_friendly",
+        "classificationConfidence": "explicit",
+        "classificationSource": "metadata",
+        "publicVisibility": "public_safe",
+        "internalOnlyReason": null,
+        "adapterId": "unreal-test-adapter-v1",
+        "framework": "unreal",
+        "evidence": {
+          "kind": "automation_result",
+          "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+        },
+        "tags": [
+          "bdd",
+          "scenario:HQST-BDD-005",
+          "promotion:promoted_feature",
+          "area:gameplay",
+          "privacy:public_safe"
+        ],
+        "steps": [
+          "Given a repeatable top-level step with a cap of two terminal rounds",
+          "When checked hand-in succeeds once and a checked failure ends the second accepted round",
+          "Then rejected submissions consume no round and the combined success and failure count rejects a third acceptance"
+        ],
+        "actors": [
+          "Player",
+          "Quest host"
+        ],
+        "traces": [
+          "HQST-TSK-0022"
+        ],
+        "relatedArtifacts": [],
+        "environment": {
+          "context": "WindowsEditor",
+          "buildVersion": "5.8.0.192.244",
+          "engineAssociation": "5.8"
+        },
+        "lane": "teaching",
+        "project": "HorizonQuestDemo",
+        "latestResult": {
+          "status": "passed",
+          "matchedBy": "sourceTestName",
+          "testcase": "Game.HorizonQuestDemo.Teaching.FiniteRepeat"
         }
       }
     ],
@@ -205,41 +329,45 @@
     "scenarioIds": [
       "HQST-BDD-001",
       "HQST-BDD-002",
-      "HQST-BDD-003"
+      "HQST-BDD-003",
+      "HQST-BDD-004",
+      "HQST-BDD-005"
     ],
     "sourceTestNames": [
       "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
       "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
-      "Game.HorizonQuestDemo.Teaching.ArchiveRestore"
+      "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+      "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+      "Game.HorizonQuestDemo.Teaching.FiniteRepeat"
     ],
     "context": "WindowsEditor",
-    "buildVersion": "5.8.0.192.243",
+    "buildVersion": "5.8.0.192.244",
     "engineAssociation": "5.8",
-    "demoCommit": "e0306890611587e1bf6aacb75e71624b21498858",
+    "demoCommit": "f32f7faec9865e93e9c43764f201a6c42a0ce99e",
     "pluginCommit": "16d490be2a89acc94f969df80a3b01c5570d0a33",
-    "sourceSha256": "097ddbfed9640a762ea2edec70833d640004e7daf07fe5e8ededb8f26d1d6523",
-    "metadataSha256": "57cb838d822e0b9726cb2c153bd38f111f1bbe5f6ab4b1ec42dc76685000e4b1",
-    "binarySha256": "a87c548b6a174285291ed19889012cb2d03783b01f0a9decbc164ea970406722",
-    "pdbSha256": "d469baab1e91c1fa7dd58ce42ada0e34167a3cb734d7c52ef36553c8301ad366",
-    "unrealIndexSha256": "2a68e88869e5d84127406a24a602d4f30e155f632c5b3150f6657c63e9953dc4",
-    "unrealJunitSha256": "5aaf231a026626df9bbf35d4d384fd0e343540558ab5583cf94ada4e34355d90",
-    "startedEpoch": 1790669878.2849529,
-    "reportCreatedOn": "2026.09.29-08.19.11"
+    "sourceSha256": "273077d1edbfb210fc48f9a7343d5a8154209e52b8564805ce12037a4869ad8c",
+    "metadataSha256": "980c5a483ef2067b32a91ec33736bc0564b22c70d401d88483ae0c3383561290",
+    "binarySha256": "f5e522bb83d22fdfcd568c11c2c5733a21e0d7816e34047d48872d52611d0057",
+    "pdbSha256": "df882fdf003c3dbf40829cfc969680a8048bb575179ffcc00bdbec33b1efcfdb",
+    "unrealIndexSha256": "fe82cecb60ae246f2fc714a6ab84172df561ca3890d50521eaf23df61caad5e9",
+    "unrealJunitSha256": "74910bf6ff3bb2e32f06e720f81f44398a8a36817a798f0d0f3518c816ef6d27",
+    "startedEpoch": 1790788825.8459296,
+    "reportCreatedOn": "2026.09.30-17.37.05"
   },
   "diagnostics": {
     "adapterId": "unreal-test-adapter-v1",
     "status": "verified",
-    "sourceCases": 3,
+    "sourceCases": 5,
     "classificationConfidence": {
-      "explicit": 3
+      "explicit": 5
     },
     "internalOnlyArtifactsDetected": 0,
     "publicSanitizationRequired": false,
     "rawUnrealReportStaged": false
   },
   "normalized": {
-    "sha256": "bf440ae52a0894ca1ca8d110c2fe14497c60e955c71397473239fecaff19faf2",
-    "tests": "3",
+    "sha256": "ae578e030e6168b5310f976036be47399e077a68e10e7d519d160d2f684a64c3",
+    "tests": "5",
     "failures": "0",
     "errors": "0",
     "skipped": "0",
@@ -254,6 +382,14 @@
       },
       {
         "name": "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+        "status": "passed"
+      },
+      {
+        "name": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+        "status": "passed"
+      },
+      {
+        "name": "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
         "status": "passed"
       }
     ]
