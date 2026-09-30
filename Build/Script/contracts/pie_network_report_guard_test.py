@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -29,6 +31,13 @@ SOURCE_CONFIRMED_CASES = frozenset(
         "FlagArchiveRestore_ConvergesClientAfterCountChange",
     }
 )
+SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedUnloadAndRecreation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedConcurrentWorldIsolation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.UnsupportedWorldAndRepeatedReleaseControl",
+    }
+)
 
 
 class PieNetworkReportGuardTest(unittest.TestCase):
@@ -43,8 +52,8 @@ class PieNetworkReportGuardTest(unittest.TestCase):
     def _stamp(self, value: datetime) -> str:
         return value.strftime(guard.TIMESTAMP_FORMAT)
 
-    def _valid_report(self) -> dict:
-        cases = sorted(SOURCE_CONFIRMED_CASES)
+    def _valid_report(self, required_cases: frozenset[str] = SOURCE_CONFIRMED_CASES) -> dict:
+        cases = sorted(required_cases)
         return {
             "devices": [{"instance": "synthetic-editor", "platform": "WindowsEditor"}],
             "reportCreatedOn": self._stamp(self.now),
@@ -86,6 +95,84 @@ class PieNetworkReportGuardTest(unittest.TestCase):
         for case in self.report["tests"]:
             case["warnings"] = 14
         guard.validate_report(self._write_report(), self.started_epoch)
+
+    def test_accepts_explicit_network_profile(self) -> None:
+        self.assertEqual(
+            guard.validate_report(self._write_report(), self.started_epoch, profile="network"),
+            self.report,
+        )
+
+    def test_accepts_three_exact_teaching_lifecycle_successes(self) -> None:
+        self.assertEqual(guard.TEACHING_LIFECYCLE_CASES, SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self.assertEqual(
+            guard.validate_report(self._write_report(), self.started_epoch, profile="teaching-lifecycle"),
+            self.report,
+        )
+
+    def test_rejects_network_report_for_teaching_lifecycle_profile(self) -> None:
+        with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+            guard.validate_report(self._write_report(), self.started_epoch, profile="teaching-lifecycle")
+
+    def test_rejects_teaching_lifecycle_report_for_default_network_profile(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self._rejects("case discovery mismatch")
+
+    def test_rejects_unknown_profile(self) -> None:
+        with self.assertRaisesRegex(guard.GuardError, "unknown report profile"):
+            guard.validate_report(self._write_report(), self.started_epoch, profile="unknown")
+
+    def test_rejects_missing_teaching_lifecycle_case(self) -> None:
+        for missing in SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES:
+            with self.subTest(missing=missing):
+                self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+                self.report["tests"] = [
+                    case for case in self.report["tests"] if case["fullTestPath"] != missing
+                ]
+                self.report["succeeded"] = len(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES) - 1
+                with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, profile="teaching-lifecycle")
+
+    def test_rejects_unexpected_teaching_lifecycle_case(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self.report["tests"][0]["fullTestPath"] = "Game.HorizonQuestDemo.TeachingLifecycle.Unexpected"
+        with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+            guard.validate_report(self._write_report(), self.started_epoch, profile="teaching-lifecycle")
+
+    def test_cli_accepts_teaching_lifecycle_profile(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = guard.main(
+                [
+                    "report", "--report-dir", str(self._write_report()),
+                    "--started-epoch", str(self.started_epoch), "--profile", "teaching-lifecycle",
+                ]
+            )
+        self.assertEqual(result, 0)
+        self.assertIn("teaching-lifecycle report: 3/3 exact cases", output.getvalue())
+
+    def test_cli_rejects_unknown_profile(self) -> None:
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
+            guard.main(
+                [
+                    "report", "--report-dir", str(self._write_report()),
+                    "--started-epoch", str(self.started_epoch), "--profile", "unknown",
+                ]
+            )
+        self.assertEqual(raised.exception.code, 2)
+
+    def test_cli_rejects_profile_expectation_mismatch(self) -> None:
+        output = io.StringIO()
+        with redirect_stderr(output):
+            result = guard.main(
+                [
+                    "report", "--report-dir", str(self._write_report()),
+                    "--started-epoch", str(self.started_epoch), "--profile", "teaching-lifecycle",
+                ]
+            )
+        self.assertEqual(result, 1)
+        self.assertIn("case discovery mismatch", output.getvalue())
 
     def test_rejects_missing_report(self) -> None:
         with self.assertRaisesRegex(guard.GuardError, "missing or invalid JSON"):

@@ -12,6 +12,11 @@ public class HorizonQuestDemo : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[] { 
 			"Core", "CoreUObject", "Engine", "InputCore",
 			"HorizonQuest"});
+        if (Target.bBuildEditor)
+        {
+            // Demo-owned lifecycle/input tests use the existing installed-Engine PIE route.
+            PrivateDependencyModuleNames.AddRange(new string[] { "UnrealEd", "LevelEditor" });
+        }
 		PrivateIncludePaths.Add(Path.GetFullPath(Path.Combine(ModuleDirectory, "../../Plugins/HorizonQuest/Tests/Private")));
 		string ProjectPath = Path.GetFullPath(Path.Combine(ModuleDirectory, "../../"));
 		if(Target.ProjectFile != null)

@@ -85,6 +85,13 @@ void FNeutralQuestTeachingSession::Release(UWorld* World)
     Sessions().Remove(TWeakObjectPtr<UWorld>(World));
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+bool FNeutralQuestTeachingSession::HasSession(TWeakObjectPtr<UWorld> World)
+{
+    return Sessions().Contains(World);
+}
+#endif
+
 void FNeutralQuestTeachingSession::Shutdown()
 {
     if (WorldCleanupHandle().IsValid())

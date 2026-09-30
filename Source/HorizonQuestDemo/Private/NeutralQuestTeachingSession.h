@@ -36,6 +36,11 @@ public:
     static void Shutdown();
     static void RunConsole(const TArray<FString>& Args, UWorld* World);
 
+#if WITH_DEV_AUTOMATION_TESTS
+    // Read-only observation: never creates a session or prolongs a world's lifetime.
+    static bool HasSession(TWeakObjectPtr<UWorld> World);
+#endif
+
     bool Perform(ENeutralQuestTeachingAction Action);
     void LogStatus() const;
 

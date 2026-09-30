@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed admission and raw-report checks for the four PIE network cases."""
+"""Fail-closed installed Editor admission and profile-specific raw-report checks."""
 
 from __future__ import annotations
 
@@ -24,6 +24,17 @@ REQUIRED_CASES = frozenset(
         "FlagArchiveRestore_ConvergesClientAfterCountChange",
     }
 )
+TEACHING_LIFECYCLE_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedUnloadAndRecreation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedConcurrentWorldIsolation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.UnsupportedWorldAndRepeatedReleaseControl",
+    }
+)
+REPORT_PROFILES = {
+    "network": REQUIRED_CASES,
+    "teaching-lifecycle": TEACHING_LIFECYCLE_CASES,
+}
 TIMESTAMP_FORMAT = "%Y.%m.%d-%H.%M.%S"
 TIMESTAMP_RESOLUTION_SECONDS = 1.0
 
@@ -84,8 +95,11 @@ def validate_engine(project_file: Path, unreal_engine_root: Path) -> Path:
     return editor
 
 
-def validate_report(report_dir: Path, started_epoch: float) -> dict:
-    """Validate a fresh, Editor-context raw report with four exact PIE cases."""
+def validate_report(report_dir: Path, started_epoch: float, profile: str = "network") -> dict:
+    """Validate a fresh, Editor-context raw report with a profile's exact cases."""
+    if not isinstance(profile, str) or profile not in REPORT_PROFILES:
+        raise GuardError(f"unknown report profile: {profile!r}")
+    required_cases = REPORT_PROFILES[profile]
     if not math.isfinite(started_epoch) or started_epoch <= 0:
         raise GuardError("start epoch must be a positive finite UTC timestamp")
 
@@ -139,9 +153,9 @@ def validate_report(report_dir: Path, started_epoch: float) -> dict:
         if any(not isinstance(instance, str) or instance not in device_platforms for instance in instances):
             raise GuardError(f"test used an unknown or non-Editor device: {identity}")
 
-    if observed != REQUIRED_CASES:
-        missing = sorted(REQUIRED_CASES - observed)
-        unexpected = sorted(observed - REQUIRED_CASES)
+    if observed != required_cases:
+        missing = sorted(required_cases - observed)
+        unexpected = sorted(observed - required_cases)
         raise GuardError(f"PIE case discovery mismatch; missing={missing}, unexpected={unexpected}")
 
     succeeded = _nonnegative_count(report, "succeeded")
@@ -163,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     report = commands.add_parser("report", help="check fresh raw PIE report")
     report.add_argument("--report-dir", type=Path, required=True)
     report.add_argument("--started-epoch", type=float, required=True)
+    report.add_argument("--profile", choices=REPORT_PROFILES, default="network")
     args = parser.parse_args(argv)
 
     try:
@@ -170,13 +185,14 @@ def main(argv: list[str] | None = None) -> int:
             editor = validate_engine(args.project, args.unreal_engine_root)
             print(f"ok: installed Editor admission: {editor}")
         else:
-            data = validate_report(args.report_dir, args.started_epoch)
+            data = validate_report(args.report_dir, args.started_epoch, args.profile)
+            case_count = len(REPORT_PROFILES[args.profile])
             print(
-                "ok: PIE network report: 4/4 exact cases succeeded on WindowsEditor "
+                f"ok: PIE {args.profile} report: {case_count}/{case_count} exact cases succeeded on WindowsEditor "
                 f"(cases_with_warnings={data['succeededWithWarnings']})"
             )
     except GuardError as exc:
-        print(f"PIE network guard: {exc}", file=sys.stderr)
+        print(f"PIE {getattr(args, 'profile', 'network')} guard: {exc}", file=sys.stderr)
         return 1
     return 0
 
