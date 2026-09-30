@@ -142,5 +142,101 @@
     "environment": {"context": "WindowsEditor"},
     "lane": "teaching",
     "project": "HorizonQuestDemo"
+  },
+  {
+    "style": "bdd",
+    "layer": "functional",
+    "feature": "Checked dependency and optional step",
+    "scenarioId": "HQST-BDD-004",
+    "scenarioTitle": "A checked prerequisite gates a target while an optional step can remain unfinished",
+    "featured": true,
+    "docVisibility": "public",
+    "automationStatus": "automated",
+    "diagramType": "flowchart",
+    "sourceTestName": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+    "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+    "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+    "intent": "functional",
+    "visibility": "public",
+    "evidenceType": "automation_result",
+    "domain": "unreal",
+    "domainEvidenceType": "spec_behavior_tree",
+    "authoringStyle": "bdd_friendly",
+    "classificationConfidence": "explicit",
+    "classificationSource": "metadata",
+    "publicVisibility": "public_safe",
+    "internalOnlyReason": null,
+    "adapterId": "unreal-test-adapter-v1",
+    "framework": "unreal",
+    "evidence": {
+      "kind": "automation_result",
+      "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+    },
+    "tags": [
+      "bdd",
+      "scenario:HQST-BDD-004",
+      "promotion:promoted_feature",
+      "area:gameplay",
+      "privacy:public_safe"
+    ],
+    "steps": [
+      "Given an accepted parent quest with a required prerequisite, an optional step, and a gated target",
+      "When checked operations complete the prerequisite and hand in the target with or without the optional step",
+      "Then optional completion alone cannot unlock the target and the required path completes the parent once"
+    ],
+    "actors": ["Player", "Quest host"],
+    "traces": ["HQST-TSK-0022"],
+    "relatedArtifacts": [],
+    "environment": {"context": "WindowsEditor"},
+    "lane": "teaching",
+    "project": "HorizonQuestDemo"
+  },
+  {
+    "style": "bdd",
+    "layer": "functional",
+    "feature": "Finite repeat",
+    "scenarioId": "HQST-BDD-005",
+    "scenarioTitle": "A finite repeat cap counts successful and failed terminal rounds",
+    "featured": true,
+    "docVisibility": "public",
+    "automationStatus": "automated",
+    "diagramType": "flowchart",
+    "sourceTestName": "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
+    "sourceTestBinary": "UnrealEditor-HorizonQuestDemo.dll",
+    "sourceFile": "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+    "intent": "functional",
+    "visibility": "public",
+    "evidenceType": "automation_result",
+    "domain": "unreal",
+    "domainEvidenceType": "spec_behavior_tree",
+    "authoringStyle": "bdd_friendly",
+    "classificationConfidence": "explicit",
+    "classificationSource": "metadata",
+    "publicVisibility": "public_safe",
+    "internalOnlyReason": null,
+    "adapterId": "unreal-test-adapter-v1",
+    "framework": "unreal",
+    "evidence": {
+      "kind": "automation_result",
+      "artifact": "raw/framework-metadata/hqst-teaching-run.json"
+    },
+    "tags": [
+      "bdd",
+      "scenario:HQST-BDD-005",
+      "promotion:promoted_feature",
+      "area:gameplay",
+      "privacy:public_safe"
+    ],
+    "steps": [
+      "Given a repeatable top-level step with a cap of two terminal rounds",
+      "When checked hand-in succeeds once and a checked failure ends the second accepted round",
+      "Then rejected submissions consume no round and the combined success and failure count rejects a third acceptance"
+    ],
+    "actors": ["Player", "Quest host"],
+    "traces": ["HQST-TSK-0022"],
+    "relatedArtifacts": [],
+    "environment": {"context": "WindowsEditor"},
+    "lane": "teaching",
+    "project": "HorizonQuestDemo"
   }
 ]

@@ -31,9 +31,18 @@ TEACHING_LIFECYCLE_CASES = frozenset(
         "Game.HorizonQuestDemo.TeachingLifecycle.UnsupportedWorldAndRepeatedReleaseControl",
     }
 )
+TEACHING_UI_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.TeachingUI.OriginalScenariosViaRoutedPointerInput",
+        "Game.HorizonQuestDemo.TeachingUI.KeyboardFocusAndClose",
+        "Game.HorizonQuestDemo.TeachingUI.WorldUnloadAndFreshPanel",
+        "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
+    }
+)
 REPORT_PROFILES = {
     "network": REQUIRED_CASES,
     "teaching-lifecycle": TEACHING_LIFECYCLE_CASES,
+    "teaching-ui": TEACHING_UI_CASES,
 }
 TIMESTAMP_FORMAT = "%Y.%m.%d-%H.%M.%S"
 TIMESTAMP_RESOLUTION_SECONDS = 1.0

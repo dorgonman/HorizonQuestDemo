@@ -8,6 +8,36 @@ with zero neutral samples and no accepted quest. It is not an Inventory system.
 Use `HorizonQuestDemo.Teaching status` whenever you want to inspect the host
 counter, eligibility, active/completed state, reward count, and operation token.
 
+## Panel controls
+
+After starting Play In Editor on the teaching map, enter
+`HorizonQuestDemo.TeachingPanel show` once. Select **A: Explicit hand-in**
+to start the collection example. Use the panel buttons for the remaining
+actions; they call the same session operations as the console walkthrough.
+Showing or closing the panel preserves the existing A/B/C session. Selecting
+an example or **Reset this example** starts a fresh transient attempt.
+
+| Console action | Panel button |
+|---|---|
+| `accept` | Accept |
+| `collect` | Collect one |
+| `lose` | Lose one |
+| `ready` / `unavailable` | Provider ready / Provider unavailable |
+| `handin` | Explicit hand-in |
+
+Panel walkthrough checklist:
+
+- Select A, then Accept; an early Explicit hand-in is rejected.
+- Collect one three times. Reaching the threshold alone grants no reward.
+- Provider unavailable, then Explicit hand-in: rejected.
+- Provider ready, Lose one, then Explicit hand-in: rejected.
+- Collect one, then Explicit hand-in: completion and one reward.
+- A second Explicit hand-in is rejected; inspect the panel status readout.
+- Use Tab/Shift+Tab to move focus and Enter/Space to activate a focused button.
+  Escape or Close panel closes only the panel; reopening retains this attempt.
+
+This is an operator checklist, not a claim that a human walkthrough was run.
+
 ## Walkthrough
 
 Enter these commands one at a time in the game console. Each line is the same
@@ -66,11 +96,21 @@ _Generated from Kano scenario metadata and a staged Unreal Automation result; do
 
 ### Verification
 
-- Verification: **passed for the captured source/build snapshot** (not a future run).
-- Run: `WindowsEditor`, UE `5.8`, build `5.8.0.192.243`; report `2026.09.29-08.19.11` UTC.
-- Source revisions: Demo `e0306890611587e1bf6aacb75e71624b21498858`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
-- Evidence: the Unreal adapter admitted three public-safe exact native cases; Kano report validation had zero errors and warnings.
-- Raw Unreal index/JUnit were validated upstream but are not in this public-safe stage; this page does not re-hash them.
+- Verification: **historical pass only; no current verified result**.
+- Reason: scenario source or metadata changed after the run.
+- Prior run source revision: Demo `e0306890611587e1bf6aacb75e71624b21498858`.
 
 The result covers the native automation case only. It does not prove a human/UI walkthrough.
 <!-- HQST-TEACHING-GENERATED:END HQST-BDD-001 -->
+
+<!-- HQST-TEACHING-UI:BEGIN HQST-BDD-001 -->
+## Panel UI verification
+
+_Generated separately from semantic BDD verification; do not edit this block._
+
+- Automated routed-input verification: **unverified; no current verified UI result**.
+- Reason: no admitted UI evidence.
+
+Human mouse/keyboard walkthrough: **not performed**. Automated Engine input is not OS-physical input or human certification.
+Screenshots document rendered panel state; **no visual-regression comparison was performed**. UI evidence does not promote semantic BDD results.
+<!-- HQST-TEACHING-UI:END HQST-BDD-001 -->

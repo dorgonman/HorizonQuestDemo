@@ -13,6 +13,8 @@ struct FNeutralQuestHostModel
 {
     static const FName ParentId;
     static const FName StepId;
+    static const FName PrerequisiteId;
+    static const FName OptionalId;
 
     TStrongObjectPtr<UDataTable> Table;
     TStrongObjectPtr<UHorizonQuestGraph> RootGraph;
@@ -21,6 +23,8 @@ struct FNeutralQuestHostModel
     TStrongObjectPtr<UHorizonQuestDemoNeutralContext> Context;
     FHorizonQuestInfo ParentInfo;
     FHorizonQuestInfo StepInfo;
+    FHorizonQuestInfo PrerequisiteInfo;
+    FHorizonQuestInfo OptionalInfo;
 
     FNeutralQuestHostModel()
         : Table(NewObject<UDataTable>())
@@ -77,4 +81,8 @@ struct FNeutralQuestHostModel
     {
         return Manager->AcceptQuest(ParentInfo, QuestContext(), false);
     }
+
+    // Content configuration only; all operator transitions still use checked manager APIs.
+    void ConfigureDependencyOptional();
+    void ConfigureFiniteRepeat();
 };

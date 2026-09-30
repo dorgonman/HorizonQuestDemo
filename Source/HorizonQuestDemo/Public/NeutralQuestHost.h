@@ -31,6 +31,9 @@ public:
     UFUNCTION(BlueprintPure, Category = "HorizonQuestDemo|Neutral Quest")
     bool IsCurrentConditionSatisfied() const { return bProviderReady && bConditionSatisfied; }
 
+    // Demo-only read projection for the teaching panel; not a plugin or Blueprint API.
+    bool IsProviderAvailable() const { return bProviderReady; }
+
     UFUNCTION(BlueprintPure, Category = "HorizonQuestDemo|Neutral Quest")
     int32 GetRewardCount() const { return RewardCount; }
 

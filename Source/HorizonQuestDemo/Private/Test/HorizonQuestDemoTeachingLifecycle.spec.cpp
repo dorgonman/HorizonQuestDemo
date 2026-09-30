@@ -3,10 +3,7 @@
 #include "NeutralQuestTeachingSession.h"
 
 #include "HorizonQuestMapOpenFixture.h"
-#include "Engine/Engine.h"
-#include "Editor.h"
-#include "LevelEditor.h"
-#include "Settings/LevelEditorPlaySettings.h"
+#include "HorizonQuestTeachingPIEFixture.h"
 #include "Tests/AutomationEditorCommon.h"
 #include "Misc/AutomationTest.h"
 #include "UObject/GarbageCollection.h"
@@ -15,38 +12,8 @@
 namespace
 {
 const FString TeachingMap(TEXT("/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"));
-
-void StartOwnedPIE()
-{
-    TStrongObjectPtr<ULevelEditorPlaySettings> Settings(NewObject<ULevelEditorPlaySettings>());
-    Settings->SetPlayNetMode(EPlayNetMode::PIE_Standalone);
-    Settings->SetPlayNumberOfClients(1);
-    Settings->SetRunUnderOneProcess(true);
-    Settings->GameGetsMouseControl = false;
-    FRequestPlaySessionParams Params;
-    Params.WorldType = EPlaySessionWorldType::PlayInEditor;
-    Params.EditorPlaySettings = Settings.Get();
-    Params.DestinationSlateViewport =
-        FModuleManager::LoadModuleChecked<FLevelEditorModule>(TEXT("LevelEditor")).GetFirstActiveViewport();
-    GEditor->RequestPlaySession(Params);
-    // Match the existing CQTest start route; do not enqueue PIE behind a blocking spec predicate.
-    GEditor->StartQueuedPlaySessionRequest();
-}
-
-UWorld* TeachingWorld()
-{
-    if (!GEngine) return nullptr;
-    for (const FWorldContext& Context : GEngine->GetWorldContexts())
-    {
-        UWorld* World = Context.World();
-        if (World && (Context.WorldType == EWorldType::Game || Context.WorldType == EWorldType::PIE) &&
-            UWorld::RemovePIEPrefix(World->GetOutermost()->GetName()) == TeachingMap)
-        {
-            return World;
-        }
-    }
-    return nullptr;
-}
+using HorizonQuestTeachingPIE::StartOwnedPIE;
+using HorizonQuestTeachingPIE::TeachingWorld;
 }
 
 BEGIN_DEFINE_SPEC(FHorizonQuestDemoTeachingLifecycleSpec, "Game.HorizonQuestDemo.TeachingLifecycle",
@@ -220,12 +187,8 @@ void FHorizonQuestDemoTeachingLifecycleSpec::Define()
             !TestTrue(TEXT("Checked accept A"), SessionA->Perform(ENeutralQuestTeachingAction::Accept))) return;
 
         // The established CQTest world-owner pattern, not an asset-loaded second PIE/client.
-        UPackage* PackageB = CreatePackage(TEXT("/Game/_HorizonQuestDemo/Map/UEDPIE_99_HorizonQuestDemoMap"));
-        UWorld* WorldB = UWorld::CreateWorld(EWorldType::Game, false, TEXT("HorizonQuestDemoMap"), PackageB);
+        UWorld* WorldB = HorizonQuestTeachingPIE::CreateSecondaryTeachingWorld();
         if (!TestNotNull(TEXT("Engine creates initialized secondary world B"), WorldB)) return;
-        FWorldContext& ContextB = GEngine->CreateNewWorldContext(EWorldType::Game);
-        ContextB.SetCurrentWorld(WorldB);
-        WorldB->InitializeActorsForPlay(FURL());
         FNeutralQuestTeachingSession* SessionB = FNeutralQuestTeachingSession::FindOrCreate(WorldB);
         if (TestNotNull(TEXT("Concurrent supported world B has its own session"), SessionB) &&
             TestTrue(TEXT("Initialize B"), SessionB->Perform(ENeutralQuestTeachingAction::ResetEarlyInteraction)) &&
@@ -262,11 +225,7 @@ void FHorizonQuestDemoTeachingLifecycleSpec::Define()
             }
         }
         const TWeakObjectPtr<UWorld> WeakB(WorldB);
-        GEngine->ShutdownWorldNetDriver(WorldB);
-        WorldB->DestroyWorld(true);
-        WorldB->SetPhysicsScene(nullptr);
-        GEngine->DestroyWorldContext(WorldB);
-        WorldB->RemoveFromRoot();
+        HorizonQuestTeachingPIE::DestroySecondaryTeachingWorld(WorldB);
         TestFalse(TEXT("Engine destruction removes B's session"), FNeutralQuestTeachingSession::HasSession(WeakB));
     });
 

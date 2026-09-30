@@ -38,6 +38,14 @@ SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES = frozenset(
         "Game.HorizonQuestDemo.TeachingLifecycle.UnsupportedWorldAndRepeatedReleaseControl",
     }
 )
+SOURCE_CONFIRMED_TEACHING_UI_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.TeachingUI.OriginalScenariosViaRoutedPointerInput",
+        "Game.HorizonQuestDemo.TeachingUI.KeyboardFocusAndClose",
+        "Game.HorizonQuestDemo.TeachingUI.WorldUnloadAndFreshPanel",
+        "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
+    }
+)
 
 
 class PieNetworkReportGuardTest(unittest.TestCase):
@@ -121,6 +129,49 @@ class PieNetworkReportGuardTest(unittest.TestCase):
     def test_rejects_unknown_profile(self) -> None:
         with self.assertRaisesRegex(guard.GuardError, "unknown report profile"):
             guard.validate_report(self._write_report(), self.started_epoch, profile="unknown")
+
+    def test_accepts_four_exact_teaching_ui_cases(self) -> None:
+        self.assertEqual(guard.TEACHING_UI_CASES, SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        self.assertEqual(guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui"), self.report)
+
+    def test_rejects_semantic_or_lifecycle_report_as_ui(self) -> None:
+        for cases in (SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES, SOURCE_CONFIRMED_CASES):
+            with self.subTest(cases=cases):
+                self.report = self._valid_report(cases)
+                with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui")
+
+    def test_rejects_each_missing_ui_case(self) -> None:
+        for missing in SOURCE_CONFIRMED_TEACHING_UI_CASES:
+            with self.subTest(missing=missing):
+                self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
+                self.report["tests"] = [case for case in self.report["tests"] if case["fullTestPath"] != missing]
+                self.report["succeeded"] -= 1
+                with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui")
+
+    def test_ui_rejects_failed_stale_and_wrong_context(self) -> None:
+        for field, value, message in (("failed", 1, "report failed count"),
+                                      ("reportCreatedOn", self._stamp(self.now - timedelta(minutes=1)), "stale reportCreatedOn")):
+            with self.subTest(field=field):
+                self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
+                self.report[field] = value
+                with self.assertRaisesRegex(guard.GuardError, message):
+                    guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui")
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        self.report["devices"][0]["platform"] = "Windows"
+        with self.assertRaisesRegex(guard.GuardError, "wrong automation context"):
+            guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui")
+
+    def test_cli_accepts_teaching_ui_profile(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = guard.main(["report", "--report-dir", str(self._write_report()),
+                                 "--started-epoch", str(self.started_epoch), "--profile", "teaching-ui"])
+        self.assertEqual(result, 0)
+        self.assertIn("teaching-ui report: 4/4 exact cases", output.getvalue())
 
     def test_rejects_missing_teaching_lifecycle_case(self) -> None:
         for missing in SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES:

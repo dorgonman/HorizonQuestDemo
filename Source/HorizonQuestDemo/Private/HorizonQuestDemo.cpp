@@ -2,6 +2,7 @@
 
 #include "HorizonQuestDemo.h"
 #include "NeutralQuestTeachingSession.h"
+#include "NeutralQuestTeachingPanel.h"
 
 #include "HAL/IConsoleManager.h"
 #include "Modules/ModuleManager.h"
@@ -17,11 +18,21 @@ public:
             TEXT("Operate a neutral quest example in the loaded Demo map; use without arguments for help."),
             FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FNeutralQuestTeachingSession::RunConsole),
             ECVF_Default);
+        TeachingPanelCommand = IConsoleManager::Get().RegisterConsoleCommand(
+            TEXT("HorizonQuestDemo.TeachingPanel"),
+            TEXT("Show or close the original three neutral examples in the loaded Demo game/PIE map."),
+            FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FNeutralQuestTeachingPanel::RunConsole),
+            ECVF_Default);
     }
 
     virtual void ShutdownModule() override
     {
         FNeutralQuestTeachingSession::Shutdown();
+        if (TeachingPanelCommand)
+        {
+            IConsoleManager::Get().UnregisterConsoleObject(TeachingPanelCommand);
+            TeachingPanelCommand = nullptr;
+        }
         if (TeachingCommand)
         {
             IConsoleManager::Get().UnregisterConsoleObject(TeachingCommand);
@@ -32,6 +43,7 @@ public:
 
 private:
     IConsoleObject* TeachingCommand = nullptr;
+    IConsoleObject* TeachingPanelCommand = nullptr;
 };
 
 IMPLEMENT_PRIMARY_GAME_MODULE(FHorizonQuestDemoModule, HorizonQuestDemo, "HorizonQuestDemo");

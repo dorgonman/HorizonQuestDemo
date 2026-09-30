@@ -1,6 +1,6 @@
 # HorizonQuest teaching scenario metadata
 
-`scenarios.json` maps three stable teaching IDs to the native Unreal Automation
+`scenarios.json` maps five stable teaching IDs to the native Unreal Automation
 case names. The titles and Given/When/Then text are presentation metadata;
 `sourceTestName` remains the unmodified test identity.
 
@@ -9,6 +9,8 @@ case names. The titles and Given/When/Then text are presentation metadata;
 | `HQST-BDD-001` | `Game.HorizonQuestDemo.Teaching.ExplicitHandIn` |
 | `HQST-BDD-002` | `Game.HorizonQuestDemo.Teaching.EarlyInteraction` |
 | `HQST-BDD-003` | `Game.HorizonQuestDemo.Teaching.ArchiveRestore` |
+| `HQST-BDD-004` | `Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep` |
+| `HQST-BDD-005` | `Game.HorizonQuestDemo.Teaching.FiniteRepeat` |
 
 Capture a unique run manifest after the source and metadata are stable but
 before the Editor build/test starts:
@@ -25,7 +27,7 @@ a new task-owned output directory, and the installed
 `kano-cpp-test-skill/src/shell/reports/common` script directory. `stage` checks
 exact case identities, pass/error/skip state, timestamps, WindowsEditor context,
 build version, source hashes, and Editor DLL/PDB freshness. It stages only the
-three admitted cases, then invokes the installed Kano normalizer and BDD
+five admitted cases, then invokes the installed Kano normalizer and BDD
 renderers. It does not copy raw Unreal logs or reports into public output.
 
 ```text
@@ -40,3 +42,8 @@ adapter's exact-match preflight and post-normalization check are therefore
 required before generated teaching documentation may cite a passed result.
 Absent, failed, skipped, stale, ambiguous, or cross-build evidence is rejected;
 no synthetic or manual smoke result is inferred from this metadata.
+
+The earlier three-case snapshot is historical evidence for its original run,
+not current proof of the expanded five-case suite. Capture, build, and run the
+complete suite again after committing the new source and metadata before
+promoting a five-case result. Do not add cases to an old receipt by hand.

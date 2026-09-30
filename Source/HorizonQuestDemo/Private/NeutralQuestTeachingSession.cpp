@@ -1,4 +1,5 @@
 #include "NeutralQuestTeachingSession.h"
+#include "NeutralQuestTeachingPanel.h"
 
 #include "Engine/World.h"
 #include "UObject/Package.h"
@@ -42,7 +43,13 @@ bool ParseAction(const FString& Name, ENeutralQuestTeachingAction& OutAction)
     if (Lower == TEXT("reset-a")) OutAction = ENeutralQuestTeachingAction::ResetHandIn;
     else if (Lower == TEXT("reset-b")) OutAction = ENeutralQuestTeachingAction::ResetEarlyInteraction;
     else if (Lower == TEXT("reset-c")) OutAction = ENeutralQuestTeachingAction::ResetArchive;
+    else if (Lower == TEXT("reset-d")) OutAction = ENeutralQuestTeachingAction::ResetDependencyOptional;
+    else if (Lower == TEXT("reset-e")) OutAction = ENeutralQuestTeachingAction::ResetFiniteRepeat;
     else if (Lower == TEXT("accept")) OutAction = ENeutralQuestTeachingAction::Accept;
+    else if (Lower == TEXT("accept-step")) OutAction = ENeutralQuestTeachingAction::AcceptStep;
+    else if (Lower == TEXT("prerequisite")) OutAction = ENeutralQuestTeachingAction::CompletePrerequisite;
+    else if (Lower == TEXT("optional")) OutAction = ENeutralQuestTeachingAction::CompleteOptional;
+    else if (Lower == TEXT("fail")) OutAction = ENeutralQuestTeachingAction::Fail;
     else if (Lower == TEXT("collect")) OutAction = ENeutralQuestTeachingAction::Collect;
     else if (Lower == TEXT("lose")) OutAction = ENeutralQuestTeachingAction::LoseSample;
     else if (Lower == TEXT("interact")) OutAction = ENeutralQuestTeachingAction::Interact;
@@ -80,8 +87,15 @@ FNeutralQuestTeachingSession* FNeutralQuestTeachingSession::FindOrCreate(UWorld*
     return Session.Get();
 }
 
+FNeutralQuestTeachingSession* FNeutralQuestTeachingSession::Find(UWorld* World)
+{
+    const TUniquePtr<FNeutralQuestTeachingSession>* Session = Sessions().Find(TWeakObjectPtr<UWorld>(World));
+    return Session ? Session->Get() : nullptr;
+}
+
 void FNeutralQuestTeachingSession::Release(UWorld* World)
 {
+    FNeutralQuestTeachingPanel::CloseWorld(World);
     Sessions().Remove(TWeakObjectPtr<UWorld>(World));
 }
 
@@ -94,6 +108,7 @@ bool FNeutralQuestTeachingSession::HasSession(TWeakObjectPtr<UWorld> World)
 
 void FNeutralQuestTeachingSession::Shutdown()
 {
+    FNeutralQuestTeachingPanel::Shutdown();
     if (WorldCleanupHandle().IsValid())
     {
         FWorldDelegates::OnWorldCleanup.Remove(WorldCleanupHandle());
@@ -119,12 +134,12 @@ void FNeutralQuestTeachingSession::RunConsole(const TArray<FString>& Args, UWorl
     if (Args.Num() != 1 || !ParseAction(Args[0], Action))
     {
         UE_LOG(LogNeutralQuestTeaching, Warning,
-            TEXT("Use HorizonQuestDemo.Teaching <reset-a|reset-b|reset-c|accept|collect|lose|interact|")
+            TEXT("Use HorizonQuestDemo.Teaching <reset-a|reset-b|reset-c|reset-d|reset-e|accept|")
+            TEXT("accept-step|prerequisite|optional|fail|collect|lose|interact|")
             TEXT("ready|unavailable|handin|snapshot|restore|stale|status>."));
         return;
     }
     const bool bAccepted = Session->Perform(Action);
-    Session->bLastActionAccepted = bAccepted;
     UE_LOG(LogNeutralQuestTeaching, Display, TEXT("Action %s: %s"), *Args[0],
         bAccepted ? TEXT("accepted") : TEXT("rejected"));
     Session->LogStatus();
@@ -134,6 +149,8 @@ bool FNeutralQuestTeachingSession::Reset(EScenario NewScenario)
 {
     Clear();
     Model = MakeUnique<FNeutralQuestHostModel>();
+    if (NewScenario == EScenario::DependencyOptional) Model->ConfigureDependencyOptional();
+    if (NewScenario == EScenario::FiniteRepeat) Model->ConfigureFiniteRepeat();
     HandIn.Reset(NewObject<UHorizonQuestDemoHandIn>());
     Observer.Reset(NewObject<UHorizonQuestDemoConditionObserver>());
     if (!HandIn->Bind(Model->Manager.Get(), Model->Context.Get(), Model->StepInfo) ||
@@ -143,11 +160,12 @@ bool FNeutralQuestTeachingSession::Reset(EScenario NewScenario)
         return false;
     }
     Scenario = NewScenario;
-    if (Scenario == EScenario::HandIn || Scenario == EScenario::Archive)
+    if (Scenario != EScenario::EarlyInteraction)
     {
         Model->Context->RecordInteraction();
     }
-    Model->Context->SetProviderState(true, Scenario != EScenario::HandIn);
+    Model->Context->SetProviderState(true,
+        Scenario != EScenario::HandIn && Scenario != EScenario::FiniteRepeat);
     return true;
 }
 
@@ -168,11 +186,32 @@ void FNeutralQuestTeachingSession::Clear()
 
 bool FNeutralQuestTeachingSession::Perform(ENeutralQuestTeachingAction Action)
 {
+    bLastActionAccepted = ExecuteAction(Action);
+    return bLastActionAccepted;
+}
+
+FString FNeutralQuestTeachingSession::GetScenarioLabel() const
+{
+    switch (Scenario)
+    {
+    case EScenario::HandIn: return TEXT("A");
+    case EScenario::EarlyInteraction: return TEXT("B");
+    case EScenario::Archive: return TEXT("C");
+    case EScenario::DependencyOptional: return TEXT("D");
+    case EScenario::FiniteRepeat: return TEXT("E");
+    default: return TEXT("None");
+    }
+}
+
+bool FNeutralQuestTeachingSession::ExecuteAction(ENeutralQuestTeachingAction Action)
+{
     switch (Action)
     {
     case ENeutralQuestTeachingAction::ResetHandIn: return Reset(EScenario::HandIn);
     case ENeutralQuestTeachingAction::ResetEarlyInteraction: return Reset(EScenario::EarlyInteraction);
     case ENeutralQuestTeachingAction::ResetArchive: return Reset(EScenario::Archive);
+    case ENeutralQuestTeachingAction::ResetDependencyOptional: return Reset(EScenario::DependencyOptional);
+    case ENeutralQuestTeachingAction::ResetFiniteRepeat: return Reset(EScenario::FiniteRepeat);
     default: break;
     }
     if (!Model || !HandIn.Get())
@@ -183,7 +222,21 @@ bool FNeutralQuestTeachingSession::Perform(ENeutralQuestTeachingAction Action)
     switch (Action)
     {
     case ENeutralQuestTeachingAction::Accept:
+        if (Scenario == EScenario::FiniteRepeat)
+            return Model->Manager->AcceptQuest(Model->StepInfo, Model->QuestContext(), false);
         return Model->Activate();
+    case ENeutralQuestTeachingAction::AcceptStep:
+        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model->Manager->AcceptQuest(Model->StepInfo, Model->QuestContext(), false);
+    case ENeutralQuestTeachingAction::CompletePrerequisite:
+        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model->Manager->CompleteQuest(Model->PrerequisiteInfo, Model->QuestContext(), true, false);
+    case ENeutralQuestTeachingAction::CompleteOptional:
+        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model->Manager->CompleteQuest(Model->OptionalInfo, Model->QuestContext(), true, false);
+    case ENeutralQuestTeachingAction::Fail:
+        if (Scenario != EScenario::FiniteRepeat) return false;
+        return Model->Manager->CompleteQuest(Model->StepInfo, Model->QuestContext(), false, false);
     case ENeutralQuestTeachingAction::Collect:
         if (Scenario != EScenario::HandIn) return false;
         ++CollectedCount;
@@ -199,11 +252,13 @@ bool FNeutralQuestTeachingSession::Perform(ENeutralQuestTeachingAction Action)
         Model->Context->RecordInteraction();
         return true;
     case ENeutralQuestTeachingAction::ProviderReady:
-        if (Scenario != EScenario::Archive && Scenario != EScenario::HandIn) return false;
-        Model->Context->SetProviderState(true, Scenario == EScenario::Archive || CollectedCount >= 3);
+        if (Scenario != EScenario::Archive && Scenario != EScenario::HandIn &&
+            Scenario != EScenario::FiniteRepeat) return false;
+        Model->Context->SetProviderState(true, Scenario != EScenario::HandIn || CollectedCount >= 3);
         return true;
     case ENeutralQuestTeachingAction::ProviderUnavailable:
-        if (Scenario != EScenario::Archive && Scenario != EScenario::HandIn) return false;
+        if (Scenario != EScenario::Archive && Scenario != EScenario::HandIn &&
+            Scenario != EScenario::FiniteRepeat) return false;
         Model->Context->SetProviderState(false, false);
         return true;
     case ENeutralQuestTeachingAction::Submit:
@@ -230,7 +285,7 @@ void FNeutralQuestTeachingSession::LogStatus() const
 {
     if (!Model)
     {
-        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("No scenario. Run reset-a, reset-b, or reset-c."));
+        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("No scenario. Run reset-a through reset-e."));
         return;
     }
     UE_LOG(LogNeutralQuestTeaching, Display,
@@ -245,4 +300,17 @@ void FNeutralQuestTeachingSession::LogStatus() const
         Model->Context->GetRewardCount(),
         HandIn.Get() && HandIn->GetOperationToken().IsValid(),
         bHasArchive);
+    if (Scenario == EScenario::DependencyOptional)
+    {
+        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("parent_complete=%d prerequisite_complete=%d optional_complete=%d"),
+            Model->Manager->IsQuestSuccess(Model->ParentInfo),
+            Model->Manager->IsQuestSuccess(Model->PrerequisiteInfo),
+            Model->Manager->IsQuestSuccess(Model->OptionalInfo));
+    }
+    if (Scenario == EScenario::FiniteRepeat)
+    {
+        const FHorizonQuestGraphNodeData* Data = Model->Manager->GetQuestData(Model->StepInfo);
+        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("success_count=%d failed_count=%d cap=2"),
+            Data ? Data->SuccessCount : 0, Data ? Data->FailedCount : 0);
+    }
 }

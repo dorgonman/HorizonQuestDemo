@@ -78,10 +78,11 @@ class TeachingBddContractTest(unittest.TestCase):
         return repo_root
 
     def test_three_exact_fresh_cases_pass(self) -> None:
+        # Keep the original contract identity while exercising the expanded suite.
         records = bdd.load_metadata(REPO_ROOT / bdd.METADATA_FILE)
         self.assertEqual({record["scenarioId"] for record in records}, set(bdd.EXPECTED))
         report, durations = bdd.validate_report(self.report_dir, self.started)
-        self.assertEqual(len(report["tests"]), 3)
+        self.assertEqual(len(report["tests"]), 5)
         self.assertEqual(set(durations), set(bdd.EXPECTED.values()))
 
     def test_duplicate_scenario_id_fails(self) -> None:
@@ -97,7 +98,7 @@ class TeachingBddContractTest(unittest.TestCase):
         self.index["tests"].append(extra)
         self.index["succeeded"] += 1
         ET.SubElement(self.suite, "testcase", {"name": orphan, "time": "0.1"})
-        self.suite.set("tests", "4")
+        self.suite.set("tests", str(len(self.suite)))
         self.write_report()
         with self.assertRaisesRegex(bdd.EvidenceError, "raw teaching case discovery mismatch"):
             bdd.validate_report(self.report_dir, self.started)
@@ -111,7 +112,7 @@ class TeachingBddContractTest(unittest.TestCase):
 
     def test_missing_junit_case_fails(self) -> None:
         self.suite.remove(self.suite[0])
-        self.suite.set("tests", "2")
+        self.suite.set("tests", str(len(self.suite)))
         self.write_report()
         with self.assertRaisesRegex(bdd.EvidenceError, "JUnit teaching case discovery mismatch"):
             bdd.validate_report(self.report_dir, self.started)
@@ -119,7 +120,7 @@ class TeachingBddContractTest(unittest.TestCase):
     def test_failed_raw_case_fails(self) -> None:
         self.index["tests"][0]["state"] = "Fail"
         self.index["failed"] = 1
-        self.index["succeeded"] = 2
+        self.index["succeeded"] = len(bdd.EXPECTED) - 1
         self.write_report()
         with self.assertRaisesRegex(bdd.EvidenceError, "failed count"):
             bdd.validate_report(self.report_dir, self.started)

@@ -187,6 +187,122 @@ void FHorizonQuestDemoTeachingSpec::Define()
         TestEqual(TEXT("One real hand-in grants one reward"), Model->Context->GetRewardCount(), 1);
     });
 
+    It("CheckedDependencyAndOptionalStep", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the checked dependency example"), RunOperator(TEXT("reset-d")));
+        const FNeutralQuestHostModel* Model = Session->GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        TestFalse(TEXT("An inactive prerequisite cannot complete"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Checked parent acceptance activates available steps"), RunOperator(TEXT("accept")));
+        TestTrue(TEXT("Required prerequisite is active"), Model->Manager->IsQuestInProgress(Model->PrerequisiteInfo));
+        TestTrue(TEXT("Independent optional sibling is active"), Model->Manager->IsQuestInProgress(Model->OptionalInfo));
+        TestNull(TEXT("Required dependency prevents target acceptance"), Model->Manager->GetQuestData(Model->StepInfo));
+        TestFalse(TEXT("Checked target accept rejects before prerequisite"), RunOperator(TEXT("accept-step")));
+        TestFalse(TEXT("An inactive target cannot hand in"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Rejected operations have no reward"), Model->Context->GetRewardCount(), 0);
+
+        TestTrue(TEXT("Optional sibling completes through the checked API"), RunOperator(TEXT("optional")));
+        TestTrue(TEXT("Optional sibling succeeded"), Model->Manager->IsQuestSuccess(Model->OptionalInfo));
+        TestTrue(TEXT("Optional success does not finish the required prerequisite"),
+            Model->Manager->IsQuestInProgress(Model->PrerequisiteInfo));
+        TestFalse(TEXT("Optional success cannot replace the required dependency"), RunOperator(TEXT("accept-step")));
+        TestEqual(TEXT("The optional row has no configured reward"), Model->Context->GetRewardCount(), 0);
+        TestTrue(TEXT("Checked prerequisite completion unlocks the target"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Required prerequisite succeeded"), Model->Manager->IsQuestSuccess(Model->PrerequisiteInfo));
+        TestFalse(TEXT("Nonrepeatable prerequisite cannot complete twice"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Explicit checked target acceptance now succeeds"), RunOperator(TEXT("accept-step")));
+        TestTrue(TEXT("Target completes through the same hand-in entrypoint"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Required work completes the parent"), Model->Manager->IsQuestSuccess(Model->ParentInfo));
+        TestEqual(TEXT("Only the target grants one external reward"), Model->Context->GetRewardCount(), 1);
+        TestFalse(TEXT("Duplicate target hand-in is rejected"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Duplicate hand-in does not duplicate reward"), Model->Context->GetRewardCount(), 1);
+        const FHorizonQuestGraphNodeData* OptionalData = Model->Manager->GetQuestData(Model->OptionalInfo);
+        if (TestNotNull(TEXT("Optional sibling data"), OptionalData))
+        {
+            TestEqual(TEXT("Target completion never replays optional success"), OptionalData->SuccessCount, 1);
+        }
+
+        TestTrue(TEXT("Reset creates a separate optional-omission attempt"), RunOperator(TEXT("reset-d")));
+        Model = Session->GetModel();
+        if (!TestNotNull(TEXT("Fresh dependency model"), Model)) return;
+        TestEqual(TEXT("Fresh attempt starts with no reward"), Model->Context->GetRewardCount(), 0);
+        TestTrue(TEXT("Accept the fresh parent"), RunOperator(TEXT("accept")));
+        TestTrue(TEXT("Complete only its required prerequisite"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Accept its unlocked target"), RunOperator(TEXT("accept-step")));
+        TestTrue(TEXT("Hand in without completing the optional row"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Zero required optional successes permits parent success"), Model->Manager->IsQuestSuccess(Model->ParentInfo));
+        TestFalse(TEXT("Omitted optional sibling was not silently completed"), Model->Manager->IsQuestSuccess(Model->OptionalInfo));
+        OptionalData = Model->Manager->GetQuestData(Model->OptionalInfo);
+        if (TestNotNull(TEXT("Omitted optional sibling data"), OptionalData))
+        {
+            TestEqual(TEXT("Omitted optional row has no success history"), OptionalData->SuccessCount, 0);
+            TestEqual(TEXT("Omission is not a failed round"), OptionalData->FailedCount, 0);
+        }
+        TestEqual(TEXT("Omission attempt has exactly one target reward"), Model->Context->GetRewardCount(), 1);
+    });
+
+    It("FiniteRepeat", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the finite-repeat example"), RunOperator(TEXT("reset-e")));
+        const FNeutralQuestHostModel* Model = Session->GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        int32 AcceptEffects = 0;
+        int32 CompleteEffects = 0;
+        const FDelegateHandle AcceptHandle = Model->Manager->OnAcceptQuestEventNative.AddLambda(
+            [&AcceptEffects](const FHorizonQuestInfo&, TScriptInterface<IHorizonQuestContextInterface>) { ++AcceptEffects; });
+        const FDelegateHandle CompleteHandle = Model->Manager->OnCompleteQuestEventNative.AddLambda(
+            [&CompleteEffects](const FHorizonQuestInfo&, TScriptInterface<IHorizonQuestContextInterface>, bool) { ++CompleteEffects; });
+        TestTrue(TEXT("First round uses checked acceptance"), RunOperator(TEXT("accept")));
+        const FGuid FirstToken = Session->GetHandIn()->GetOperationToken();
+        TestTrue(TEXT("First round receives a hand-in operation"), FirstToken.IsValid());
+        TestFalse(TEXT("Unsatisfied facts reject success"), RunOperator(TEXT("handin")));
+        TestFalse(TEXT("Unsatisfied facts also reject checked failure"), RunOperator(TEXT("fail")));
+        TestEqual(TEXT("Rejection grants no reward"), Model->Context->GetRewardCount(), 0);
+        TestEqual(TEXT("Rejection emits no completion"), CompleteEffects, 0);
+        const FHorizonQuestGraphNodeData* Data = Model->Manager->GetQuestData(Model->StepInfo);
+        if (TestNotNull(TEXT("First active round data"), Data))
+        {
+            TestEqual(TEXT("Rejection consumes no successful round"), Data->SuccessCount, 0);
+            TestEqual(TEXT("Rejection consumes no failed round"), Data->FailedCount, 0);
+        }
+        TestEqual(TEXT("Rejected hand-in preserves the same retryable token"), Session->GetHandIn()->GetOperationToken(), FirstToken);
+        TestTrue(TEXT("Make first-round facts eligible"), RunOperator(TEXT("ready")));
+        TestTrue(TEXT("First round ends successfully"), RunOperator(TEXT("handin")));
+        TestFalse(TEXT("Consumed success cannot replay"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Success grants its configured reward once"), Model->Context->GetRewardCount(), 1);
+        TestTrue(TEXT("Second round is a legitimate checked reaccept"), RunOperator(TEXT("accept")));
+        const FGuid SecondToken = Session->GetHandIn()->GetOperationToken();
+        TestTrue(TEXT("Reaccept creates a distinct operation"), SecondToken.IsValid() && SecondToken != FirstToken);
+        TestFalse(TEXT("An active round cannot be reaccepted"), RunOperator(TEXT("accept")));
+        TestFalse(TEXT("The first callback cannot submit the second round"), Session->GetHandIn()->Submit(FirstToken));
+        TestTrue(TEXT("Make second-round facts unavailable"), RunOperator(TEXT("unavailable")));
+        TestFalse(TEXT("Unavailable provider rejects checked failure"), RunOperator(TEXT("fail")));
+        TestFalse(TEXT("Unavailable provider rejects checked success"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Second-round rejections have no reward"), Model->Context->GetRewardCount(), 1);
+        TestEqual(TEXT("Only the first terminal outcome emitted completion"), CompleteEffects, 1);
+        TestTrue(TEXT("Restore second-round eligibility"), RunOperator(TEXT("ready")));
+        TestTrue(TEXT("Second round ends through checked failure"), RunOperator(TEXT("fail")));
+        TestTrue(TEXT("Manager reports the failed terminal state"), Model->Manager->IsQuestFailed(Model->StepInfo));
+        Data = Model->Manager->GetQuestData(Model->StepInfo);
+        if (TestNotNull(TEXT("Finite history"), Data))
+        {
+            TestEqual(TEXT("One successful round is retained"), Data->SuccessCount, 1);
+            TestEqual(TEXT("One failed round is retained"), Data->FailedCount, 1);
+        }
+        TestEqual(TEXT("Explicit success and failure reward policies grant two rewards"), Model->Context->GetRewardCount(), 2);
+        TestFalse(TEXT("Failure invalidates its hand-in operation"), Session->GetHandIn()->GetOperationToken().IsValid());
+        TestFalse(TEXT("Success plus failure reaches the positive cap of two"), RunOperator(TEXT("accept")));
+        TestFalse(TEXT("A terminal failure cannot replay"), RunOperator(TEXT("fail")));
+        TestFalse(TEXT("The second callback cannot replay after the cap"), Session->GetHandIn()->Submit(SecondToken));
+        TestEqual(TEXT("Exactly two rounds emitted accept effects"), AcceptEffects, 2);
+        TestEqual(TEXT("Exactly two terminal outcomes emitted complete effects"), CompleteEffects, 2);
+        TestEqual(TEXT("Boundary rejections create no third reward"), Model->Context->GetRewardCount(), 2);
+        Model->Manager->OnAcceptQuestEventNative.Remove(AcceptHandle);
+        Model->Manager->OnCompleteQuestEventNative.Remove(CompleteHandle);
+    });
+
     It("ArchiveRestore", [this]()
     {
         if (!TestNotNull(TEXT("Operator session"), Session)) return;

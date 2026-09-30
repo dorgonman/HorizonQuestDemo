@@ -12,7 +12,13 @@ enum class ENeutralQuestTeachingAction : uint8
     ResetHandIn,
     ResetEarlyInteraction,
     ResetArchive,
+    ResetDependencyOptional,
+    ResetFiniteRepeat,
     Accept,
+    AcceptStep,
+    CompletePrerequisite,
+    CompleteOptional,
+    Fail,
     Collect,
     LoseSample,
     Interact,
@@ -32,6 +38,7 @@ public:
     ~FNeutralQuestTeachingSession();
 
     static FNeutralQuestTeachingSession* FindOrCreate(UWorld* World);
+    static FNeutralQuestTeachingSession* Find(UWorld* World);
     static void Release(UWorld* World);
     static void Shutdown();
     static void RunConsole(const TArray<FString>& Args, UWorld* World);
@@ -49,11 +56,14 @@ public:
     UHorizonQuestDemoConditionObserver* GetObserver() const { return Observer.Get(); }
     int32 GetCollectedCount() const { return CollectedCount; }
     bool WasLastActionAccepted() const { return bLastActionAccepted; }
+    bool HasArchive() const { return bHasArchive; }
+    FString GetScenarioLabel() const;
 
 private:
-    enum class EScenario : uint8 { None, HandIn, EarlyInteraction, Archive };
+    enum class EScenario : uint8 { None, HandIn, EarlyInteraction, Archive, DependencyOptional, FiniteRepeat };
 
     bool Reset(EScenario NewScenario);
+    bool ExecuteAction(ENeutralQuestTeachingAction Action);
     void Clear();
 
     TUniquePtr<FNeutralQuestHostModel> Model;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admit three fresh Unreal teaching cases into the existing Kano BDD renderer.
+"""Admit five fresh Unreal teaching cases into the existing Kano BDD renderer.
 
 The Kano compatibility normalizer matches sourceTestName by substring. This
 adapter first proves exact identity in both Unreal index.json and JUnit, then
@@ -25,6 +25,8 @@ EXPECTED = {
     "HQST-BDD-001": "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
     "HQST-BDD-002": "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
     "HQST-BDD-003": "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+    "HQST-BDD-004": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+    "HQST-BDD-005": "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
 }
 SOURCE_FILE = Path("Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp")
 METADATA_FILE = Path(".kano/bdd-teaching/scenarios.json")
@@ -542,7 +544,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.repo_root, args.report_dir, args.run_manifest, args.output_root,
                 args.kano_scripts_dir, binary, pdb,
             )
-            print(f"verified 3/3 exact teaching cases; Kano BDD index: {output}")
+            print(f"verified {len(EXPECTED)}/{len(EXPECTED)} exact teaching cases; Kano BDD index: {output}")
     except EvidenceError as exc:
         print(f"HorizonQuest teaching BDD: {exc}", file=sys.stderr)
         return 1

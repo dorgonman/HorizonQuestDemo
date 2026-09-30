@@ -8,6 +8,35 @@ context, hand-in operation boundary, and independent reward ledger. The
 Archive contains quest-manager state; it does not contain host facts, provider
 availability, or external rewards.
 
+## Panel controls
+
+After starting Play In Editor on the teaching map, enter
+`HorizonQuestDemo.TeachingPanel show` once and select **C: Archive restore**.
+Showing or closing the panel preserves an existing A/B/C session; selecting C
+or **Reset this example** creates a fresh transient attempt. The panel actions
+use the same session operations as the console walkthrough.
+
+| Console action | Panel button |
+|---|---|
+| `accept` / `handin` | Accept / Explicit hand-in |
+| `snapshot` / `restore` | Snapshot manager / Restore manager |
+| `unavailable` | Provider unavailable |
+| `stale` | Try old callback |
+
+Panel walkthrough checklist:
+
+- Select C, Accept, then Snapshot manager.
+- Explicit hand-in completes the quest and records one external reward.
+- Provider unavailable, then Restore manager: the step returns to in-progress.
+- Provider state stays unavailable and the external reward stays one.
+- Try old callback is rejected; Restore manager again replays no effects.
+- Inspect the panel status readout, then close and reopen it: the A/B/C
+  session remains. Real world unload closes the old panel and releases its session.
+- Tab/Shift+Tab moves focus; Enter/Space activates a focused button;
+  Escape or Close panel closes only the panel.
+
+This operator checklist is separate from any automated UI receipt or human smoke result.
+
 ## Walkthrough
 
 ```text
@@ -57,11 +86,21 @@ _Generated from Kano scenario metadata and a staged Unreal Automation result; do
 
 ### Verification
 
-- Verification: **passed for the captured source/build snapshot** (not a future run).
-- Run: `WindowsEditor`, UE `5.8`, build `5.8.0.192.243`; report `2026.09.29-08.19.11` UTC.
-- Source revisions: Demo `e0306890611587e1bf6aacb75e71624b21498858`, plugin `16d490be2a89acc94f969df80a3b01c5570d0a33`.
-- Evidence: the Unreal adapter admitted three public-safe exact native cases; Kano report validation had zero errors and warnings.
-- Raw Unreal index/JUnit were validated upstream but are not in this public-safe stage; this page does not re-hash them.
+- Verification: **historical pass only; no current verified result**.
+- Reason: scenario source or metadata changed after the run.
+- Prior run source revision: Demo `e0306890611587e1bf6aacb75e71624b21498858`.
 
 The result covers the native automation case only. It does not prove a human/UI walkthrough.
 <!-- HQST-TEACHING-GENERATED:END HQST-BDD-003 -->
+
+<!-- HQST-TEACHING-UI:BEGIN HQST-BDD-003 -->
+## Panel UI verification
+
+_Generated separately from semantic BDD verification; do not edit this block._
+
+- Automated routed-input verification: **unverified; no current verified UI result**.
+- Reason: no admitted UI evidence.
+
+Human mouse/keyboard walkthrough: **not performed**. Automated Engine input is not OS-physical input or human certification.
+Screenshots document rendered panel state; **no visual-regression comparison was performed**. UI evidence does not promote semantic BDD results.
+<!-- HQST-TEACHING-UI:END HQST-BDD-003 -->
