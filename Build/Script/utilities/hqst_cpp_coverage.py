@@ -178,6 +178,14 @@ def classify_test(identity: str) -> str:
         return TEACHING_INTENT
     if identity.startswith("Plugin.HorizonQuestDemo.Host"):
         return "in-memory host/plugin integration"
+    if identity == "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota":
+        return "in-memory host/plugin integration"
+    if identity.startswith((
+        "Plugin.HorizonQuest.GraphAggregate.",
+        "Plugin.HorizonQuest.DataContainer.",
+        "Plugin.HorizonQuestFlag.DataContainer.",
+    )):
+        return "isolated/unit-style"
     if "/Game/_HorizonQuestDemo/Map/" in identity and identity.startswith("Plugin.HorizonQuest"):
         return "real-map functional/integration"
     if identity.startswith("Plugin.HorizonQuest.MapOpenFixture.") or identity.startswith(

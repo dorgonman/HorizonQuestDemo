@@ -211,6 +211,8 @@ we can retrive current acceptable/completable quest using given QuestContext, or
 
 It also support Serialization, so we can Save/Load player's quest progress using GetArchiveData/SetArchiveData with [Unreal SaveGame system](https://docs.unrealengine.com/4.26/en-US/InteractiveExperiences/SaveGame/).
 
+Graph-state queries follow the [aggregate state and optional-capacity contract](Plugins/HorizonQuest/docs/graph-aggregate-state.md).
+
 
 -----------------------
 User Guide: FlagManager

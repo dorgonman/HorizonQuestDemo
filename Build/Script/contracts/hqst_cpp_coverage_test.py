@@ -27,6 +27,8 @@ UNIT_ID = "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once 
 MAP_ID = "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.A case"
 HOST_ID = "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry"
 TEACHING_ID = "Game.HorizonQuestDemo.Teaching.ExplicitHandIn"
+GRAPH_UNIT_ID = "Plugin.HorizonQuest.GraphAggregate.StateAndOptionalCapacity"
+GRAPH_INTEGRATION_ID = "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota"
 
 
 class CoverageContractTest(unittest.TestCase):
@@ -109,6 +111,83 @@ class CoverageContractTest(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(coverage.CoverageError, "did not succeed"):
             coverage.read_tests(path, 1)
+
+    def test_graph_aggregate_intent_distinguishes_checked_parent_integration(self) -> None:
+        report = coverage.read_tests(self.write_report("graph-tests.json", [GRAPH_UNIT_ID, GRAPH_INTEGRATION_ID]), 2)
+        self.assertEqual(report["groups"]["isolated/unit-style"]["sourceTestNames"], [GRAPH_UNIT_ID])
+        self.assertEqual(
+            report["groups"]["in-memory host/plugin integration"]["sourceTestNames"],
+            [GRAPH_INTEGRATION_ID],
+        )
+
+    def test_graph_aggregate_classification_keeps_other_prefixes_unclassified(self) -> None:
+        for identity in (
+            "Plugin.HorizonQuest.GraphAggregate",
+            "Plugin.HorizonQuest.GraphAggregateOther.StateAndOptionalCapacity",
+            "Plugin.HorizonQuest.Container.StateAndOptionalCapacity",
+            "Plugin.HorizonQuestFlag.NewWave.StateAndOptionalCapacity",
+        ):
+            with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
+                coverage.classify_test(identity)
+
+    def test_graph_aggregate_named_routes_reject_mixed_intents(self) -> None:
+        xml = self.write_xml("graph-route.xml", [(QUEST, {1: 1})])
+        args = SimpleNamespace(coverage=xml, expected_tests=1, intent="isolated/unit-style",
+                               provider="synthetic", test_filter="Plugin.HorizonQuest.GraphAggregate")
+        with patch.object(coverage, "build_identity", return_value={"binaryAndPdb": "same"}):
+            args.tests = self.write_report("graph-unit.json", [GRAPH_UNIT_ID])
+            self.assertEqual(coverage.route(args)["tests"]["count"], 1)
+            args.tests = self.write_report("graph-integration.json", [GRAPH_INTEGRATION_ID])
+            with self.assertRaisesRegex(coverage.CoverageError, "outside"):
+                coverage.route(args)
+            args.intent = "in-memory host/plugin integration"
+            self.assertEqual(coverage.route(args)["tests"]["count"], 1)
+            args.tests = self.write_report("graph-mixed.json", [GRAPH_UNIT_ID, GRAPH_INTEGRATION_ID])
+            args.expected_tests = 2
+            with self.assertRaisesRegex(coverage.CoverageError, "outside"):
+                coverage.route(args)
+
+    def test_graph_aggregate_mixed_baseline_keeps_legacy_and_teaching_intents(self) -> None:
+        xml = self.full_xml("graph-baseline.xml")
+        report = self.write_report(
+            "graph-baseline-tests.json", [UNIT_ID, MAP_ID, HOST_ID, TEACHING_ID, GRAPH_UNIT_ID, GRAPH_INTEGRATION_ID]
+        )
+        build_log = self.root / "editor-build.log"
+        build_log.write_text("Result: Succeeded\n", encoding="utf-8")
+        args = SimpleNamespace(coverage=xml, tests=report, expected_tests=6, repo_root=self.root,
+                               demo_revision="a" * 40, plugin_revision="b" * 40,
+                               editor_build_log=build_log, provider="synthetic",
+                               test_filter="retained baseline + graph aggregate")
+        with patch.object(coverage, "build_identity", return_value={"binaryAndPdb": "same"}), patch.object(
+            coverage, "source_inventory", return_value={QUEST, FLAG, DEMO}
+        ):
+            groups = coverage.baseline(args)["tests"]["groups"]
+        self.assertEqual(set(groups), {*coverage.LEGACY_INTENTS, coverage.TEACHING_INTENT})
+        self.assertEqual(groups["isolated/unit-style"]["sourceTestNames"], sorted([UNIT_ID, GRAPH_UNIT_ID]))
+        self.assertEqual(
+            groups["in-memory host/plugin integration"]["sourceTestNames"], sorted([HOST_ID, GRAPH_INTEGRATION_ID])
+        )
+        self.assertEqual(groups["real-map functional/integration"]["sourceTestNames"], [MAP_ID])
+        self.assertEqual(groups[coverage.TEACHING_INTENT]["sourceTestNames"], [TEACHING_ID])
+
+    def test_data_container_intent_is_unit_for_quest_and_flag(self) -> None:
+        identities = [
+            "Plugin.HorizonQuest.DataContainer.MutationAndKeyIsolation",
+            "Plugin.HorizonQuestFlag.DataContainer.MutationAndKeyIsolation",
+        ]
+        report = coverage.read_tests(self.write_report("container-tests.json", identities), len(identities))
+        self.assertEqual(set(report["groups"]), {"isolated/unit-style"})
+        self.assertEqual(report["groups"]["isolated/unit-style"]["sourceTestNames"], sorted(identities))
+
+    def test_data_container_classification_keeps_unknown_siblings_unclassified(self) -> None:
+        for identity in (
+            "Plugin.HorizonQuest.DataContainer",
+            "Plugin.HorizonQuestFlag.DataContainer",
+            "Plugin.HorizonQuest.DataContainerOther.MutationAndKeyIsolation",
+            "Plugin.HorizonQuestFlag.DataContainerOther.MutationAndKeyIsolation",
+        ):
+            with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
+                coverage.classify_test(identity)
 
     def test_route_accepts_one_intent_and_rejects_mixed_discovery(self) -> None:
         xml = self.write_xml("route.xml", [(QUEST, {1: 1})])
