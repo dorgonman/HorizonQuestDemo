@@ -1,0 +1,241 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-audit",
+  "schemaVersion": 1,
+  "phase": "A0 baseline",
+  "provider": "opencppcoverage",
+  "buildIdentity": {
+    "engine": "5.8.1 CL56057345",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "56a834784afdeebb715b87708240446eddc01818",
+    "pluginRevision": "a737ece1c28b4117f1894e2be4a9519440627326",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "3bf0e95851c546607dcb95e09837f3a386dca380f320f9dec81b3601f7fcd551",
+        "HorizonQuestFlag": "bbe95db8e8a065b5db7187f3a373c5c73cfa589fa65902e8d23bd0cdcf36a619",
+        "HorizonQuestDemo": "e156d23795b0aa61093853e36ba132e176a5d1495abe339e64dc2928d61be03b",
+        "HorizonQuestEditor": "07ae4e248ed04d11af473e7cb40c29d5cb3a1019b45161ea53f0bf30e0a31534",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "780d37fb8a44b1eda6298660d13b2f982b1af206e0ea0d0247a30b271193cf38"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "60d0d2954ed41f456bb428219e76286931b01d0fbe06088e103b0fff60bab63a"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "849da745c5ebd2f0cf51978620f8c2a91842b75cac5531be3b5d4b8d1df70808"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "c4b52b6ed93a3cb5bdd7f16da5650b3ea4d48f6d36013f8dbae4b560a4101002"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "f5e522bb83d22fdfcd568c11c2c5733a21e0d7816e34047d48872d52611d0057"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "df882fdf003c3dbf40829cfc969680a8048bb575179ffcc00bdbec33b1efcfdb"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "ebfe116b586da4b20621a213996e0ddea19ea2af6800274907f3cb26992dee9a"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "db9a130c1020bbf3fedb18fa536c8b0319a0baba686b4c761a70ed9925b2ab7c"
+        }
+      }
+    }
+  },
+  "rawEvidence": {
+    "cobertura": {
+      "name": "cobertura.xml",
+      "sha256": "eacbf6c422bf17d7298767068b976f520e5c68cdb4967dd7f68ca2898970db3d",
+      "covered": 3475,
+      "valid": 5963
+    },
+    "automation": {
+      "name": "index.json",
+      "sha256": "990838310699986f2e9e1096c64d20cdf6fc166c61b700e9a6d2106b72691535"
+    },
+    "editorBuild": {
+      "name": "editor-build.log",
+      "sha256": "d1421ee42ec91fc88be3d88abbee3079b3b1c577ced48371b6eb92efd803ee99"
+    },
+    "testFilter": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuestDemo.HostArchive+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat"
+  },
+  "tests": {
+    "createdUtc": "2026.10.01-04.20.43",
+    "count": 47,
+    "success": 46,
+    "successWithWarnings": 1,
+    "groups": {
+      "in-memory host/plugin integration": {
+        "count": 16,
+        "sourceTestNames": [
+          "Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh",
+          "Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes",
+          "Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn",
+          "Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness",
+          "Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation",
+          "Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched",
+          "Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown",
+          "Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility",
+          "Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore",
+          "Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept",
+          "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry",
+          "Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects",
+          "Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback",
+          "Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate",
+          "Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation",
+          "Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation"
+        ]
+      },
+      "isolated/unit-style": {
+        "count": 9,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results",
+          "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion",
+          "Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs",
+          "Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects"
+        ]
+      },
+      "real-map functional/integration": {
+        "count": 17,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete ",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting",
+          "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization",
+          "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap"
+        ]
+      },
+      "teaching functional": {
+        "count": 5,
+        "sourceTestNames": [
+          "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+          "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+          "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+          "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+          "Game.HorizonQuestDemo.Teaching.FiniteRepeat"
+        ]
+      }
+    },
+    "perIntentLineSets": "not measured: one combined coverage collection cannot attribute hits to intent groups"
+  },
+  "denominator": {
+    "method": "unique file:line Cobertura records in the three production source modules, including inline headers",
+    "exclusions": [
+      ".spec.cpp",
+      "/Test/",
+      "/Tests/",
+      "Engine/unrelated modules"
+    ],
+    "combinedProduction": {
+      "covered": 1624,
+      "valid": 2613,
+      "percent": 62.15
+    },
+    "modules": {
+      "HorizonQuest": {
+        "covered": 1070,
+        "valid": 1753,
+        "percent": 61.04
+      },
+      "HorizonQuestFlag": {
+        "covered": 125,
+        "valid": 185,
+        "percent": 67.57
+      },
+      "HorizonQuestDemo": {
+        "covered": 429,
+        "valid": 675,
+        "percent": 63.56
+      },
+      "HorizonQuestEditor": {
+        "covered": 0,
+        "valid": 0,
+        "percent": null
+      }
+    },
+    "providerSourceLineRecords": {
+      "covered": 3475,
+      "valid": 5963
+    },
+    "outsideIntendedSourceRecords": {
+      "covered": 0,
+      "valid": 0
+    },
+    "repeatedHeaderOrFileLineRecordsRemoved": {
+      "covered": 156,
+      "valid": 180
+    },
+    "excludedTestCode": {
+      "counts": {
+        "covered": 1695,
+        "valid": 3170,
+        "percent": 53.47
+      },
+      "files": [
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestGraphAggregate.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestMapOpenFixture.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlag.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutation.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.h",
+        "Plugins/HorizonQuest/Tests/Private/HorizonQuestMapOpenFixture.h",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoArchive.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoConditions.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoHandIn.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingLifecycle.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingUI.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestTeachingPIEFixture.h"
+      ]
+    },
+    "sourceCppWithoutExecutableRecords": [
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestCharacter.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestType.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestContextInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestExtraDataInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/DataTable/HorizonQuestFlagTableRow.cpp"
+    ],
+    "sourceCppWithoutExecutableRecordsReason": "include/UE reflection-only translation units; no executable Cobertura records",
+    "editorStatus": "unmeasured in -game collection",
+    "networkPieStatus": "unmeasured in this game-context collection"
+  }
+}

@@ -115,6 +115,12 @@ The RED/GREEN receipt additionally pins unfixed/fixed Runtime, spec and DLL/PDB.
 
 ## Publication and limits
 
+The final wave retains all 38 aggregate identities and the Runtime repair on the
+new 0027 build. Final 47/76 game-context collections, PIE4/lifecycle3/routed UI4,
+92 synthetic checks and complete Win64 BuildPlugin UAT are recorded in
+[the final wave acceptance note](HQST-TSK-0027.md). Final core attribution remains
+Quest +1, Flag +0, Demo +0; the full package is not inferred from compile alone.
+
 `HorizonQuestDemo Win64 Shipping` completed successfully on this checkpoint
 with installed UE 5.8.1. The fresh log is
 `Intermediate/ValidationEvidence/HQST0025_0026Gate/shipping-build.log`.
@@ -124,8 +130,9 @@ reviewed feature `b76ad098fc0b15c314e2d46f777b9379e45a2adc` maps to authoritativ
 main `a737ece1c28b4117f1894e2be4a9519440627326`. The integrated commit has one
 parent and exactly the reviewed feature tree. Demo gitlink/docs publication and
 canonical backlog closing publication are separate steps.
-Complete local BuildPlugin packaging is scheduled after the final wave source
-stops competing with Editor/test jobs; a Shipping compile is not package proof.
+Complete local BuildPlugin packaging was deferred until final wave source stopped
+competing with Editor/test jobs, then passed as linked above; a Shipping compile
+alone is not package proof.
 No release, upload, tag, sign or licensing operation is authorized.
 
 Only the approved four-state snapshot contract is asserted. Malformed snapshots,

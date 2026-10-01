@@ -189,6 +189,21 @@ class CoverageContractTest(unittest.TestCase):
             with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
                 coverage.classify_test(identity)
 
+    def test_flag_mutation_intent_is_unit(self) -> None:
+        self.assertEqual(
+            coverage.classify_test("Plugin.HorizonQuestFlag.FlagMutation.MutationEventHistory"),
+            "isolated/unit-style",
+        )
+
+    def test_flag_mutation_classification_keeps_unknown_siblings_unclassified(self) -> None:
+        for identity in (
+            "Plugin.HorizonQuestFlag.FlagMutation",
+            "Plugin.HorizonQuestFlag.FlagMutationOther.MutationEventHistory",
+            "Plugin.HorizonQuest.FlagMutation.MutationEventHistory",
+        ):
+            with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
+                coverage.classify_test(identity)
+
     def test_route_accepts_one_intent_and_rejects_mixed_discovery(self) -> None:
         xml = self.write_xml("route.xml", [(QUEST, {1: 1})])
         report = self.write_report("route-report.json", [UNIT_ID])

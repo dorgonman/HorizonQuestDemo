@@ -62,6 +62,12 @@ are outside this normal-container contract.
 
 ## Publication gate
 
+Final wave reruns preserve all 20 mirrored identities on the same final build as
+0027: exact retained47 + added76, real PIE4, lifecycle3, routed UI4 and tooling92.
+Complete local Win64 BuildPlugin UAT also passed. See
+[the final acceptance note](HQST-TSK-0027.md); no container Runtime change or
+coverage uplift is invented by the final collection.
+
 Plugin source converged through Azure PR 331 to
 `a737ece1c28b4117f1894e2be4a9519440627326` with the reviewed feature tree.
 This checkpoint precedes Demo gitlink convergence and canonical closing

@@ -184,6 +184,7 @@ def classify_test(identity: str) -> str:
         "Plugin.HorizonQuest.GraphAggregate.",
         "Plugin.HorizonQuest.DataContainer.",
         "Plugin.HorizonQuestFlag.DataContainer.",
+        "Plugin.HorizonQuestFlag.FlagMutation.",
     )):
         return "isolated/unit-style"
     if "/Game/_HorizonQuestDemo/Map/" in identity and identity.startswith("Plugin.HorizonQuest"):

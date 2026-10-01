@@ -222,6 +222,8 @@ You can see FlagManager as help or simpler version of Quest System.
 
 FlagManager didn't have any dependency check, it simply keep record of GameplayTag's trigger count.
 
+Flag presence, count changes, removal and silent Archive restore follow the [mutation-event contract](Plugins/HorizonQuest/docs/flag-mutation-semantics.md).
+
 The design goal of FlagManager is to help user design complex Quest Requirement, for example, if player need to slay 5 Goblins in order to pass the quest, you can keep the count in the FlagManager and check the count in Requirement to see if player can pass the Quest.
 
 Check here to see how to implement FlagManager:/Game/_HorizonQuestDemo/_Subsystem/Quest/Blueprint/Requirement/BP_QuestFlagRequirement
