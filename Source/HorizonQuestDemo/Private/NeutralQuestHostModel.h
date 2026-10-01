@@ -85,4 +85,5 @@ struct FNeutralQuestHostModel
     // Content configuration only; all operator transitions still use checked manager APIs.
     void ConfigureDependencyOptional();
     void ConfigureFiniteRepeat();
+    void ConfigureDiagnosticContext();
 };

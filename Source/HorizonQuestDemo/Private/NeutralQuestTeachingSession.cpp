@@ -1,5 +1,6 @@
 #include "NeutralQuestTeachingSession.h"
 #include "NeutralQuestTeachingPanel.h"
+#include "NeutralQuestDiagnosticPanel.h"
 
 #include "Engine/World.h"
 #include "UObject/Package.h"
@@ -45,6 +46,7 @@ bool ParseAction(const FString& Name, ENeutralQuestTeachingAction& OutAction)
     else if (Lower == TEXT("reset-c")) OutAction = ENeutralQuestTeachingAction::ResetArchive;
     else if (Lower == TEXT("reset-d")) OutAction = ENeutralQuestTeachingAction::ResetDependencyOptional;
     else if (Lower == TEXT("reset-e")) OutAction = ENeutralQuestTeachingAction::ResetFiniteRepeat;
+    else if (Lower == TEXT("reset-context")) OutAction = ENeutralQuestTeachingAction::ResetContextInspection;
     else if (Lower == TEXT("accept")) OutAction = ENeutralQuestTeachingAction::Accept;
     else if (Lower == TEXT("accept-step")) OutAction = ENeutralQuestTeachingAction::AcceptStep;
     else if (Lower == TEXT("prerequisite")) OutAction = ENeutralQuestTeachingAction::CompletePrerequisite;
@@ -95,6 +97,7 @@ FNeutralQuestTeachingSession* FNeutralQuestTeachingSession::Find(UWorld* World)
 
 void FNeutralQuestTeachingSession::Release(UWorld* World)
 {
+    FNeutralQuestDiagnosticPanel::CloseWorld(World);
     FNeutralQuestTeachingPanel::CloseWorld(World);
     Sessions().Remove(TWeakObjectPtr<UWorld>(World));
 }
@@ -108,6 +111,7 @@ bool FNeutralQuestTeachingSession::HasSession(TWeakObjectPtr<UWorld> World)
 
 void FNeutralQuestTeachingSession::Shutdown()
 {
+    FNeutralQuestDiagnosticPanel::Shutdown();
     FNeutralQuestTeachingPanel::Shutdown();
     if (WorldCleanupHandle().IsValid())
     {
@@ -134,7 +138,7 @@ void FNeutralQuestTeachingSession::RunConsole(const TArray<FString>& Args, UWorl
     if (Args.Num() != 1 || !ParseAction(Args[0], Action))
     {
         UE_LOG(LogNeutralQuestTeaching, Warning,
-            TEXT("Use HorizonQuestDemo.Teaching <reset-a|reset-b|reset-c|reset-d|reset-e|accept|")
+            TEXT("Use HorizonQuestDemo.Teaching <reset-a|reset-b|reset-c|reset-d|reset-e|reset-context|accept|")
             TEXT("accept-step|prerequisite|optional|fail|collect|lose|interact|")
             TEXT("ready|unavailable|handin|snapshot|restore|stale|status>."));
         return;
@@ -151,6 +155,7 @@ bool FNeutralQuestTeachingSession::Reset(EScenario NewScenario)
     Model = MakeUnique<FNeutralQuestHostModel>();
     if (NewScenario == EScenario::DependencyOptional) Model->ConfigureDependencyOptional();
     if (NewScenario == EScenario::FiniteRepeat) Model->ConfigureFiniteRepeat();
+    if (NewScenario == EScenario::ContextInspection) Model->ConfigureDiagnosticContext();
     HandIn.Reset(NewObject<UHorizonQuestDemoHandIn>());
     Observer.Reset(NewObject<UHorizonQuestDemoConditionObserver>());
     if (!HandIn->Bind(Model->Manager.Get(), Model->Context.Get(), Model->StepInfo) ||
@@ -199,6 +204,7 @@ FString FNeutralQuestTeachingSession::GetScenarioLabel() const
     case EScenario::Archive: return TEXT("C");
     case EScenario::DependencyOptional: return TEXT("D");
     case EScenario::FiniteRepeat: return TEXT("E");
+    case EScenario::ContextInspection: return TEXT("F");
     default: return TEXT("None");
     }
 }
@@ -212,6 +218,7 @@ bool FNeutralQuestTeachingSession::ExecuteAction(ENeutralQuestTeachingAction Act
     case ENeutralQuestTeachingAction::ResetArchive: return Reset(EScenario::Archive);
     case ENeutralQuestTeachingAction::ResetDependencyOptional: return Reset(EScenario::DependencyOptional);
     case ENeutralQuestTeachingAction::ResetFiniteRepeat: return Reset(EScenario::FiniteRepeat);
+    case ENeutralQuestTeachingAction::ResetContextInspection: return Reset(EScenario::ContextInspection);
     default: break;
     }
     if (!Model || !HandIn.Get())
@@ -285,7 +292,7 @@ void FNeutralQuestTeachingSession::LogStatus() const
 {
     if (!Model)
     {
-        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("No scenario. Run reset-a through reset-e."));
+        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("No scenario. Run reset-a through reset-e or reset-context."));
         return;
     }
     UE_LOG(LogNeutralQuestTeaching, Display,

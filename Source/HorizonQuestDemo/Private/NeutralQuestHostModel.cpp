@@ -55,3 +55,16 @@ void FNeutralQuestHostModel::ConfigureFiniteRepeat()
     StepGraph->SuperQuestRowName = NAME_None;
     Manager->SetQuestGraph(StepGraph.Get());
 }
+
+void FNeutralQuestHostModel::ConfigureDiagnosticContext()
+{
+    // Authored transient content only. The manager retains its existing package-name context policy.
+    const FSoftClassPath ExpectedContext(UHorizonQuestDemoNeutralContext::StaticClass());
+    for (const FName RowName : { ParentId, StepId })
+    {
+        FHorizonQuestTableRow Row = *Table->FindRow<FHorizonQuestTableRow>(RowName, TEXT("Diagnostics"));
+        Row.QuestContexts_AcceptedFrom.Add(ExpectedContext);
+        Row.QuestContexts_CompletedBy.Add(ExpectedContext);
+        Table->AddRow(RowName, Row);
+    }
+}

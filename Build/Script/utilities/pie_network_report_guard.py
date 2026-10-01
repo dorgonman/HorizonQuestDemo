@@ -41,12 +41,22 @@ TEACHING_UI_CASES = frozenset(
         "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
     }
 )
+DIAGNOSTIC_UI_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.DiagnosticUI.SelectionPhaseAndCheckedRefresh",
+        "Game.HorizonQuestDemo.DiagnosticUI.RequirementPresentationOnDemandReadOnly",
+        "Game.HorizonQuestDemo.DiagnosticUI.ContextMismatchMetadataAndRenderCapture",
+        "Game.HorizonQuestDemo.DiagnosticUI.CloseReopenAndWorldUnloadIsolation",
+    }
+)
 REPORT_PROFILES = {
     "network": REQUIRED_CASES,
     "teaching-lifecycle": TEACHING_LIFECYCLE_CASES,
     "teaching-ui": TEACHING_UI_CASES,
     "diagnostics": DIAGNOSTIC_CASES,
+    "diagnostic-ui": DIAGNOSTIC_UI_CASES,
 }
+REPORT_LABELS = {"diagnostics": "Editor diagnostics", "diagnostic-ui": "Routed diagnostic UI"}
 TIMESTAMP_FORMAT = "%Y.%m.%d-%H.%M.%S"
 TIMESTAMP_RESOLUTION_SECONDS = 1.0
 
@@ -156,7 +166,7 @@ def validate_report(report_dir: Path, started_epoch: float, profile: str = "netw
             raise GuardError(f"test did not succeed: {identity}: {test.get('state')!r}")
         if _nonnegative_count(test, "errors") != 0:
             raise GuardError(f"test reported errors: {identity}")
-        _nonnegative_count(test, "warnings")  # Successful PIE cases may emit engine warnings.
+        _nonnegative_count(test, "warnings")  # Successful Editor cases may emit engine warnings.
         if _timestamp(test.get("dateTime"), f"{identity} dateTime") + TIMESTAMP_RESOLUTION_SECONDS < started_epoch:
             raise GuardError(f"stale test result: {identity}")
         instances = test.get("deviceInstance")
@@ -168,7 +178,7 @@ def validate_report(report_dir: Path, started_epoch: float, profile: str = "netw
     if observed != required_cases:
         missing = sorted(required_cases - observed)
         unexpected = sorted(observed - required_cases)
-        label = "Editor diagnostics" if profile == "diagnostics" else "PIE"
+        label = REPORT_LABELS.get(profile, "PIE")
         raise GuardError(f"{label} case discovery mismatch; missing={missing}, unexpected={unexpected}")
 
     succeeded = _nonnegative_count(report, "succeeded")
@@ -200,14 +210,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             data = validate_report(args.report_dir, args.started_epoch, args.profile)
             case_count = len(REPORT_PROFILES[args.profile])
-            label = "Editor diagnostics" if args.profile == "diagnostics" else f"PIE {args.profile}"
+            label = REPORT_LABELS.get(args.profile, f"PIE {args.profile}")
             print(
                 f"ok: {label} report: {case_count}/{case_count} exact cases succeeded on WindowsEditor "
                 f"(cases_with_warnings={data['succeededWithWarnings']})"
             )
     except GuardError as exc:
         profile = getattr(args, "profile", "network")
-        label = "Editor diagnostics" if profile == "diagnostics" else f"PIE {profile}"
+        label = REPORT_LABELS.get(profile, f"PIE {profile}")
         print(f"{label} guard: {exc}", file=sys.stderr)
         return 1
     return 0

@@ -1,0 +1,386 @@
+{
+  "schemaName": "horizonquest.diagnostic-ui-execution-evidence",
+  "schemaVersion": 1,
+  "recordedAfterExecutionUtc": "2026-10-01T08:57:09.413448+00:00",
+  "sourceAndBuild": {
+    "engine": "UE5.8.1 CL56057345 installed",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "8d33911ad44929ecc6fe4630b3d56c430d64646b",
+    "pluginRevision": "eec6c8bea87931efc9bbe77e064da96a3859ec87",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "f702f91f8535ebe06539dd733f2677743c0c6f5868c0a515fcf73e538d297929",
+        "HorizonQuestFlag": "bbe95db8e8a065b5db7187f3a373c5c73cfa589fa65902e8d23bd0cdcf36a619",
+        "HorizonQuestDemo": "aa59e2c7817db99cdfd47e5b201e32d364b53e45f1fa5e2965f02469fa767229",
+        "HorizonQuestEditor": "721f467d0d07b5bc0ddfd0d3b0a68f47ca2fe7dbf6a561bb4b0f6e7028d61acf",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "2ccabf1c43a33536c8c202fcd38332687c6576d273923f4f778cdaeac5ef4b4d"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "71c934e7e582c73d3811c8f186008f6d6cf4b9d0799cefcd3238035736207e02"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "849da745c5ebd2f0cf51978620f8c2a91842b75cac5531be3b5d4b8d1df70808"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "c4b52b6ed93a3cb5bdd7f16da5650b3ea4d48f6d36013f8dbae4b560a4101002"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "051ec908d5dcc4421d9787117da928767c795d7b798b0f10ba6d646a506468f4"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "cfc9a8f294ba385f5d18eda22fddd20422203815932a537a10f4ca713c27e4fa"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "8afc8bedf7feaa42b8acd512f8b48b4c2068404c12c7eba791d33e19dea76e92"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "0c74d1ff8f0ac93444c0692c8809092c1f54ec3ef85afcf3fa2b912dbe34a331"
+        }
+      }
+    }
+  },
+  "buildVersion": "5.8.0.192.299",
+  "reports": {
+    "diagnostic-ui": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\diagnostic_ui\\run-GwP0Nn3e\\5.8.0.192.299\\Development\\EditorTestReport\\Result\\index.json",
+      "sha256": "04341c6b4ece7986e102fea184a98c3c38acd7ab0eb5d868d7822fa0866b1630",
+      "createdUtc": "2026.10.01-08.42.14",
+      "caseNames": [
+        "Game.HorizonQuestDemo.DiagnosticUI.CloseReopenAndWorldUnloadIsolation",
+        "Game.HorizonQuestDemo.DiagnosticUI.ContextMismatchMetadataAndRenderCapture",
+        "Game.HorizonQuestDemo.DiagnosticUI.RequirementPresentationOnDemandReadOnly",
+        "Game.HorizonQuestDemo.DiagnosticUI.SelectionPhaseAndCheckedRefresh"
+      ],
+      "count": 4,
+      "success": 0,
+      "successWithWarnings": 4,
+      "warningEntries": 49,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844134.5811415
+    },
+    "retained-ui": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\teaching_ui\\run-KxwntqFz\\5.8.0.192.299\\Development\\EditorTestReport\\Result\\index.json",
+      "sha256": "5848d1df453b0a9542ac88fb09bc1eaa1cf3fdc3b915fb3c40281d64064146e0",
+      "createdUtc": "2026.10.01-08.43.44",
+      "caseNames": [
+        "Game.HorizonQuestDemo.TeachingUI.KeyboardFocusAndClose",
+        "Game.HorizonQuestDemo.TeachingUI.OriginalScenariosViaRoutedPointerInput",
+        "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
+        "Game.HorizonQuestDemo.TeachingUI.WorldUnloadAndFreshPanel"
+      ],
+      "count": 4,
+      "success": 0,
+      "successWithWarnings": 4,
+      "warningEntries": 49,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844224.4442046
+    },
+    "pie": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\pie_network\\run-p10PYZpb\\report\\index.json",
+      "sha256": "8841a058e47e2692c6ec7636f82dc345731827de648582868b94eac8f0c7f6be",
+      "createdUtc": "2026.10.01-08.44.51",
+      "caseNames": [
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest.FlagArchiveRestore_ConvergesClientAfterCountChange",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest.FlagReplacement_InvalidatesClientLookupBeforeEvent",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest.QuestArchiveRestore_ConvergesClientAfterCheckedCompletion",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest.QuestReplacement_InvalidatesClientLookupBeforeEvent"
+      ],
+      "count": 4,
+      "success": 0,
+      "successWithWarnings": 4,
+      "warningEntries": 56,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844291.7304087
+    },
+    "lifecycle": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\HQST0029\\lifecycle-1\\index.json",
+      "sha256": "a0608386c37c89aed05804760b0013c2368fb93b52c79714ba7fb571adf0a441",
+      "createdUtc": "2026.10.01-08.47.23",
+      "caseNames": [
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedConcurrentWorldIsolation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.EngineOwnedUnloadAndRecreation",
+        "Game.HorizonQuestDemo.TeachingLifecycle.UnsupportedWorldAndRepeatedReleaseControl"
+      ],
+      "count": 3,
+      "success": 0,
+      "successWithWarnings": 3,
+      "warningEntries": 36,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844443.4153597
+    },
+    "retained": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\runs\\retained-child-covered-1\\report\\index.json",
+      "sha256": "a6471ac928097d0cf4f2bd69cbf21b57c90a7125dcd0a781b3e28380f891f7d5",
+      "createdUtc": "2026.10.01-08.51.36",
+      "caseNames": [
+        "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+        "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+        "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+        "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+        "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete ",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting",
+        "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results",
+        "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion",
+        "Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs",
+        "Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects",
+        "Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh",
+        "Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes",
+        "Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn",
+        "Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness",
+        "Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation",
+        "Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched",
+        "Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown",
+        "Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility",
+        "Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore",
+        "Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept",
+        "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry",
+        "Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects",
+        "Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback",
+        "Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate",
+        "Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation",
+        "Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation",
+        "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count",
+        "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load",
+        "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization",
+        "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap"
+      ],
+      "count": 47,
+      "success": 46,
+      "successWithWarnings": 1,
+      "warningEntries": 5,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844696.8276558
+    },
+    "core": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\runs\\core-child-covered-1\\report\\index.json",
+      "sha256": "a8dbbbdd00ce5437322daff15c9fc213f80db57204dee173c9d36998da70f99c",
+      "createdUtc": "2026.10.01-08.52.02",
+      "caseNames": [
+        "Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity",
+        "Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+        "Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey",
+        "Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+        "Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh",
+        "Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+        "Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+        "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval",
+        "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval",
+        "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval",
+        "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota",
+        "Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota",
+        "Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess",
+        "Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable",
+        "Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes",
+        "Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota",
+        "Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped",
+        "Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota",
+        "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota",
+        "Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts",
+        "Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph",
+        "Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity",
+        "Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+        "Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey",
+        "Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+        "Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh",
+        "Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+        "Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+        "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval",
+        "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval",
+        "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval",
+        "Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair",
+        "Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair",
+        "Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent",
+        "Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence",
+        "Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent",
+        "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping",
+        "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping",
+        "Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent",
+        "Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated",
+        "Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent",
+        "Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair",
+        "Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair",
+        "Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent",
+        "Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair",
+        "Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair",
+        "Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent",
+        "Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence",
+        "Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair"
+      ],
+      "count": 76,
+      "success": 76,
+      "successWithWarnings": 0,
+      "warningEntries": 0,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844722.792053
+    },
+    "diagnostics": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\runs\\diagnostics-child-covered-1\\report\\index.json",
+      "sha256": "059df275ded3fca5363994243c4666eded1637b72cfb85d95a91d8671c40fd51",
+      "createdUtc": "2026.10.01-08.52.30",
+      "caseNames": [
+        "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptAlreadyInProgress",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptCompletedNotRepeatable",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptFiniteRepeatLimitCountContext",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptRepeatRemainingPass",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptUnlimitedRepeatPass",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.CompleteNotInProgress",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.ContextMatchPassBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.ContextMismatchStopsRequirementDispatchBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidGraphBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidManagerBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.MissingNodeBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.MissingRowBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.NativeProtectedOverrideDispatchOpaqueBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.NativePublicOverrideDispatchOpaqueBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.NativeSubclassPassIsOpaqueBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.OptionalDependencyQuotaCountThenCheckedSuccessBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.PassingQueriesPreserveArchiveAndEffects",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.RequiredDependencyBlockedThenCheckedSuccessBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.RequirementFirstFailureStopsLaterRequirementsButPreservesDependenciesBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.RequirementRejectMetadataAndDispatchParityBothPhases",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.StepGraphStateBlocksCompletion",
+        "Plugin.HorizonQuest.EligibilityDiagnostics.SuperQuestStateBlocksAcceptance"
+      ],
+      "count": 22,
+      "success": 20,
+      "successWithWarnings": 2,
+      "warningEntries": 13,
+      "caseErrors": 0,
+      "mtimeEpoch": 1790844750.6126583
+    }
+  },
+  "captures": {
+    "context-mismatch.png": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\diagnostic_ui\\run-GwP0Nn3e\\captures\\context-mismatch.png",
+      "sha256": "940076e31029de15ad8041295083771e28a1876a2f07580049a7d64b9636eb67",
+      "width": 1006,
+      "height": 760
+    },
+    "requirement-presentation.png": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Intermediate\\ValidationEvidence\\diagnostic_ui\\run-GwP0Nn3e\\captures\\requirement-presentation.png",
+      "sha256": "f93feb3d522a0591a77b45e750eeb5ba56d12aeba7149c7013a89c8442d9a12e",
+      "width": 1006,
+      "height": 760
+    }
+  },
+  "logs": {
+    "editor-build-console.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\editor-build-console.log",
+      "sha256": "10be9860a0b3319e7412e12f6d0b1231a224b2cc3d3da7b2ef60e8efa73fbb23"
+    },
+    "diagnostic-ui-launcher-1.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\diagnostic-ui-launcher-1.log",
+      "sha256": "c44248b179388498efcf7a30f56059be40381356f6a765427f663f9a51690ad4"
+    },
+    "retained-ui-launcher-1.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\retained-ui-launcher-1.log",
+      "sha256": "27ce52e8c05f55db0e5ea3e366127a970799daa00c253a021a82c717ce345b80"
+    },
+    "pie-launcher-1.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\pie-launcher-1.log",
+      "sha256": "c8f2c914539ce59ef095882933712e96abab3c9d8794b53a48a71440e53cae0c"
+    },
+    "lifecycle-1-receipt.json": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\lifecycle-1-receipt.json",
+      "sha256": "d5af7759fa3b30a2f9a4c2ddd64980601ae98d0f570d25f521a87ac11055ce3c"
+    },
+    "demo-shipping-console.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\demo-shipping-console.log",
+      "sha256": "ccfe28aa0e265695e7ea028a08b7c8215024f297859c2103b53bb6ebdc21be30"
+    },
+    "demo-shipping-ubt.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\demo-shipping-ubt.log",
+      "sha256": "e70faa899722c99a24933e091312caa0606be8e26e3450582e16dab56facdae0"
+    },
+    "contracts.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\contracts.log",
+      "sha256": "068a9896137efc9b3c92890ba30c6d37ddd619a2782f3b4df7fc41c69da6daa2"
+    },
+    "docs-contracts.log": {
+      "path": "D:\\_work\\_Horizon\\_validation\\hq29ev\\docs-contracts.log",
+      "sha256": "bcf3146f0aa966b957e74ce5d101363a13d4b67d8161d971916dc61697fb045a"
+    }
+  },
+  "shippingCompile": {
+    "target": "HorizonQuestDemo Win64 Shipping",
+    "exit": 0,
+    "artifact": "D:\\_work\\_Horizon\\_validation\\hqst-bug-0008-20260926\\demo-publish\\Binaries\\Win64\\HorizonQuestDemo-Win64-Shipping.exe",
+    "sha256": "4fa936f889582bbc15fd431708f566b48a3d60125c9fb5cd30ccce370c04351b",
+    "bytes": 166278656,
+    "packageAcceptance": false
+  },
+  "provenance": "Post-execution manifest of existing files; invocation/exit evidence remains in owned logs and tool execution records.",
+  "humanSmoke": "not performed",
+  "visualRegression": "not performed",
+  "coverageBoundary": "Rendered UI and PIE are not covered by the three NullRHI collections.",
+  "cheapChecks": {
+    "contractTests": 86,
+    "docTests": 31,
+    "skipped": 0
+  }
+}

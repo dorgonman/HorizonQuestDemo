@@ -49,6 +49,14 @@ SOURCE_CONFIRMED_TEACHING_UI_CASES = frozenset(
         "Game.HorizonQuestDemo.TeachingUI.RenderCapture",
     }
 )
+SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES = frozenset(
+    {
+        "Game.HorizonQuestDemo.DiagnosticUI.SelectionPhaseAndCheckedRefresh",
+        "Game.HorizonQuestDemo.DiagnosticUI.RequirementPresentationOnDemandReadOnly",
+        "Game.HorizonQuestDemo.DiagnosticUI.ContextMismatchMetadataAndRenderCapture",
+        "Game.HorizonQuestDemo.DiagnosticUI.CloseReopenAndWorldUnloadIsolation",
+    }
+)
 
 
 class PieNetworkReportGuardTest(unittest.TestCase):
@@ -237,6 +245,114 @@ class PieNetworkReportGuardTest(unittest.TestCase):
             rejected = guard.main(arguments)
         self.assertEqual(rejected, 1)
         self.assertIn("test reported errors", error.getvalue())
+
+    def test_diagnostic_ui_profile_is_exact_and_retained_profiles_are_unchanged(self) -> None:
+        self.assertEqual(guard.REPORT_PROFILES["diagnostic-ui"], SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+        self.assertEqual(len(guard.DIAGNOSTIC_UI_CASES), 4)
+        self.assertEqual(guard.REPORT_PROFILES["network"], SOURCE_CONFIRMED_CASES)
+        self.assertEqual(guard.REPORT_PROFILES["teaching-lifecycle"], SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self.assertEqual(guard.REPORT_PROFILES["teaching-ui"], SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        self.assertEqual(guard.REPORT_PROFILES["diagnostics"], guard.DIAGNOSTIC_CASES)
+        self.assertEqual(len(guard.DIAGNOSTIC_CASES), 22)
+        for profile in ("network", "teaching-lifecycle", "teaching-ui", "diagnostics"):
+            self.assertTrue(guard.DIAGNOSTIC_UI_CASES.isdisjoint(guard.REPORT_PROFILES[profile]))
+
+    def test_cli_accepts_routed_diagnostic_ui_without_network_label(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = guard.main(["report", "--report-dir", str(self._write_report()),
+                                 "--started-epoch", str(self.started_epoch), "--profile", "diagnostic-ui"])
+        self.assertEqual(result, 0)
+        self.assertIn("Routed diagnostic UI report: 4/4 exact cases succeeded on WindowsEditor", output.getvalue())
+        self.assertNotIn("PIE", output.getvalue())
+        self.assertNotIn("network", output.getvalue())
+
+    def test_cli_rejects_each_missing_diagnostic_ui_case(self) -> None:
+        for missing in SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES:
+            with self.subTest(missing=missing):
+                self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+                self.report["tests"] = [case for case in self.report["tests"] if case["fullTestPath"] != missing]
+                self.report["succeeded"] -= 1
+                error = io.StringIO()
+                with redirect_stderr(error):
+                    result = guard.main(["report", "--report-dir", str(self._write_report()),
+                                         "--started-epoch", str(self.started_epoch), "--profile", "diagnostic-ui"])
+                self.assertEqual(result, 1)
+                self.assertIn("Routed diagnostic UI case discovery mismatch", error.getvalue())
+                self.assertIn(missing, error.getvalue())
+
+    def test_cli_rejects_failed_skipped_or_errored_diagnostic_ui_case(self) -> None:
+        for field, value, message in (("state", "Fail", "test did not succeed"),
+                                      ("state", "NotRun", "test did not succeed"),
+                                      ("errors", 1, "test reported errors")):
+            with self.subTest(field=field, value=value):
+                self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+                self.report["tests"][0][field] = value
+                error = io.StringIO()
+                with redirect_stderr(error):
+                    result = guard.main(["report", "--report-dir", str(self._write_report()),
+                                         "--started-epoch", str(self.started_epoch), "--profile", "diagnostic-ui"])
+                self.assertEqual(result, 1)
+                self.assertIn(message, error.getvalue())
+
+    def test_diagnostic_ui_rejects_stale_report_case_file_and_game_context(self) -> None:
+        for change, message in (("report-time", "stale reportCreatedOn"),
+                                ("case-time", "stale test result"),
+                                ("file-time", "stale report file"),
+                                ("game", "wrong automation context")):
+            with self.subTest(change=change):
+                self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+                if change == "report-time":
+                    self.report["reportCreatedOn"] = self._stamp(self.now - timedelta(minutes=1))
+                elif change == "case-time":
+                    self.report["tests"][0]["dateTime"] = self._stamp(self.now - timedelta(minutes=1))
+                elif change == "game":
+                    self.report["devices"][0]["platform"] = "Windows"
+                directory = self._write_report()
+                if change == "file-time":
+                    os.utime(directory / "index.json", (self.started_epoch - 60, self.started_epoch - 60))
+                with self.assertRaisesRegex(guard.GuardError, message):
+                    guard.validate_report(directory, self.started_epoch, "diagnostic-ui")
+
+    def test_diagnostic_ui_rejects_renamed_duplicate_and_missing_report(self) -> None:
+        for change, message in (("renamed", "case discovery mismatch"),
+                                ("duplicate", "duplicate test identity")):
+            with self.subTest(change=change):
+                self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+                if change == "renamed":
+                    self.report["tests"][0]["fullTestPath"] += "Renamed"
+                else:
+                    self.report["tests"][0]["fullTestPath"] = self.report["tests"][1]["fullTestPath"]
+                with self.assertRaisesRegex(guard.GuardError, message):
+                    guard.validate_report(self._write_report(), self.started_epoch, "diagnostic-ui")
+        with self.assertRaisesRegex(guard.GuardError, "missing or invalid JSON"):
+            guard.validate_report(self.root / "missing", self.started_epoch, "diagnostic-ui")
+
+    def test_diagnostic_ui_accepts_and_preserves_success_warnings(self) -> None:
+        self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+        self.report["succeeded"] = 3
+        self.report["succeededWithWarnings"] = 1
+        self.report["tests"][0]["warnings"] = 4
+        report_dir = self._write_report()
+        self.assertEqual(guard.validate_report(report_dir, self.started_epoch, "diagnostic-ui"), self.report)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = guard.main(["report", "--report-dir", str(report_dir),
+                                 "--started-epoch", str(self.started_epoch), "--profile", "diagnostic-ui"])
+        self.assertEqual(result, 0)
+        self.assertIn("cases_with_warnings=1", output.getvalue())
+        self.assertEqual(json.loads((report_dir / "index.json").read_text(encoding="utf-8")), self.report)
+
+    def test_diagnostic_ui_rejects_other_profile_groups_in_both_directions(self) -> None:
+        for profile in ("network", "teaching-lifecycle", "teaching-ui", "diagnostics"):
+            with self.subTest(profile=profile):
+                self.report = self._valid_report(guard.REPORT_PROFILES[profile])
+                with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, "diagnostic-ui")
+                self.report = self._valid_report(SOURCE_CONFIRMED_DIAGNOSTIC_UI_CASES)
+                with self.assertRaisesRegex(guard.GuardError, "case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, profile)
 
     def test_rejects_semantic_or_lifecycle_report_as_ui(self) -> None:
         for cases in (SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES, SOURCE_CONFIRMED_CASES):

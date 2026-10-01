@@ -1,6 +1,7 @@
 #include "NeutralQuestTeachingPanel.h"
 
 #include "NeutralQuestTeachingSession.h"
+#include "NeutralQuestDiagnosticPanel.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "InputCoreTypes.h"
@@ -98,6 +99,11 @@ public:
                 [SAssignNew(StatusText, STextBlock).AutoWrapText(true).Text_Lambda([this]()
                 {
                     return FText::FromString(ProjectStatus());
+                })]
+                + SVerticalBox::Slot().AutoHeight()
+                [Button(TEXT("ExplainWhy"), TEXT("Explain Why: open read-only diagnostics"), [this]()
+                {
+                    FNeutralQuestDiagnosticPanel::Show(World.Get());
                 })]
                 + SVerticalBox::Slot().AutoHeight()
                 [SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(

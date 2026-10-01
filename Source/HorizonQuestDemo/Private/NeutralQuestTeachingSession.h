@@ -28,6 +28,7 @@ enum class ENeutralQuestTeachingAction : uint8
     Snapshot,
     Restore,
     SubmitStale,
+    ResetContextInspection,
 };
 
 // One private, transient session per loaded Demo map. Console and automation use Perform alike.
@@ -60,7 +61,10 @@ public:
     FString GetScenarioLabel() const;
 
 private:
-    enum class EScenario : uint8 { None, HandIn, EarlyInteraction, Archive, DependencyOptional, FiniteRepeat };
+    enum class EScenario : uint8
+    {
+        None, HandIn, EarlyInteraction, Archive, DependencyOptional, FiniteRepeat, ContextInspection
+    };
 
     bool Reset(EScenario NewScenario);
     bool ExecuteAction(ENeutralQuestTeachingAction Action);

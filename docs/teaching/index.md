@@ -14,6 +14,10 @@ Start with [explicit hand-in](explicit-hand-in.md), then
 [finite repeat](finite-repeat.md). The
 [host contract](../neutral-quest-host.md) explains the lower-level boundaries.
 
+For authoring diagnostics, use [Why can't I accept or complete this quest?](explain-why.md).
+This adjacent inspector consumes structured first-blocker results; it is not a
+sixth BDD scenario or a replacement for the original teaching walkthroughs.
+
 The validated installation is Unreal Engine 5.8.1 (the project records
 `EngineAssociation` 5.8). Open
 `/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap`, start Play In Editor, and
