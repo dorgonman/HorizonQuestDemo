@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import sys
 
+from hqst_cpp_coverage import DIAGNOSTIC_CASES
+
 
 REQUIRED_CASES = frozenset(
     {
@@ -43,6 +45,7 @@ REPORT_PROFILES = {
     "network": REQUIRED_CASES,
     "teaching-lifecycle": TEACHING_LIFECYCLE_CASES,
     "teaching-ui": TEACHING_UI_CASES,
+    "diagnostics": DIAGNOSTIC_CASES,
 }
 TIMESTAMP_FORMAT = "%Y.%m.%d-%H.%M.%S"
 TIMESTAMP_RESOLUTION_SECONDS = 1.0
@@ -165,7 +168,8 @@ def validate_report(report_dir: Path, started_epoch: float, profile: str = "netw
     if observed != required_cases:
         missing = sorted(required_cases - observed)
         unexpected = sorted(observed - required_cases)
-        raise GuardError(f"PIE case discovery mismatch; missing={missing}, unexpected={unexpected}")
+        label = "Editor diagnostics" if profile == "diagnostics" else "PIE"
+        raise GuardError(f"{label} case discovery mismatch; missing={missing}, unexpected={unexpected}")
 
     succeeded = _nonnegative_count(report, "succeeded")
     succeeded_with_warnings = _nonnegative_count(report, "succeededWithWarnings")
@@ -183,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     preflight = commands.add_parser("preflight", help="check installed Editor admission")
     preflight.add_argument("--project", type=Path, required=True)
     preflight.add_argument("--unreal-engine-root", type=Path, required=True)
-    report = commands.add_parser("report", help="check fresh raw PIE report")
+    report = commands.add_parser("report", help="check fresh raw Editor-context report")
     report.add_argument("--report-dir", type=Path, required=True)
     report.add_argument("--started-epoch", type=float, required=True)
     report.add_argument("--profile", choices=REPORT_PROFILES, default="network")
@@ -196,12 +200,15 @@ def main(argv: list[str] | None = None) -> int:
         else:
             data = validate_report(args.report_dir, args.started_epoch, args.profile)
             case_count = len(REPORT_PROFILES[args.profile])
+            label = "Editor diagnostics" if args.profile == "diagnostics" else f"PIE {args.profile}"
             print(
-                f"ok: PIE {args.profile} report: {case_count}/{case_count} exact cases succeeded on WindowsEditor "
+                f"ok: {label} report: {case_count}/{case_count} exact cases succeeded on WindowsEditor "
                 f"(cases_with_warnings={data['succeededWithWarnings']})"
             )
     except GuardError as exc:
-        print(f"PIE {getattr(args, 'profile', 'network')} guard: {exc}", file=sys.stderr)
+        profile = getattr(args, "profile", "network")
+        label = "Editor diagnostics" if profile == "diagnostics" else f"PIE {profile}"
+        print(f"{label} guard: {exc}", file=sys.stderr)
         return 1
     return 0
 

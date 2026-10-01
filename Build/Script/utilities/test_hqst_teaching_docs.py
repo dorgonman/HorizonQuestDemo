@@ -293,6 +293,7 @@ class TeachingUiDocsTest(unittest.TestCase):
             destination = self.root / path
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text("test-only source identity\n", encoding="utf-8")
+            os.utime(destination, (self.started - 10, self.started - 10))
         self.current = docs.Current(docs.sha256(self.root / bdd.SOURCE_FILE), docs.sha256(self.root / bdd.METADATA_FILE),
                                     "b" * 40, "5.8", True)
         self.engine_build_file = Path(self.temp.name) / "Build.version"
@@ -485,6 +486,16 @@ class TeachingUiDocsTest(unittest.TestCase):
         os.utime(self.root / docs.UI_SOURCES[0], (self.started - 10, self.started - 10))
         os.utime(self.binary, (self.started + 30, self.started + 30))
         with self.assertRaisesRegex(docs.DocsError, "binary/PDB is not fresh"):
+            self.admit()
+
+    def test_ui_fixture_timeline_is_clock_independent_and_rejects_newer_source(self) -> None:
+        # The synthetic build timeline must not inherit filesystem wall-clock write times.
+        for path in (*docs.UI_SOURCES, bdd.SOURCE_FILE, bdd.METADATA_FILE):
+            self.assertEqual((self.root / path).stat().st_mtime, self.started - 10)
+        self.assertIsNone(self.reason(self.admit()))
+        source = self.root / docs.UI_SOURCES[0]
+        os.utime(source, (self.started + 10, self.started + 10))
+        with self.assertRaisesRegex(docs.DocsError, "UI Editor binary/PDB is not fresh"):
             self.admit()
 
     def test_ui_capture_manifest_is_unique_and_does_not_create_receipt(self) -> None:

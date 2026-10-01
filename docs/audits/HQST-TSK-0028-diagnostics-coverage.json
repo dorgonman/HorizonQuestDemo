@@ -1,0 +1,213 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-audit",
+  "schemaVersion": 1,
+  "phase": "A0 baseline",
+  "provider": "OpenCppCoverage 0.9.9.0 --cover_children",
+  "buildIdentity": {
+    "engine": "UE5.8.1 CL56057345 installed",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "1c42434a012407ebbcad3569d27d2cdd7899490e",
+    "pluginRevision": "df561debec38f76eae48771e6a9e0a725cf8f7fd",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "f702f91f8535ebe06539dd733f2677743c0c6f5868c0a515fcf73e538d297929",
+        "HorizonQuestFlag": "bbe95db8e8a065b5db7187f3a373c5c73cfa589fa65902e8d23bd0cdcf36a619",
+        "HorizonQuestDemo": "e156d23795b0aa61093853e36ba132e176a5d1495abe339e64dc2928d61be03b",
+        "HorizonQuestEditor": "721f467d0d07b5bc0ddfd0d3b0a68f47ca2fe7dbf6a561bb4b0f6e7028d61acf",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "2ccabf1c43a33536c8c202fcd38332687c6576d273923f4f778cdaeac5ef4b4d"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "71c934e7e582c73d3811c8f186008f6d6cf4b9d0799cefcd3238035736207e02"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "849da745c5ebd2f0cf51978620f8c2a91842b75cac5531be3b5d4b8d1df70808"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "c4b52b6ed93a3cb5bdd7f16da5650b3ea4d48f6d36013f8dbae4b560a4101002"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "9f7b0804cfc6d3921f8ea8d16c05bfe746ecaf5756adb6b78e8a26b737f78ea8"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "c61ae0a58aa12f0b4b20572528f764c9ba613e8a0dca4dd22b42927c94c24e50"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "8afc8bedf7feaa42b8acd512f8b48b4c2068404c12c7eba791d33e19dea76e92"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "0c74d1ff8f0ac93444c0692c8809092c1f54ec3ef85afcf3fa2b912dbe34a331"
+        }
+      }
+    }
+  },
+  "rawEvidence": {
+    "cobertura": {
+      "name": "cobertura.xml",
+      "sha256": "179f719911c3c406f002df9f70807385e31d4e6df721a38ed6a18297cd355d2b",
+      "covered": 1493,
+      "valid": 8367
+    },
+    "automation": {
+      "name": "index.json",
+      "sha256": "af00a83ba6b487e2b145afeecf81635448fca00e15002d9e593ee9c47b6ee92f"
+    },
+    "editorBuild": {
+      "name": "editor-build-console.log",
+      "sha256": "add3fbc7847d1db35dafc5ba7013c53f6c3888de8026777a0b5b98d8ce5acb8e"
+    },
+    "testFilter": "Plugin.HorizonQuest.EligibilityDiagnostics"
+  },
+  "tests": {
+    "createdUtc": "2026.10.01-07.47.08",
+    "identityProfile": "diagnostics",
+    "count": 22,
+    "success": 20,
+    "successWithWarnings": 2,
+    "groups": {
+      "in-memory host/plugin integration": {
+        "count": 21,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptAlreadyInProgress",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptCompletedNotRepeatable",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptFiniteRepeatLimitCountContext",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptRepeatRemainingPass",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.AcceptUnlimitedRepeatPass",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.CompleteNotInProgress",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.ContextMatchPassBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.ContextMismatchStopsRequirementDispatchBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidGraphBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.MissingNodeBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.MissingRowBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.NativeProtectedOverrideDispatchOpaqueBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.NativePublicOverrideDispatchOpaqueBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.NativeSubclassPassIsOpaqueBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.OptionalDependencyQuotaCountThenCheckedSuccessBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.PassingQueriesPreserveArchiveAndEffects",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.RequiredDependencyBlockedThenCheckedSuccessBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.RequirementFirstFailureStopsLaterRequirementsButPreservesDependenciesBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.RequirementRejectMetadataAndDispatchParityBothPhases",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.StepGraphStateBlocksCompletion",
+          "Plugin.HorizonQuest.EligibilityDiagnostics.SuperQuestStateBlocksAcceptance"
+        ]
+      },
+      "isolated/unit-style": {
+        "count": 1,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidManagerBothPhases"
+        ]
+      }
+    },
+    "perIntentLineSets": "not measured: one combined coverage collection cannot attribute hits to intent groups"
+  },
+  "denominator": {
+    "method": "unique file:line Cobertura records in the three production source modules, including inline headers",
+    "exclusions": [
+      ".spec.cpp",
+      "/Test/",
+      "/Tests/",
+      "Engine/unrelated modules"
+    ],
+    "combinedProduction": {
+      "covered": 710,
+      "valid": 4154,
+      "percent": 17.09
+    },
+    "modules": {
+      "HorizonQuest": {
+        "covered": 529,
+        "valid": 1818,
+        "percent": 29.1
+      },
+      "HorizonQuestFlag": {
+        "covered": 17,
+        "valid": 185,
+        "percent": 9.19
+      },
+      "HorizonQuestDemo": {
+        "covered": 92,
+        "valid": 675,
+        "percent": 13.63
+      },
+      "HorizonQuestEditor": {
+        "covered": 72,
+        "valid": 1476,
+        "percent": 4.88
+      }
+    },
+    "providerSourceLineRecords": {
+      "covered": 1493,
+      "valid": 8367
+    },
+    "outsideIntendedSourceRecords": {
+      "covered": 0,
+      "valid": 0
+    },
+    "repeatedHeaderOrFileLineRecordsRemoved": {
+      "covered": 44,
+      "valid": 180
+    },
+    "excludedTestCode": {
+      "counts": {
+        "covered": 739,
+        "valid": 4033,
+        "percent": 18.32
+      },
+      "files": [
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestGraphAggregate.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestMapOpenFixture.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestEligibility.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestEligibilityTestTypes.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestEligibilityTestTypes.h",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestReplicationCache.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestReplicationTestActor.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestReplicationTestActor.h",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlag.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutation.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.h",
+        "Plugins/HorizonQuest/Tests/Private/HorizonQuestMapOpenFixture.h",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoArchive.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoConditions.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoHandIn.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingLifecycle.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingUI.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestTeachingPIEFixture.h"
+      ]
+    },
+    "sourceCppWithoutExecutableRecords": [
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestCharacter.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestType.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestContextInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestExtraDataInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/DataTable/HorizonQuestFlagTableRow.cpp"
+    ],
+    "sourceCppWithoutExecutableRecordsReason": "include/UE reflection-only translation units; no executable Cobertura records",
+    "editorStatus": "measured",
+    "networkPieStatus": "unmeasured in this game-context collection"
+  }
+}

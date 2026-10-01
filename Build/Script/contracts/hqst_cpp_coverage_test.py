@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
@@ -29,6 +30,9 @@ HOST_ID = "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry"
 TEACHING_ID = "Game.HorizonQuestDemo.Teaching.ExplicitHandIn"
 GRAPH_UNIT_ID = "Plugin.HorizonQuest.GraphAggregate.StateAndOptionalCapacity"
 GRAPH_INTEGRATION_ID = "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota"
+DIAGNOSTIC_UNIT_ID = "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidManagerBothPhases"
+DIAGNOSTIC_INTEGRATION_ID = "Plugin.HorizonQuest.EligibilityDiagnostics.RequirementRejectMetadataAndDispatchParityBothPhases"
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class CoverageContractTest(unittest.TestCase):
@@ -203,6 +207,100 @@ class CoverageContractTest(unittest.TestCase):
         ):
             with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
                 coverage.classify_test(identity)
+
+    def test_diagnostics_named_profile_does_not_widen_retained_routes(self) -> None:
+        config = tomllib.loads((REPO_ROOT / ".kano/kano_cpp_test_config.toml").read_text(encoding="utf-8"))
+        settings = config["test"]
+        self.assertEqual(settings["suites"]["diagnostics"], "Plugin.HorizonQuest.EligibilityDiagnostics")
+        self.assertTrue(settings["required"]["diagnostics"])
+        self.assertEqual(settings["timeout_seconds"]["diagnostics"], 300)
+        self.assertEqual(settings["suites"]["full"], "Plugin.HorizonQuest")
+        self.assertEqual(settings["suites"]["core_added"],
+                         "Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+"
+                         "Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation")
+        self.assertNotIn("EligibilityDiagnostics", settings["suites"]["core_pre_wave"])
+        self.assertNotIn("EligibilityDiagnostics", settings["suites"]["pre_wave"])
+
+    def test_diagnostics_exact_profile_keeps_unit_and_integration_intents(self) -> None:
+        self.assertEqual(len(coverage.DIAGNOSTIC_CASES), 22)
+        identities = sorted(coverage.DIAGNOSTIC_CASES)
+        report = coverage.read_tests(self.write_report("diagnostics.json", identities), 22,
+                                     test_profile="diagnostics")
+        self.assertEqual(report["identityProfile"], "diagnostics")
+        self.assertEqual(report["groups"]["isolated/unit-style"]["sourceTestNames"], [DIAGNOSTIC_UNIT_ID])
+        self.assertEqual(report["groups"]["in-memory host/plugin integration"]["count"], 21)
+        self.assertEqual(coverage.classify_test(DIAGNOSTIC_INTEGRATION_ID), "in-memory host/plugin integration")
+
+    def test_diagnostics_unknown_or_sibling_case_stays_unclassified(self) -> None:
+        for identity in (
+            "Plugin.HorizonQuest.EligibilityDiagnostics",
+            "Plugin.HorizonQuest.EligibilityDiagnostics.InvalidManagerBothPhasesRenamed",
+            "Plugin.HorizonQuest.EligibilityDiagnosticsOther.InvalidManagerBothPhases",
+            "Plugin.HorizonQuestFlag.EligibilityDiagnostics.InvalidManagerBothPhases",
+        ):
+            with self.subTest(identity=identity), self.assertRaisesRegex(coverage.CoverageError, "unclassified"):
+                coverage.classify_test(identity)
+
+    def test_diagnostics_profile_rejects_missing_duplicate_or_failed_case(self) -> None:
+        identities = sorted(coverage.DIAGNOSTIC_CASES)
+        missing = self.write_report("diagnostics-missing.json", identities[:-1])
+        with self.assertRaisesRegex(coverage.CoverageError, "expected 22 tests"):
+            coverage.read_tests(missing, 22, test_profile="diagnostics")
+        duplicate = self.write_report("diagnostics-duplicate.json", identities[:-1] + identities[:1])
+        with self.assertRaisesRegex(coverage.CoverageError, "duplicate"):
+            coverage.read_tests(duplicate, 22, test_profile="diagnostics")
+        failed = self.write_report("diagnostics-failed.json", identities)
+        data = json.loads(failed.read_text(encoding="utf-8"))
+        data["tests"][0]["state"] = "Fail"
+        failed.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(coverage.CoverageError, "did not succeed"):
+            coverage.read_tests(failed, 22, test_profile="diagnostics")
+
+    def test_diagnostics_profile_rejects_same_count_legacy_substitution(self) -> None:
+        identities = sorted(coverage.DIAGNOSTIC_CASES)
+        report = self.write_report("diagnostics-substitution.json", identities[:-1] + [UNIT_ID])
+        with self.assertRaisesRegex(coverage.CoverageError, "test identity mismatch"):
+            coverage.read_tests(report, 22, test_profile="diagnostics")
+
+    def test_diagnostics_profile_rejects_unknown_profile_or_wrong_count(self) -> None:
+        report = self.write_report("diagnostics.json", sorted(coverage.DIAGNOSTIC_CASES))
+        with self.assertRaisesRegex(coverage.CoverageError, "unknown test identity profile"):
+            coverage.read_tests(report, 22, test_profile="diagnostics-renamed")
+        with self.assertRaisesRegex(coverage.CoverageError, "count does not match identity profile"):
+            coverage.read_tests(report, 21, test_profile="diagnostics")
+
+    def test_diagnostics_profile_baseline_preserves_module_and_intent_boundaries(self) -> None:
+        xml = self.full_xml("diagnostics-baseline.xml")
+        report = self.write_report("diagnostics-baseline-tests.json", sorted(coverage.DIAGNOSTIC_CASES))
+        build_log = self.root / "editor-build.log"
+        build_log.write_text("Result: Succeeded\n", encoding="utf-8")
+        args = SimpleNamespace(coverage=xml, tests=report, expected_tests=22, repo_root=self.root,
+                               demo_revision="a" * 40, plugin_revision="b" * 40,
+                               editor_build_log=build_log, provider="synthetic",
+                               test_filter="Plugin.HorizonQuest.EligibilityDiagnostics", test_profile="diagnostics")
+        with patch.object(coverage, "build_identity", return_value={"binaryAndPdb": "same"}), patch.object(
+            coverage, "source_inventory", return_value={QUEST, FLAG, DEMO}
+        ):
+            result = coverage.baseline(args)
+        self.assertEqual(result["tests"]["count"], 22)
+        self.assertEqual(result["tests"]["identityProfile"], "diagnostics")
+        self.assertEqual(set(result["tests"]["groups"]),
+                         {"isolated/unit-style", "in-memory host/plugin integration"})
+        self.assertEqual(result["denominator"]["editorStatus"], "unmeasured in -game collection")
+        self.assertEqual(set(result["denominator"]["modules"]), set(coverage.MODULE_ROOTS))
+
+    def test_diagnostics_profile_route_rejects_mixed_intents(self) -> None:
+        xml = self.write_xml("diagnostics-route.xml", [(QUEST, {1: 1})])
+        report = self.write_report("diagnostics-route-tests.json", sorted(coverage.DIAGNOSTIC_CASES))
+        args = SimpleNamespace(coverage=xml, tests=report, expected_tests=22,
+                               intent="isolated/unit-style", provider="synthetic", test_profile="diagnostics",
+                               test_filter="Plugin.HorizonQuest.EligibilityDiagnostics")
+        with patch.object(coverage, "build_identity", return_value={"binaryAndPdb": "same"}):
+            with self.assertRaisesRegex(coverage.CoverageError, "outside isolated/unit-style"):
+                coverage.route(args)
+            args.intent = "in-memory host/plugin integration"
+            with self.assertRaisesRegex(coverage.CoverageError, "outside in-memory host/plugin integration"):
+                coverage.route(args)
 
     def test_route_accepts_one_intent_and_rejects_mixed_discovery(self) -> None:
         xml = self.write_xml("route.xml", [(QUEST, {1: 1})])

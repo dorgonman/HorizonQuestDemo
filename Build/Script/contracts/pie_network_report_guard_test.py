@@ -9,11 +9,14 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
+import sys
 import unittest
 
 
 GUARD_PATH = Path(__file__).resolve().parents[1] / "utilities" / "pie_network_report_guard.py"
+sys.path.insert(0, str(GUARD_PATH.parent))
 SPEC = importlib.util.spec_from_file_location("pie_network_report_guard", GUARD_PATH)
 assert SPEC is not None and SPEC.loader is not None
 guard = importlib.util.module_from_spec(SPEC)
@@ -134,6 +137,106 @@ class PieNetworkReportGuardTest(unittest.TestCase):
         self.assertEqual(guard.TEACHING_UI_CASES, SOURCE_CONFIRMED_TEACHING_UI_CASES)
         self.report = self._valid_report(SOURCE_CONFIRMED_TEACHING_UI_CASES)
         self.assertEqual(guard.validate_report(self._write_report(), self.started_epoch, "teaching-ui"), self.report)
+
+    def test_diagnostics_profile_matches_twenty_two_declared_source_cases(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        source = repo_root / "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/HorizonQuestEligibility.spec.cpp"
+        body = source.read_text(encoding="utf-8")
+        self.assertIn('BEGIN_DEFINE_SPEC(FHorizonQuestEligibilitySpec, "Plugin.HorizonQuest.EligibilityDiagnostics",',
+                      body)
+        names = re.findall(r'\bIt\("([^"]+)"', body)
+        self.assertEqual(len(names), 22)
+        identities = frozenset("Plugin.HorizonQuest.EligibilityDiagnostics." + name for name in names)
+        self.assertEqual(len(identities), 22)
+        self.assertEqual(guard.REPORT_PROFILES["diagnostics"], identities)
+        self.assertEqual(guard.REQUIRED_CASES, SOURCE_CONFIRMED_CASES)
+        self.assertEqual(guard.TEACHING_LIFECYCLE_CASES, SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES)
+        self.assertEqual(guard.TEACHING_UI_CASES, SOURCE_CONFIRMED_TEACHING_UI_CASES)
+        for retained in (guard.REQUIRED_CASES, guard.TEACHING_LIFECYCLE_CASES, guard.TEACHING_UI_CASES):
+            self.assertTrue(identities.isdisjoint(retained))
+
+    def test_cli_accepts_exact_diagnostics_without_calling_them_pie(self) -> None:
+        self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = guard.main(["report", "--report-dir", str(self._write_report()),
+                                 "--started-epoch", str(self.started_epoch), "--profile", "diagnostics"])
+        self.assertEqual(result, 0)
+        self.assertIn("Editor diagnostics report: 22/22 exact cases", output.getvalue())
+        self.assertNotIn("PIE", output.getvalue())
+
+    def test_diagnostics_rejects_each_missing_case(self) -> None:
+        for missing in guard.DIAGNOSTIC_CASES:
+            with self.subTest(missing=missing):
+                self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+                self.report["tests"] = [case for case in self.report["tests"] if case["fullTestPath"] != missing]
+                self.report["succeeded"] -= 1
+                with self.assertRaisesRegex(guard.GuardError, "Editor diagnostics case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, "diagnostics")
+
+    def test_diagnostics_rejects_retained_network_lifecycle_or_ui_group(self) -> None:
+        for retained in (guard.REQUIRED_CASES, guard.TEACHING_LIFECYCLE_CASES, guard.TEACHING_UI_CASES):
+            with self.subTest(retained=retained):
+                self.report = self._valid_report(retained)
+                with self.assertRaisesRegex(guard.GuardError, "Editor diagnostics case discovery mismatch"):
+                    guard.validate_report(self._write_report(), self.started_epoch, "diagnostics")
+
+    def test_diagnostics_rejects_failed_stale_or_game_context(self) -> None:
+        for change, message in (("failed-case", "test did not succeed"),
+                                ("failed-count", "report failed count"),
+                                ("stale", "stale reportCreatedOn"),
+                                ("game", "wrong automation context")):
+            with self.subTest(change=change):
+                self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+                if change == "failed-case":
+                    self.report["tests"][0]["state"] = "Fail"
+                elif change == "failed-count":
+                    self.report["failed"] = 1
+                elif change == "stale":
+                    self.report["reportCreatedOn"] = self._stamp(self.now - timedelta(minutes=1))
+                else:
+                    self.report["devices"][0]["platform"] = "Windows"
+                with self.assertRaisesRegex(guard.GuardError, message):
+                    guard.validate_report(self._write_report(), self.started_epoch, "diagnostics")
+
+    def test_diagnostics_rejects_renamed_case_and_missing_report(self) -> None:
+        self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+        self.report["tests"][0]["fullTestPath"] += "Renamed"
+        with self.assertRaisesRegex(guard.GuardError, "Editor diagnostics case discovery mismatch"):
+            guard.validate_report(self._write_report(), self.started_epoch, "diagnostics")
+        with self.assertRaisesRegex(guard.GuardError, "missing or invalid JSON"):
+            guard.validate_report(self.root / "missing", self.started_epoch, "diagnostics")
+
+    def test_diagnostics_preserves_success_warnings(self) -> None:
+        self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+        self.report["succeeded"] = 0
+        self.report["succeededWithWarnings"] = 22
+        for case in self.report["tests"]:
+            case["warnings"] = 2
+        accepted = guard.validate_report(self._write_report(), self.started_epoch, "diagnostics")
+        self.assertEqual(accepted["succeededWithWarnings"], 22)
+        self.assertTrue(all(case["warnings"] == 2 for case in accepted["tests"]))
+
+    def test_diagnostics_guard_cli_preflight_and_report(self) -> None:
+        # Exercise installed-Editor admission and report rejection through the guard CLI.
+        project, engine = self._write_engine()
+        with redirect_stdout(io.StringIO()):
+            admission = guard.main(["preflight", "--project", str(project),
+                                    "--unreal-engine-root", str(engine)])
+        self.assertEqual(admission, 0)
+        self.report = self._valid_report(guard.DIAGNOSTIC_CASES)
+        arguments = ["report", "--report-dir", str(self._write_report()),
+                     "--started-epoch", str(self.started_epoch), "--profile", "diagnostics"]
+        with redirect_stdout(io.StringIO()):
+            accepted = guard.main(arguments)
+        self.assertEqual(accepted, 0)
+        self.report["tests"][0]["errors"] = 1
+        self._write_report()
+        error = io.StringIO()
+        with redirect_stderr(error):
+            rejected = guard.main(arguments)
+        self.assertEqual(rejected, 1)
+        self.assertIn("test reported errors", error.getvalue())
 
     def test_rejects_semantic_or_lifecycle_report_as_ui(self) -> None:
         for cases in (SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES, SOURCE_CONFIRMED_CASES):

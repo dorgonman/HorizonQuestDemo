@@ -1,0 +1,261 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-audit",
+  "schemaVersion": 1,
+  "phase": "A0 baseline",
+  "provider": "OpenCppCoverage 0.9.9.0",
+  "buildIdentity": {
+    "engine": "UE5.8.1 CL56057345 installed",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "1c42434a012407ebbcad3569d27d2cdd7899490e",
+    "pluginRevision": "df561debec38f76eae48771e6a9e0a725cf8f7fd",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "f702f91f8535ebe06539dd733f2677743c0c6f5868c0a515fcf73e538d297929",
+        "HorizonQuestFlag": "bbe95db8e8a065b5db7187f3a373c5c73cfa589fa65902e8d23bd0cdcf36a619",
+        "HorizonQuestDemo": "e156d23795b0aa61093853e36ba132e176a5d1495abe339e64dc2928d61be03b",
+        "HorizonQuestEditor": "721f467d0d07b5bc0ddfd0d3b0a68f47ca2fe7dbf6a561bb4b0f6e7028d61acf",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "2ccabf1c43a33536c8c202fcd38332687c6576d273923f4f778cdaeac5ef4b4d"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "71c934e7e582c73d3811c8f186008f6d6cf4b9d0799cefcd3238035736207e02"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "849da745c5ebd2f0cf51978620f8c2a91842b75cac5531be3b5d4b8d1df70808"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "c4b52b6ed93a3cb5bdd7f16da5650b3ea4d48f6d36013f8dbae4b560a4101002"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "9f7b0804cfc6d3921f8ea8d16c05bfe746ecaf5756adb6b78e8a26b737f78ea8"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "c61ae0a58aa12f0b4b20572528f764c9ba613e8a0dca4dd22b42927c94c24e50"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "8afc8bedf7feaa42b8acd512f8b48b4c2068404c12c7eba791d33e19dea76e92"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "0c74d1ff8f0ac93444c0692c8809092c1f54ec3ef85afcf3fa2b912dbe34a331"
+        }
+      }
+    }
+  },
+  "rawEvidence": {
+    "cobertura": {
+      "name": "cobertura.xml",
+      "sha256": "f6063e88da2b06c34f11d1bc43623b084cba83e301e3df6ef30c7f4f6881f778",
+      "covered": 1994,
+      "valid": 6028
+    },
+    "automation": {
+      "name": "index.json",
+      "sha256": "7d1536806c656830cfa48bf9260759b008c790e4ef019b5c167e0a18dcd062c9"
+    },
+    "editorBuild": {
+      "name": "editor-build-console.log",
+      "sha256": "add3fbc7847d1db35dafc5ba7013c53f6c3888de8026777a0b5b98d8ce5acb8e"
+    },
+    "testFilter": "Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation"
+  },
+  "tests": {
+    "createdUtc": "2026.10.01-07.43.53",
+    "identityProfile": null,
+    "count": 76,
+    "success": 76,
+    "successWithWarnings": 0,
+    "groups": {
+      "in-memory host/plugin integration": {
+        "count": 1,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota"
+        ]
+      },
+      "isolated/unit-style": {
+        "count": 75,
+        "sourceTestNames": [
+          "Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity",
+          "Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+          "Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey",
+          "Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+          "Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh",
+          "Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+          "Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+          "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval",
+          "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval",
+          "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval",
+          "Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota",
+          "Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess",
+          "Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable",
+          "Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes",
+          "Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota",
+          "Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped",
+          "Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota",
+          "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota",
+          "Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts",
+          "Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph",
+          "Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity",
+          "Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+          "Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey",
+          "Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+          "Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh",
+          "Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+          "Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+          "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval",
+          "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval",
+          "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval",
+          "Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair",
+          "Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair",
+          "Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent",
+          "Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence",
+          "Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent",
+          "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping",
+          "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping",
+          "Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent",
+          "Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated",
+          "Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent",
+          "Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair",
+          "Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair",
+          "Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent",
+          "Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair",
+          "Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair",
+          "Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent",
+          "Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence",
+          "Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair"
+        ]
+      }
+    },
+    "perIntentLineSets": "not measured: one combined coverage collection cannot attribute hits to intent groups"
+  },
+  "denominator": {
+    "method": "unique file:line Cobertura records in the three production source modules, including inline headers",
+    "exclusions": [
+      ".spec.cpp",
+      "/Test/",
+      "/Tests/",
+      "Engine/unrelated modules"
+    ],
+    "combinedProduction": {
+      "covered": 871,
+      "valid": 2678,
+      "percent": 32.52
+    },
+    "modules": {
+      "HorizonQuest": {
+        "covered": 662,
+        "valid": 1818,
+        "percent": 36.41
+      },
+      "HorizonQuestFlag": {
+        "covered": 98,
+        "valid": 185,
+        "percent": 52.97
+      },
+      "HorizonQuestDemo": {
+        "covered": 111,
+        "valid": 675,
+        "percent": 16.44
+      },
+      "HorizonQuestEditor": {
+        "covered": 0,
+        "valid": 0,
+        "percent": null
+      }
+    },
+    "providerSourceLineRecords": {
+      "covered": 1994,
+      "valid": 6028
+    },
+    "outsideIntendedSourceRecords": {
+      "covered": 0,
+      "valid": 0
+    },
+    "repeatedHeaderOrFileLineRecordsRemoved": {
+      "covered": 44,
+      "valid": 180
+    },
+    "excludedTestCode": {
+      "counts": {
+        "covered": 1079,
+        "valid": 3170,
+        "percent": 34.04
+      },
+      "files": [
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestGraphAggregate.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestMapOpenFixture.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlag.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagDataContainer.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutation.spec.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.cpp",
+        "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.h",
+        "Plugins/HorizonQuest/Tests/Private/HorizonQuestMapOpenFixture.h",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoArchive.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoConditions.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoHandIn.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingLifecycle.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeachingUI.spec.cpp",
+        "Source/HorizonQuestDemo/Private/Test/HorizonQuestTeachingPIEFixture.h"
+      ]
+    },
+    "sourceCppWithoutExecutableRecords": [
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestCharacter.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestType.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestContextInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuest/Private/Interface/HorizonQuestExtraDataInterface.cpp",
+      "Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/DataTable/HorizonQuestFlagTableRow.cpp"
+    ],
+    "sourceCppWithoutExecutableRecordsReason": "include/UE reflection-only translation units; no executable Cobertura records",
+    "editorStatus": "unmeasured in -game collection",
+    "networkPieStatus": "unmeasured in this game-context collection"
+  }
+}

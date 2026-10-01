@@ -27,6 +27,35 @@ LEGACY_INTENTS = (
     "in-memory host/plugin integration",
 )
 TEACHING_INTENT = "teaching functional"
+DIAGNOSTIC_PREFIX = "Plugin.HorizonQuest.EligibilityDiagnostics."
+DIAGNOSTIC_UNIT_CASE = DIAGNOSTIC_PREFIX + "InvalidManagerBothPhases"
+DIAGNOSTIC_CASES = frozenset(
+    DIAGNOSTIC_PREFIX + name for name in (
+        "InvalidManagerBothPhases",
+        "InvalidGraphBothPhases",
+        "MissingNodeBothPhases",
+        "MissingRowBothPhases",
+        "AcceptAlreadyInProgress",
+        "CompleteNotInProgress",
+        "AcceptCompletedNotRepeatable",
+        "AcceptFiniteRepeatLimitCountContext",
+        "AcceptRepeatRemainingPass",
+        "AcceptUnlimitedRepeatPass",
+        "ContextMismatchStopsRequirementDispatchBothPhases",
+        "ContextMatchPassBothPhases",
+        "RequirementRejectMetadataAndDispatchParityBothPhases",
+        "RequirementFirstFailureStopsLaterRequirementsButPreservesDependenciesBothPhases",
+        "RequiredDependencyBlockedThenCheckedSuccessBothPhases",
+        "OptionalDependencyQuotaCountThenCheckedSuccessBothPhases",
+        "SuperQuestStateBlocksAcceptance",
+        "StepGraphStateBlocksCompletion",
+        "PassingQueriesPreserveArchiveAndEffects",
+        "NativePublicOverrideDispatchOpaqueBothPhases",
+        "NativeProtectedOverrideDispatchOpaqueBothPhases",
+        "NativeSubclassPassIsOpaqueBothPhases",
+    )
+)
+TEST_PROFILES = {"diagnostics": DIAGNOSTIC_CASES}
 BINARIES = {
     "HorizonQuest": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest",
     "HorizonQuestFlag": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag",
@@ -174,6 +203,10 @@ def by_module(lines: dict[str, dict[int, int]]) -> dict:
 
 
 def classify_test(identity: str) -> str:
+    if identity == DIAGNOSTIC_UNIT_CASE:
+        return "isolated/unit-style"
+    if identity in DIAGNOSTIC_CASES:
+        return "in-memory host/plugin integration"
     if identity.startswith("Game.HorizonQuestDemo.Teaching."):
         return TEACHING_INTENT
     if identity.startswith("Plugin.HorizonQuestDemo.Host"):
@@ -196,9 +229,16 @@ def classify_test(identity: str) -> str:
     raise CoverageError(f"test intent is unclassified: {identity}")
 
 
-def read_tests(path: Path, expected_count: int) -> dict:
+def read_tests(path: Path, expected_count: int, *, test_profile: str | None = None) -> dict:
     if expected_count <= 0:
         raise CoverageError("expected test count must be positive")
+    expected_identities = None
+    if test_profile is not None:
+        if not isinstance(test_profile, str) or test_profile not in TEST_PROFILES:
+            raise CoverageError(f"unknown test identity profile: {test_profile!r}")
+        expected_identities = TEST_PROFILES[test_profile]
+        if expected_count != len(expected_identities):
+            raise CoverageError(f"test count does not match identity profile: {test_profile}")
     try:
         report = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -230,8 +270,13 @@ def read_tests(path: Path, expected_count: int) -> dict:
             raise CoverageError(f"test did not succeed: {identity}")
         observed.add(identity)
         groups[classify_test(identity)].append(identity)
+    if expected_identities is not None and observed != expected_identities:
+        missing = sorted(expected_identities - observed)
+        unexpected = sorted(observed - expected_identities)
+        raise CoverageError(f"test identity mismatch; missing={missing}, unexpected={unexpected}")
     return {
         "createdUtc": report.get("reportCreatedOn"),
+        "identityProfile": test_profile,
         "count": expected_count,
         "success": report["succeeded"],
         "successWithWarnings": report["succeededWithWarnings"],
@@ -316,7 +361,7 @@ def source_tree_identity(repo_root: Path, demo_revision: str, plugin_revision: s
 
 def baseline(args: argparse.Namespace) -> dict:
     evidence = read_coverage(args.coverage)
-    tests = read_tests(args.tests, args.expected_tests)
+    tests = read_tests(args.tests, args.expected_tests, test_profile=getattr(args, "test_profile", None))
     measured_cpp = {path for path in evidence["lines"] if path.endswith(".cpp")}
     inventory = {
         path for path in source_inventory(args.repo_root, args.demo_revision, args.plugin_revision)
@@ -374,7 +419,7 @@ def baseline(args: argparse.Namespace) -> dict:
 
 def route(args: argparse.Namespace) -> dict:
     evidence = read_coverage(args.coverage, require_game_modules=False)
-    tests = read_tests(args.tests, args.expected_tests)
+    tests = read_tests(args.tests, args.expected_tests, test_profile=getattr(args, "test_profile", None))
     if set(tests["groups"]) != {args.intent}:
         raise CoverageError(f"route contains tests outside {args.intent}: {sorted(tests['groups'])}")
     return {
@@ -542,6 +587,7 @@ def parse_args() -> argparse.Namespace:
         command.add_argument("--provider", required=True)
         command.add_argument("--test-filter", required=True)
         command.add_argument("--expected-tests", required=True, type=int)
+        command.add_argument("--test-profile", choices=TEST_PROFILES)
         command.add_argument("--output", required=True, type=Path)
 
     first = commands.add_parser("baseline", help="audit one full game-context Cobertura/test collection")

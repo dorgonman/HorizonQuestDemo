@@ -1,0 +1,239 @@
+{
+  "schemaName": "horizonquest.cpp-coverage-compare",
+  "schemaVersion": 1,
+  "phase": "0028 same-build retained47+core76 versus plus diagnostics22",
+  "buildIdentity": {
+    "engine": "UE5.8.1 CL56057345 installed",
+    "target": "HorizonQuestDemoEditor Win64 Development",
+    "demoRevision": "1c42434a012407ebbcad3569d27d2cdd7899490e",
+    "pluginRevision": "df561debec38f76eae48771e6a9e0a725cf8f7fd",
+    "sourceTree": {
+      "mode": "working",
+      "modules": {
+        "HorizonQuest": "f702f91f8535ebe06539dd733f2677743c0c6f5868c0a515fcf73e538d297929",
+        "HorizonQuestFlag": "bbe95db8e8a065b5db7187f3a373c5c73cfa589fa65902e8d23bd0cdcf36a619",
+        "HorizonQuestDemo": "e156d23795b0aa61093853e36ba132e176a5d1495abe339e64dc2928d61be03b",
+        "HorizonQuestEditor": "721f467d0d07b5bc0ddfd0d3b0a68f47ca2fe7dbf6a561bb4b0f6e7028d61acf",
+        "HorizonQuestTests": "a56bbab6fcfb3920ba8d8ef1d65d2fa5cff6637b3397d9fc8f9d570b30b5fd12"
+      }
+    },
+    "binaryAndPdb": {
+      "HorizonQuest": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.dll",
+          "sha256": "2ccabf1c43a33536c8c202fcd38332687c6576d273923f4f778cdaeac5ef4b4d"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuest.pdb",
+          "sha256": "71c934e7e582c73d3811c8f186008f6d6cf4b9d0799cefcd3238035736207e02"
+        }
+      },
+      "HorizonQuestFlag": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.dll",
+          "sha256": "849da745c5ebd2f0cf51978620f8c2a91842b75cac5531be3b5d4b8d1df70808"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestFlag.pdb",
+          "sha256": "c4b52b6ed93a3cb5bdd7f16da5650b3ea4d48f6d36013f8dbae4b560a4101002"
+        }
+      },
+      "HorizonQuestDemo": {
+        "dll": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.dll",
+          "sha256": "9f7b0804cfc6d3921f8ea8d16c05bfe746ecaf5756adb6b78e8a26b737f78ea8"
+        },
+        "pdb": {
+          "path": "Binaries/Win64/UnrealEditor-HorizonQuestDemo.pdb",
+          "sha256": "c61ae0a58aa12f0b4b20572528f764c9ba613e8a0dca4dd22b42927c94c24e50"
+        }
+      },
+      "HorizonQuestEditor": {
+        "dll": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.dll",
+          "sha256": "8afc8bedf7feaa42b8acd512f8b48b4c2068404c12c7eba791d33e19dea76e92"
+        },
+        "pdb": {
+          "path": "Plugins/HorizonQuest/Binaries/Win64/UnrealEditor-HorizonQuestEditor.pdb",
+          "sha256": "0c74d1ff8f0ac93444c0692c8809092c1f54ec3ef85afcf3fa2b912dbe34a331"
+        }
+      }
+    }
+  },
+  "rawCoberturaSha256": [
+    "33ce852f3c337686b3ebafc166fba906755a6a892f28399b5641f5df3f3c9739",
+    "f6063e88da2b06c34f11d1bc43623b084cba83e301e3df6ef30c7f4f6881f778",
+    "179f719911c3c406f002df9f70807385e31d4e6df721a38ed6a18297cd355d2b"
+  ],
+  "modules": {
+    "HorizonQuest": {
+      "eligible": 1818,
+      "retainedCovered": 1002,
+      "unionCovered": 1060,
+      "newlyHitCount": 58,
+      "remaining": 758,
+      "newlyHitLines": [
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:20",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:21",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:22",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:27",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:28",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:29",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:34",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:35",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:36",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:37",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:38",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:40",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:42",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:47",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:48",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:50",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:52",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:54",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:55",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:58",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:60",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:65",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:67",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:73",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:74",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:77",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:79",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:84",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp:85",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1022",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1023",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1121",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1122",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1144",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1145",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1146",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1188",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1208",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1213",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1219",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1222",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1223",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1224",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1227",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1246",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1263",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1266",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:1269",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:940",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:942",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:981",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:982",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp:983",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Public/Graph/HorizonQuestGraphNode.h:36",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestManagerComponent.h:30",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestType.h:177",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestType.h:178",
+        "Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestType.h:179"
+      ]
+    },
+    "HorizonQuestFlag": {
+      "eligible": 185,
+      "retainedCovered": 127,
+      "unionCovered": 127,
+      "newlyHitCount": 0,
+      "remaining": 58,
+      "newlyHitLines": []
+    },
+    "HorizonQuestDemo": {
+      "eligible": 675,
+      "retainedCovered": 461,
+      "unionCovered": 461,
+      "newlyHitCount": 0,
+      "remaining": 214,
+      "newlyHitLines": []
+    },
+    "HorizonQuestEditor": {
+      "eligible": 1476,
+      "retainedCovered": 0,
+      "unionCovered": 72,
+      "newlyHitCount": 72,
+      "remaining": 1404,
+      "newlyHitLines": [
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetEditor_HorizonQuestGraph.cpp:28",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetEditor_HorizonQuestGraph.cpp:40",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetEditor_HorizonQuestGraph.cpp:41",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetEditor_HorizonQuestGraph.cpp:42",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:22",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:23",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:24",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:48",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:49",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:53",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:54",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/AssetTypeActions_HorizonQuestGraph.cpp:55",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/HorizonQuestGraphFactory.cpp:10",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/HorizonQuestGraphFactory.cpp:11",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/HorizonQuestGraphFactory.cpp:12",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/HorizonQuestGraphFactory.cpp:13",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Asset/HorizonQuestGraphFactory.cpp:9",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/AutoLayout/HorizonQuestEditorAutoLayoutStrategy.h:28",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Editor/EdGraph_HorizonQuestGraph.cpp:14",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Editor/EdGraph_HorizonQuestGraph.cpp:16",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Editor/EdGraph_HorizonQuestGraph.cpp:19",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Editor/EdGraph_HorizonQuestGraph.cpp:21",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:103",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:105",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:114",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:115",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:117",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:119",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:120",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:122",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:137",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:138",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:140",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:141",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:147",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:157",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:166",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:167",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:28",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:29",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:30",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:36",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:37",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:38",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:59",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:60",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:80",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:84",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:86",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:88",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:90",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:92",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:94",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:96",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:97",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:98",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorModule.cpp:99",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorPrivate.h:120",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorPrivate.h:122",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorPrivate.h:123",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestEditorPrivate.h:125",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:18",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:22",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:27",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:29",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:31",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:33",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:34",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:35",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:36",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:37",
+        "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/HorizonQuestGraphEditorStyle.cpp:9"
+      ]
+    }
+  },
+  "limits": [
+    "combined collection hits cannot be attributed to individual cases",
+    "Editor initialization coverage is not teaching UI coverage",
+    "PIE, UI, branch and arbitrary authored Blueprint coverage are not measured"
+  ]
+}
