@@ -103,6 +103,7 @@ def projectConfig() {
         gauntletEditorTestSuite: 'diagnostics',
         gauntletEditorPostTestScript: 'Build/Script/win64/editor/validate_diagnostics_report.sh',
         coverageFormat:     ['xml', 'html'],
+        coverageProvider:   'opencppcoverage',
         buildConfiguration: 'Development',
         bDeploySentrySymbols: false,
         bDeploySentryForeignUnrealEngineSymbols: false,
