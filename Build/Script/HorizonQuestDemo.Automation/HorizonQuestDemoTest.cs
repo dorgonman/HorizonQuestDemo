@@ -90,9 +90,15 @@ namespace UnrealGame
 
 		public override HorizonQuestDemoTestConfig GetConfiguration()
 		{
-			// just need a single client
 			HorizonQuestDemoTestConfig Config = base.GetConfiguration();
 			Config.MaxDuration = GetMaxDurationSeconds(Context.TestParams);
+			if (string.Equals(Environment.GetEnvironmentVariable("KANOBUILD_GAUNTLET_BUILD_KIND"),
+				"Editor", StringComparison.OrdinalIgnoreCase))
+			{
+				Config.RequireRole(UnrealTargetRole.Editor);
+				return Config;
+			}
+
 			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
 			bool WithServer = Context.TestParams.ParseParam("server");
 

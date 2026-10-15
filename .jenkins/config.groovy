@@ -100,6 +100,8 @@ def projectConfig() {
         // === Test + Coverage ===
         bRunTestWin64Standalone: true,
         gauntletTestSuite:   'ci',
+        gauntletEditorTestSuite: 'diagnostics',
+        gauntletEditorPostTestScript: 'Build/Script/win64/editor/validate_diagnostics_report.sh',
         coverageFormat:     ['xml', 'html'],
         buildConfiguration: 'Development',
         bDeploySentrySymbols: false,
