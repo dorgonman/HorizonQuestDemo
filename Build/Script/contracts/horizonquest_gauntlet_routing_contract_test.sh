@@ -74,7 +74,7 @@ if "${GREP_BIN}" -Fq 'ExecCmds' "${NODE_PATH}"; then
 fi
 assert_fixed_line $'\t\t\tAppConfig.CommandLine += " -FORCELOGFLUSH";' "${NODE_PATH}" "FORCELOGFLUSH append"
 assert_fixed_line $'\t\t\tAppConfig.CommandLine += " " + AdditionalCommandLine;' "${NODE_PATH}" "shared AdditionalCommandLine append"
-assert_fixed_line $'\t\tprivate const int AutomationBudgetSeconds = 5 * 60;' "${NODE_PATH}" "fixed automation budget"
+assert_fixed_line $'\t\tprivate static int GetAutomationBudgetSeconds()' "${NODE_PATH}" "resolved suite timeout"
 assert_fixed_line $'\t\tprivate const string CoverageStartupAllowanceParameter = "CoverageStartupAllowanceSeconds";' "${NODE_PATH}" "startup allowance parameter"
 assert_fixed_line $'\t\t\t"Invalid CoverageStartupAllowanceSeconds; expected zero or one non-negative integer that keeps MaxDuration within Int32.";' "${NODE_PATH}" "sanitized startup allowance diagnostic"
 assert_fixed_line $'\t\t\tList<string> RawAllowances = TestParams.ParseValues(CoverageStartupAllowanceParameter);' "${NODE_PATH}" "startup allowance collection"
@@ -82,11 +82,11 @@ assert_fixed_line $'\t\t\tif (RawAllowances.Count > 1)' "${NODE_PATH}" "duplicat
 assert_fixed_line $'\t\t\tstring RawAllowance = RawAllowances.Count == 0 ? "0" : RawAllowances[0];' "${NODE_PATH}" "startup allowance default"
 assert_fixed_line $'\t\t\tif (!int.TryParse(RawAllowance, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int StartupAllowanceSeconds) ||' "${NODE_PATH}" "startup allowance parsing"
 assert_fixed_line $'\t\t\t\tStartupAllowanceSeconds < 0)' "${NODE_PATH}" "negative startup allowance rejection"
-assert_fixed_line $'\t\t\t\treturn checked(AutomationBudgetSeconds + StartupAllowanceSeconds);' "${NODE_PATH}" "checked startup allowance calculation"
+assert_fixed_line $'\t\t\t\treturn checked(GetAutomationBudgetSeconds() + StartupAllowanceSeconds);' "${NODE_PATH}" "checked startup allowance calculation"
 assert_fixed_line $'\t\t\tConfig.MaxDuration = GetMaxDurationSeconds(Context.TestParams);' "${NODE_PATH}" "Gauntlet timeout assignment"
 assert_fixed_occurrences 1 'AdditionalCommandLine;' "${NODE_PATH}" "shared AdditionalCommandLine append cardinality"
 assert_fixed_occurrences 1 'Config.MaxDuration' "${NODE_PATH}" "Gauntlet timeout assignment cardinality"
-assert_fixed_occurrences 1 'checked(AutomationBudgetSeconds + StartupAllowanceSeconds)' "${NODE_PATH}" "checked calculation cardinality"
+assert_fixed_occurrences 1 'checked(GetAutomationBudgetSeconds() + StartupAllowanceSeconds)' "${NODE_PATH}" "checked calculation cardinality"
 assert_fixed_occurrences 3 'throw new AutomationException(InvalidCoverageStartupAllowanceMessage);' "${NODE_PATH}" "invalid allowance rejection paths"
 
 "${GREP_BIN}" -Fq 'Unreal Engine 5.8' "${AGENTS_PATH}" || fail "AGENTS.md engine version is stale"
@@ -94,5 +94,7 @@ assert_fixed_occurrences 3 'throw new AutomationException(InvalidCoverageStartup
 if "${GREP_BIN}" -Eq 'EXTRA_PARAMETERS|AUTOMATION_TEST_FILTER|-ExecCmds' "${AGENTS_PATH}"; then
     fail "AGENTS.md still documents raw test routing"
 fi
+
+python "${SCRIPT_DIR}/ci_gauntlet_suite_contract_test.py" --base-root "${BASE_ROOT}"
 
 printf 'ok: HorizonQuest Gauntlet routing contract\n'

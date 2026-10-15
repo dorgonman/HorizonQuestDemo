@@ -40,13 +40,27 @@ namespace UnrealGame
 	}
 	public class HorizonQuestDemoTest : UnrealTestNode<HorizonQuestDemoTestConfig>
 	{
-		private const int AutomationBudgetSeconds = 5 * 60;
 		private const string CoverageStartupAllowanceParameter = "CoverageStartupAllowanceSeconds";
 		private const string InvalidCoverageStartupAllowanceMessage =
 			"Invalid CoverageStartupAllowanceSeconds; expected zero or one non-negative integer that keeps MaxDuration within Int32.";
 
 		public HorizonQuestDemoTest(UnrealTestContext InContext) : base(InContext)
 		{
+		}
+
+		private static int GetAutomationBudgetSeconds()
+		{
+			string RawTimeout = Environment.GetEnvironmentVariable("KANOBUILD_GAUNTLET_TEST_TIMEOUT_SECONDS");
+			if (string.IsNullOrEmpty(RawTimeout))
+			{
+				return 300;
+			}
+			if (!int.TryParse(RawTimeout, NumberStyles.None, CultureInfo.InvariantCulture, out int TimeoutSeconds) ||
+				TimeoutSeconds < 1 || TimeoutSeconds > 3600)
+			{
+				throw new AutomationException("Invalid Gauntlet suite timeout; expected an integer from 1 to 3600 seconds.");
+			}
+			return TimeoutSeconds;
 		}
 
 		private static int GetMaxDurationSeconds(Params TestParams)
@@ -66,7 +80,7 @@ namespace UnrealGame
 
 			try
 			{
-				return checked(AutomationBudgetSeconds + StartupAllowanceSeconds);
+				return checked(GetAutomationBudgetSeconds() + StartupAllowanceSeconds);
 			}
 			catch (OverflowException)
 			{

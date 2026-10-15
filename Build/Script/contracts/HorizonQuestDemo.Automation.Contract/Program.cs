@@ -50,6 +50,7 @@ void ExpectInvalid(string Label, params string[] Values)
 
 string V(string Value) => $"{Parameter}={Value}";
 
+Environment.SetEnvironmentVariable("KANOBUILD_GAUNTLET_TEST_TIMEOUT_SECONDS", null);
 ExpectValue("absent", 300);
 ExpectValue("zero", 300, V("0"));
 ExpectValue("positive", 360, V("60"));
@@ -60,5 +61,10 @@ ExpectInvalid("malformed", V("abc"));
 ExpectInvalid("checked overflow", V("2147483348"));
 ExpectInvalid("parse overflow", V("2147483648"));
 ExpectInvalid("duplicate", V("0"), V("60"));
+
+Environment.SetEnvironmentVariable("KANOBUILD_GAUNTLET_TEST_TIMEOUT_SECONDS", "900");
+ExpectValue("suite budget", 900);
+ExpectValue("suite budget plus startup", 960, V("60"));
+ExpectInvalid("suite budget checked overflow", V("2147482748"));
 
 Console.WriteLine("ok: HorizonQuest startup allowance behavior contract");

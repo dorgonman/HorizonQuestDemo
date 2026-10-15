@@ -1,6 +1,7 @@
 coverage.modules = ["*HorizonQuest*.dll"]
 
 [test.suites]
+ci = "Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"
 full = "Plugin.HorizonQuest"
 host_conditions = "Plugin.HorizonQuestDemo.HostConditions"
 host_handin = "Plugin.HorizonQuestDemo.HostHandIn"
@@ -21,6 +22,7 @@ map_quest = "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap
 map_flag = "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"
 
 [test.required]
+ci = "Jenkins CI must execute every required product automation lane."
 full = "HorizonQuest runtime and flag regressions are required."
 host_conditions = "The neutral host-condition regressions are required."
 host_handin = "The neutral host hand-in regressions are required."
@@ -41,6 +43,7 @@ map_quest = "Quest map functional cases are required for map intent coverage."
 map_flag = "Flag map functional cases are required for map intent coverage."
 
 [test.timeout_seconds]
+ci = 900
 full = 300
 host_conditions = 300
 host_handin = 300

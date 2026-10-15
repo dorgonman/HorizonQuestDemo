@@ -36,6 +36,13 @@ The wrapper selects the required `full` semantic suite by default. To select it 
 KANOBUILD_GAUNTLET_TEST_SUITE=full ./Build/Script/win64/editor/test.sh
 ```
 
+Jenkins explicitly selects `ci`, the union of every required suite, with a 900-second automation budget:
+```sh
+KANOBUILD_GAUNTLET_TEST_SUITE=ci ./Build/Script/win64/editor/test.sh
+```
+The Gauntlet node consumes the shared suite timeout and adds the existing coverage startup allowance.
+Without a suite timeout, its automation budget remains 300 seconds.
+
 Raw positional routing arguments are unsupported. Define named suites in
 `.kano/kano_cpp_test_config.toml`; the shared router owns the final Automation command.
 
