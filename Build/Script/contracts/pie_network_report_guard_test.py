@@ -32,6 +32,8 @@ SOURCE_CONFIRMED_CASES = frozenset(
         "QuestArchiveRestore_ConvergesClientAfterCheckedCompletion",
         "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
         "FlagArchiveRestore_ConvergesClientAfterCountChange",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "QuestSelectedRestore_PreservesNewerAAndCOnExistingClient",
     }
 )
 SOURCE_CONFIRMED_TEACHING_LIFECYCLE_CASES = frozenset(
@@ -104,9 +106,26 @@ class PieNetworkReportGuardTest(unittest.TestCase):
         with self.assertRaisesRegex(guard.GuardError, text):
             guard.validate_report(self._write_report(), self.started_epoch)
 
-    def test_accepts_four_exact_editor_successes(self) -> None:
+    def test_accepts_five_exact_editor_successes(self) -> None:
         self.assertEqual(guard.REQUIRED_CASES, SOURCE_CONFIRMED_CASES)
         self.assertEqual(guard.validate_report(self._write_report(), self.started_epoch), self.report)
+
+    def test_network_profile_matches_all_five_declared_pie_cases(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        source = repo_root / "Plugins/HorizonQuest/Source/HorizonQuestEditor/Private/Test/"
+        body = (source / "HorizonQuestReplicationCache.spec.cpp").read_text(encoding="utf-8")
+        names = re.findall(r"\bTEST_METHOD\((\w+)\)", body)
+        self.assertEqual(len(names), 5)
+        identities = frozenset("Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+                               + name for name in names)
+        self.assertEqual(identities, guard.REQUIRED_CASES)
+
+    def test_legacy_four_successes_cannot_mask_missing_selected_restore(self) -> None:
+        selected = "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        selected += "QuestSelectedRestore_PreservesNewerAAndCOnExistingClient"
+        self.report["tests"] = [case for case in self.report["tests"] if case["fullTestPath"] != selected]
+        self.report["succeeded"] = 4
+        self._rejects("case discovery mismatch.*QuestSelectedRestore")
 
     def test_accepts_successful_cases_with_engine_warnings(self) -> None:
         self.report["succeeded"] = 0

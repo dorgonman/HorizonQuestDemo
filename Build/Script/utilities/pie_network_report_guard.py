@@ -24,6 +24,8 @@ REQUIRED_CASES = frozenset(
         "QuestArchiveRestore_ConvergesClientAfterCheckedCompletion",
         "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
         "FlagArchiveRestore_ConvergesClientAfterCountChange",
+        "Plugin.HorizonQuest.ReplicationCache.FHorizonQuestReplicationCacheTest."
+        "QuestSelectedRestore_PreservesNewerAAndCOnExistingClient",
     }
 )
 TEACHING_LIFECYCLE_CASES = frozenset(
