@@ -1,6 +1,6 @@
 # AGENTS.md — HorizonQuestDemo
 
-Unreal Engine 5.8 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.9 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 
@@ -21,7 +21,7 @@ Run from Git Bash on Windows unless noted otherwise.
 
 **Standalone (Development):**
 ```sh
-./Build/Base/Script/win64/standalone/development.sh
+pixi run --manifest-path Build/Base/pixi.toml build-win64-standalone-development
 ```
 
 ## Test Commands

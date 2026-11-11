@@ -8,6 +8,11 @@
 #include "Misc/AutomationTest.h"
 #include "UObject/Package.h"
 
+#if WITH_EDITOR
+#include "HorizonQuestTeachingPIEFixture.h"
+#include "Tests/AutomationEditorCommon.h"
+#endif
+
 namespace
 {
 const FString TeachingMap(TEXT("/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"));
@@ -37,6 +42,7 @@ BEGIN_DEFINE_SPEC(FHorizonQuestDemoTeachingSpec, "Game.HorizonQuestDemo.Teaching
     FHorizonQuestMapOpenFixture MapOpenFixture;
     UWorld* TestWorld = nullptr;
     FNeutralQuestTeachingSession* Session = nullptr;
+    bool bOwnsPIE = false;
     bool RunOperator(const TCHAR* Verb);
 END_DEFINE_SPEC(FHorizonQuestDemoTeachingSpec)
 
@@ -50,13 +56,29 @@ bool FHorizonQuestDemoTeachingSpec::RunOperator(const TCHAR* Verb)
 
 void FHorizonQuestDemoTeachingSpec::Define()
 {
-    LatentBeforeEach([this](const FDoneDelegate& Done)
+    LatentBeforeEach(FTimespan::FromSeconds(60), [this](const FDoneDelegate& Done)
     {
+        bOwnsPIE = false;
+#if WITH_EDITOR
+        if (GIsEditor)
+        {
+            if (!TestNotNull(TEXT("Editor is available"), GEditor) ||
+                !TestNull(TEXT("The teaching test does not take over a foreign PIE session"), GEditor->PlayWorld))
+            {
+                Done.ExecuteIfBound();
+                return;
+            }
+            FAutomationEditorCommonUtils::LoadMap(TeachingMap);
+            HorizonQuestTeachingPIE::StartOwnedPIE();
+            bOwnsPIE = true;
+        }
+#endif
         MapOpenFixture.Open(TeachingMap, Done, *this);
     });
 
     BeforeEach([this]()
     {
+        if (HasAnyErrors()) return;
         TestWorld = FindGameWorld();
         if (!TestNotNull(TEXT("Teaching map has a game world"), TestWorld)) return;
         const UPackage* Package = TestWorld->GetOutermost();
@@ -73,6 +95,10 @@ void FHorizonQuestDemoTeachingSpec::Define()
         Session = nullptr;
         TestWorld = nullptr;
         MapOpenFixture.Cleanup();
+#if WITH_EDITOR
+        if (bOwnsPIE && GEditor && GEditor->PlayWorld) GEditor->EndPlayMap();
+#endif
+        bOwnsPIE = false;
     });
 
     It("ExplicitHandIn", [this]()

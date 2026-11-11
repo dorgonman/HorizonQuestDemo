@@ -89,7 +89,7 @@ assert_fixed_occurrences 1 'Config.MaxDuration' "${NODE_PATH}" "Gauntlet timeout
 assert_fixed_occurrences 1 'checked(GetAutomationBudgetSeconds() + StartupAllowanceSeconds)' "${NODE_PATH}" "checked calculation cardinality"
 assert_fixed_occurrences 3 'throw new AutomationException(InvalidCoverageStartupAllowanceMessage);' "${NODE_PATH}" "invalid allowance rejection paths"
 
-"${GREP_BIN}" -Fq 'Unreal Engine 5.8' "${AGENTS_PATH}" || fail "AGENTS.md engine version is stale"
+"${GREP_BIN}" -Fq 'Unreal Engine 5.9' "${AGENTS_PATH}" || fail "AGENTS.md engine version is stale"
 "${GREP_BIN}" -Fq 'KANOBUILD_GAUNTLET_TEST_SUITE=full' "${AGENTS_PATH}" || fail "AGENTS.md does not document the full semantic suite"
 if "${GREP_BIN}" -Eq 'EXTRA_PARAMETERS|AUTOMATION_TEST_FILTER|-ExecCmds' "${AGENTS_PATH}"; then
     fail "AGENTS.md still documents raw test routing"
