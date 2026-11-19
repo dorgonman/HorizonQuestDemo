@@ -17,7 +17,7 @@ Saved
 /Build/Script/*.Automation/Properties/
 /LastCoverageResults.log
 /Content/NonUFS/Copy/Game.version
-Releases
+/Releases/
 /Build/WindowsNoEditor/FileOpenOrder/CookerOpenOrder.log
 /Build/WindowsNoEditor/FileOpenOrder/EditorOpenOrder.log
 /Build/Windows/FileOpenOrder/CookerOpenOrder.log
