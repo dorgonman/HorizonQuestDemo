@@ -36,3 +36,8 @@ Saved
 /_kano/backlog/_shared/logs/agent_tools
 /_kano/backlog/.cache/
 /.kano/tmp/
+# UAT build byproducts (BuildCookRun writes Build/Windows/{ChunkLayerInfo,FileOpenOrder})
+/Build/Windows/
+# Python bytecode from Build/Script utilities
+__pycache__/
+*.pyc
