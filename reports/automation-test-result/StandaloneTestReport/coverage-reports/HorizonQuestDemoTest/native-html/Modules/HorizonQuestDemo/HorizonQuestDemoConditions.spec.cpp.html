@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestDemoConditions.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "NeutralQuestHostFixture.h"
+
+#include "Misc/AutomationTest.h"
+
+namespace
+{
+constexpr EAutomationTestFlags NeutralQuestTestFlags =
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask;
+}
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoEarlyInteractionTest,
+    "Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched", NeutralQuestTestFlags)</span>
+
+bool FHorizonQuestDemoEarlyInteractionTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; Observer(</span>
+        NewObject&lt;UHorizonQuestDemoConditionObserver&gt;());
+<span style = "background-color:#dfd">    TestTrue(TEXT("Host observes the inactive step"),</span>
+        Observer-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+<span style = "background-color:#dfd">    Fixture.Context-&gt;RecordInteraction();
+    Fixture.Context-&gt;SetProviderState(true, true);
+    TestFalse(TEXT("Early facts do not make the inactive step eligible"), Observer-&gt;WasLastEligible());</span>
+
+<span style = "background-color:#dfd">    TestFalse(TEXT("Inactive step has no quest progress"), Fixture.Manager-&gt;IsQuestInProgress(Fixture.StepInfo));
+    TestFalse(TEXT("Early fact cannot complete an inactive step"),</span>
+        Fixture.Manager-&gt;CompleteQuest(Fixture.StepInfo, Fixture.QuestContext(), true, false));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Early fact has no reward"), Fixture.Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("Parent accepts"), Fixture.Activate());
+    TestTrue(TEXT("Nested step is accepted after parent activation"),</span>
+        Fixture.Manager-&gt;IsQuestInProgress(Fixture.StepInfo));
+<span style = "background-color:#dfd">    TestTrue(TEXT("Accept notification refreshes the bound observer"), Observer-&gt;WasLastEligible());
+    TestTrue(TEXT("Recorded host fact is recognized after activation"),</span>
+        Fixture.Manager-&gt;IsQuestCompletable(Fixture.StepInfo, Fixture.QuestContext()));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Eligibility alone has no reward"), Fixture.Context-&gt;GetRewardCount(), 0);
+    const int32 ReadsAfterActivation = Observer-&gt;GetReevaluationCount();
+    TestFalse(TEXT("Repeated parent activation is rejected"), Fixture.Activate());
+    TestEqual(TEXT("Repeated activation adds no observer reads"),</span>
+        Observer-&gt;GetReevaluationCount(), ReadsAfterActivation);
+<span style = "background-color:#dfd">    TestEqual(TEXT("Repeated activation adds no reward"), Fixture.Context-&gt;GetRewardCount(), 0);
+    Observer-&gt;Unbind();
+    Fixture.Context-&gt;SetProviderState(true, false);
+    TestEqual(TEXT("Teardown removes activation and fact subscriptions"),</span>
+        Observer-&gt;GetReevaluationCount(), ReadsAfterActivation);
+<span style = "background-color:#dfd">    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoContinuousConditionTest,
+    "Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness", NeutralQuestTestFlags)</span>
+
+bool FHorizonQuestDemoContinuousConditionTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    TestTrue(TEXT("Parent accepts"), Fixture.Activate());
+    Fixture.Context-&gt;RecordInteraction();</span>
+
+<span style = "background-color:#dfd">    TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; Observer(</span>
+        NewObject&lt;UHorizonQuestDemoConditionObserver&gt;());
+<span style = "background-color:#dfd">    TestTrue(TEXT("Host binds one condition observer"),</span>
+        Observer-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+<span style = "background-color:#dfd">    TestFalse(TEXT("Unavailable provider is unsatisfied"), Observer-&gt;WasLastEligible());</span>
+
+<span style = "background-color:#dfd">    Fixture.Context-&gt;SetProviderState(false, true);
+    TestFalse(TEXT("Unready true value is still unsatisfied"), Observer-&gt;WasLastEligible());
+    Fixture.Context-&gt;SetProviderState(true, false);
+    TestFalse(TEXT("Ready false value is unsatisfied"), Observer-&gt;WasLastEligible());
+    Fixture.Context-&gt;SetProviderState(true, true);
+    TestTrue(TEXT("Host-triggered reevaluation observes ready true"), Observer-&gt;WasLastEligible());
+    Fixture.Context-&gt;SetProviderState(true, false);
+    TestFalse(TEXT("Continuous condition can become false before completion"), Observer-&gt;WasLastEligible());
+    Fixture.Context-&gt;SetProviderState(true, true);
+    TestTrue(TEXT("Continuous condition can become true again"), Observer-&gt;WasLastEligible());</span>
+
+<span style = "background-color:#dfd">    const FHorizonQuestInfo RowOnlyStep(FNeutralQuestHostFixture::StepId);
+    Fixture.Manager-&gt;DropQuest(RowOnlyStep);
+    TestFalse(TEXT("Row-only drop refreshes the observer"), Observer-&gt;WasLastEligible());
+    TestTrue(TEXT("Row-only step may be accepted again"),</span>
+        Fixture.Manager-&gt;AcceptQuest(RowOnlyStep, Fixture.QuestContext(), false));
+<span style = "background-color:#dfd">    TestTrue(TEXT("Row-only acceptance refreshes the observer"), Observer-&gt;WasLastEligible());</span>
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("Checked completion succeeds once"),</span>
+        Fixture.Manager-&gt;CompleteQuest(Fixture.StepInfo, Fixture.QuestContext(), true, false));
+<span style = "background-color:#dfd">    TestEqual(TEXT("One concrete host reward"), Fixture.Context-&gt;GetRewardCount(), 1);
+    Fixture.Context-&gt;SetProviderState(true, false);
+    TestTrue(TEXT("Completed state is not rolled back by a later false value"),</span>
+        Fixture.Manager-&gt;IsQuestSuccess(Fixture.StepInfo));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Condition changes never replay rewards"), Fixture.Context-&gt;GetRewardCount(), 1);
+    Observer-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoRestoreObserverTest,
+    "Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown", NeutralQuestTestFlags)</span>
+
+bool FHorizonQuestDemoRestoreObserverTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Source;
+    Source.Context-&gt;RecordInteraction();
+    Source.Context-&gt;SetProviderState(true, true);
+    TestTrue(TEXT("Source parent accepts"), Source.Activate());
+    TestTrue(TEXT("Source step completes"),</span>
+        Source.Manager-&gt;CompleteQuest(Source.StepInfo, Source.QuestContext(), true, false));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Source reward executed once"), Source.Context-&gt;GetRewardCount(), 1);</span>
+
+<span style = "background-color:#dfd">    FHorizonQuestArchiveData Archive;
+    Source.Manager-&gt;GetArchiveData(Archive);</span>
+
+<span style = "background-color:#dfd">    FNeutralQuestHostFixture Restored;
+    int32 CompletionCallbacks = 0;
+    Restored.Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+        [&amp;CompletionCallbacks](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+        {
+            ++CompletionCallbacks;
+        });
+<span style = "background-color:#dfd">    Restored.Manager-&gt;SetArchiveData(Archive);
+    Restored.Manager-&gt;SetArchiveData(Archive);
+    TestTrue(TEXT("Whole-manager archive restores completed state"),</span>
+        Restored.Manager-&gt;IsQuestSuccess(Restored.StepInfo));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Restore emits no completion callback"), CompletionCallbacks, 0);
+    TestEqual(TEXT("Restore does not replay host reward"), Restored.Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">    TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; Observer(</span>
+        NewObject&lt;UHorizonQuestDemoConditionObserver&gt;());
+<span style = "background-color:#dfd">    TestTrue(TEXT("Observer binds after restore"),</span>
+        Observer-&gt;Bind(Restored.Manager.Get(), Restored.Context.Get(), Restored.StepInfo));
+<span style = "background-color:#dfd">    const int32 FirstReadCount = Observer-&gt;GetReevaluationCount();
+    TestTrue(TEXT("Repeated bind remains valid"),</span>
+        Observer-&gt;Bind(Restored.Manager.Get(), Restored.Context.Get(), Restored.StepInfo));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Repeated bind does not duplicate initial read"),</span>
+        Observer-&gt;GetReevaluationCount(), FirstReadCount);
+<span style = "background-color:#dfd">    Restored.Context-&gt;SetProviderState(true, true);
+    TestEqual(TEXT("One host fact change causes one reevaluation"),</span>
+        Observer-&gt;GetReevaluationCount(), FirstReadCount + 1);
+<span style = "background-color:#dfd">    Observer-&gt;Unbind();
+    Restored.Context-&gt;SetProviderState(true, false);
+    TestEqual(TEXT("Teardown removes the subscription"),</span>
+        Observer-&gt;GetReevaluationCount(), FirstReadCount + 1);
+<span style = "background-color:#dfd">    TestEqual(TEXT("Rebinding and teardown cannot replay reward"), Restored.Context-&gt;GetRewardCount(), 0);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoConditionIsolationTest,
+    "Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation", NeutralQuestTestFlags)</span>
+
+bool FHorizonQuestDemoConditionIsolationTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture First;
+    FNeutralQuestHostFixture Second;
+    TestTrue(TEXT("First parent accepts"), First.Activate());
+    TestTrue(TEXT("Second parent accepts"), Second.Activate());
+    First.Context-&gt;RecordInteraction();
+    First.Context-&gt;SetProviderState(true, true);
+    Second.Context-&gt;SetProviderState(true, true);</span>
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("First context is eligible"),</span>
+        First.Manager-&gt;IsQuestCompletable(First.StepInfo, First.QuestContext()));
+<span style = "background-color:#dfd">    TestFalse(TEXT("Second context does not inherit the first latched fact"),</span>
+        Second.Manager-&gt;IsQuestCompletable(Second.StepInfo, Second.QuestContext()));
+<span style = "background-color:#dfd">    Second.Context-&gt;RecordInteraction();
+    TestTrue(TEXT("Second context can become eligible independently"),</span>
+        Second.Manager-&gt;IsQuestCompletable(Second.StepInfo, Second.QuestContext()));
+<span style = "background-color:#dfd">    First.Context-&gt;SetProviderState(true, false);
+    TestFalse(TEXT("First current value changes independently"),</span>
+        First.Manager-&gt;IsQuestCompletable(First.StepInfo, First.QuestContext()));
+<span style = "background-color:#dfd">    TestTrue(TEXT("Second manager remains eligible"),</span>
+        Second.Manager-&gt;IsQuestCompletable(Second.StepInfo, Second.QuestContext()));
+<span style = "background-color:#dfd">    TestEqual(TEXT("Neither eligibility query issued a reward"),</span>
+        First.Context-&gt;GetRewardCount() + Second.Context-&gt;GetRewardCount(), 0);
+<span style = "background-color:#dfd">    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoRestoreInProgressTest,
+    "Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility", NeutralQuestTestFlags)</span>
+
+bool FHorizonQuestDemoRestoreInProgressTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Source;
+    TestTrue(TEXT("Source parent accepts"), Source.Activate());
+    FHorizonQuestArchiveData Archive;
+    Source.Manager-&gt;GetArchiveData(Archive);</span>
+
+<span style = "background-color:#dfd">    FNeutralQuestHostFixture Restored;
+    Restored.Context-&gt;RecordInteraction();
+    Restored.Context-&gt;SetProviderState(true, true);
+    TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; Observer(</span>
+        NewObject&lt;UHorizonQuestDemoConditionObserver&gt;());
+<span style = "background-color:#dfd">    TestTrue(TEXT("Host binds before archive restore"),</span>
+        Observer-&gt;Bind(Restored.Manager.Get(), Restored.Context.Get(), Restored.StepInfo));
+<span style = "background-color:#dfd">    TestFalse(TEXT("Step is not eligible before restore"), Observer-&gt;WasLastEligible());</span>
+
+<span style = "background-color:#dfd">    int32 CompletionCallbacks = 0;
+    Restored.Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+        [&amp;CompletionCallbacks](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+        {
+            ++CompletionCallbacks;
+        });
+<span style = "background-color:#dfd">    Restored.Manager-&gt;SetArchiveData(Archive);
+    TestTrue(TEXT("Host refresh after restore sees an in-progress eligible step"),</span>
+        Observer-&gt;RefreshAfterRestore());
+<span style = "background-color:#dfd">    Restored.Manager-&gt;SetArchiveData(Archive);
+    TestTrue(TEXT("Repeated restore remains eligible after host refresh"),</span>
+        Observer-&gt;RefreshAfterRestore());
+<span style = "background-color:#dfd">    TestEqual(TEXT("Archive restore fires no completion callback"), CompletionCallbacks, 0);
+    TestEqual(TEXT("Archive restore fires no reward"), Restored.Context-&gt;GetRewardCount(), 0);
+    Observer-&gt;Unbind();
+    return true;
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestType.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#pragma once
+
+// Engine
+#include "Engine/DataTable.h"
+
+
+// HorizonQuest
+#include "HorizonQuestType.generated.h"
+
+UENUM(BlueprintType)
+enum class EHorizonQuestType : uint8
+{
+	Main,
+	Side,
+	Daily,
+	//GameQuest1,
+	//GameQuest2,
+	//GameQuest3
+
+};
+
+UENUM(BlueprintType)
+enum class EHorizonQuestGraphNodeType : uint8
+{
+	Quest,
+	QuestStep,
+	// Note: Should we add more type for UI display?
+};
+
+
+UENUM(BlueprintType)
+enum class EHorizonQuestState : uint8
+{
+	Init,
+	InProgress,
+	Success,
+	Failed,
+	InValidated
+};
+
+
+UENUM(BlueprintType)
+enum class EHorizonQuestNodeDependencyType : uint8
+{
+	// Quest can be Accepted when parent Quest Completed
+	AcceptQuest,
+	// Quest can be Completed when all parents Quest Completed
+	CompleteQuest
+};
+
+
+UENUM(BlueprintType)
+enum class EHorizonQuestTriggerType : uint8
+{
+	Accept,
+	Success,
+	Fail,
+	AcceptAndSuccess,
+	AcceptAndFail,
+	ForceAcceptAndSuccessAndDependence,
+	ForceAcceptAndFailAndDependence
+};
+
+
+
+UENUM(BlueprintType, meta = (Bitflags))
+enum class EHorizonQuestContextAvaliableState : uint8
+{
+	NoQuestAvaliable,
+	HasQuestCompletable,
+	HasQuestAcceptable,
+	HasQuestInprogress_AcceptedFrom,
+	HasQuestInprogress_CompleteBy,
+
+};
+ENUM_CLASS_FLAGS(EHorizonQuestContextAvaliableState)
+
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestGraphDataInfo
+{
+	GENERATED_BODY()
+public:
+	FHorizonQuestGraphDataInfo() {};
+<span style = "background-color:#fdd">	virtual ~FHorizonQuestGraphDataInfo() {};</span>
+
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	EHorizonQuestState QuestGraphState = EHorizonQuestState::InValidated;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumCompletedQuests = 0;
+
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumOptoinalQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumOptoinalSuccessQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumOptoinalInProgressQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumOptoinalFailedQuests = 0;
+
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumRequiredQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumRequiredSuccessQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumRequiredInProgressQuests = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Data")
+	int32 NumRequiredFailedQuests = 0;
+
+
+};
+
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestTableData
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Data")
+	FDataTableRowHandle ItemId;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Data")
+	float Amount = 1.0;
+};
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestRequirementTableData : public FHorizonQuestTableData
+{
+	GENERATED_BODY()
+
+};
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestRewardTableData : public FHorizonQuestTableData
+{
+	GENERATED_BODY()
+
+};
+
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestDataTableRowHandle //: public FDataTableRowHandle
+{
+	GENERATED_USTRUCT_BODY()
+public:
+
+	FHorizonQuestDataTableRowHandle()
+		: DataTable(nullptr)
+		, RowName(NAME_None)
+	{
+
+	}
+
+	/** Pointer to table we want a row from */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = DataTableRowHandle, meta = (RequiredAssetDataTags = "RowStructure=/Script/HorizonQuest.HorizonQuestTableRow"))
+	const UDataTable* DataTable;
+
+	/** Name of row in the table that we want */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = DataTableRowHandle)
+	FName				RowName;
+
+	/** Returns true if this handle is specifically pointing to nothing */
+	bool IsNull() const
+	{
+		return DataTable == nullptr &amp;&amp; RowName.IsNone();
+	}
+
+	/** Get the row straight from the row handle */
+	template &lt;class T&gt;
+	T* GetRow(const TCHAR* ContextString) const
+	{
+		if (DataTable == nullptr)
+		{
+			if (RowName != NAME_None)
+			{
+				UE_LOG(LogDataTable, Warning, TEXT("FDataTableRowHandle::GetRow : No DataTable for row %s (%s)."), *RowName.ToString(), ContextString);
+			}
+			return nullptr;
+		}
+
+		return DataTable-&gt;FindRow&lt;T&gt;(RowName, ContextString);
+	}
+
+	template &lt;class T&gt;
+	T* GetRow(const FString&amp; ContextString) const
+	{
+		return GetRow&lt;T&gt;(*ContextString);
+	}
+
+	FString ToDebugString(bool bUseFullPath = false) const
+	{
+		if (DataTable == nullptr)
+		{
+			return FString::Printf(TEXT("No Data Table Specified, Row: %s"), *RowName.ToString());
+		}
+
+		return FString::Printf(TEXT("Table: %s, Row: %s"), bUseFullPath ? *DataTable-&gt;GetPathName() : *DataTable-&gt;GetName(), *RowName.ToString());
+	}
+
+	bool operator==(FHorizonQuestDataTableRowHandle const&amp; Other) const
+	{
+		return DataTable == Other.DataTable &amp;&amp; RowName == Other.RowName;
+	};
+	bool operator!=(FHorizonQuestDataTableRowHandle const&amp; Other) const
+	{
+		return DataTable != Other.DataTable || RowName != Other.RowName;
+	};
+	void PostSerialize(const FArchive&amp; Ar)
+	{
+		if (Ar.IsSaving() &amp;&amp; !IsNull() &amp;&amp; DataTable)
+		{
+			// Note which row we are pointing to for later searching
+			Ar.MarkSearchableName(DataTable, RowName);
+		}
+	};
+};
+
+
+
+template&lt;&gt;
+struct TStructOpsTypeTraits&lt; FHorizonQuestDataTableRowHandle &gt; : public TStructOpsTypeTraitsBase2&lt; FHorizonQuestDataTableRowHandle &gt;
+{
+	enum
+	{
+		WithPostSerialize = true,
+	};
+};
+
+
+USTRUCT(BlueprintType)
+struct HORIZONQUEST_API FHorizonQuestInfo
+{
+	GENERATED_BODY()
+
+public:
+	FHorizonQuestInfo(FName QuestId = NAME_None)
+	{
+		QuestRowHandle.RowName = QuestId;
+	}
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Data")
+	FHorizonQuestDataTableRowHandle QuestRowHandle;
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

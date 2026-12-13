@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestLibrary.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#pragma once
+
+// Core
+#include "CoreMinimal.h"
+
+// Engine
+#include "Kismet/BlueprintFunctionLibrary.h"
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestType.h"
+#include "HorizonQuestEligibility.h"
+#include "HorizonQuestLibrary.generated.h"
+
+
+// UMG
+class UListView;
+
+// HorizonQuest;
+class UHorizonQuestManagerComponent;
+
+/**
+ * 
+ */
+UCLASS()
+class HORIZONQUEST_API UHorizonQuestLibrary : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+public:
+    // One checked manager query. Does not call display hooks or issue transitions.
+    UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Diagnostics")
+    static FHorizonQuestEligibilityDiagnostic DiagnoseQuestAcceptance(
+        const UHorizonQuestManagerComponent* InQuestManagerComponent,
+        const FHorizonQuestInfo&amp; InParam, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext);
+
+    UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Diagnostics")
+    static FHorizonQuestEligibilityDiagnostic DiagnoseQuestCompletion(
+        const UHorizonQuestManagerComponent* InQuestManagerComponent,
+        const FHorizonQuestInfo&amp; InParam, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext);
+
+private:
+    static FHorizonQuestEligibilityDiagnostic DiagnoseQuest(
+        const UHorizonQuestManagerComponent* InQuestManagerComponent,
+        const FHorizonQuestInfo&amp; InParam, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+        EHorizonQuestEligibilityPhase Phase);
+
+public:
+	template &lt;typename Predicate&gt;
+	static void GetAllQuestByPredicate(UHorizonQuestGraph* InQuestGraph, bool bIncludeStep,
+		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult, Predicate InPred)
+<span style = "background-color:#dfd">	{
+		if (InQuestGraph)</span>
+		{
+<span style = "background-color:#dfd">			for (auto&amp; it : InQuestGraph-&gt;QuestGraphNodeMap)</span>
+			{
+<span style = "background-color:#dfd">				auto pGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+				if (pGraphNode)</span>
+				{
+					FHorizonQuestInfo QuestInfo;
+<span style = "background-color:#dfd">					QuestInfo.QuestRowHandle.DataTable = InQuestGraph-&gt;QuestDataTable;
+					QuestInfo.QuestRowHandle.RowName = pGraphNode-&gt;QuestRowName;
+					if (InPred(QuestInfo))</span>
+					{
+<span style = "background-color:#dfd">						bool bExist = OutResult.ContainsByPredicate(</span>
+							[QuestInfo](const FHorizonQuestInfo&amp; InQuestInfo) {
+								return QuestInfo.QuestRowHandle.RowName == InQuestInfo.QuestRowHandle.RowName;
+						});
+						if (!bExist)
+						{
+<span style = "background-color:#dfd">							OutResult.Add(MoveTemp(QuestInfo));</span>
+						}
+					}
+<span style = "background-color:#dfd">					if(bIncludeStep)</span>
+					{ 
+<span style = "background-color:#dfd">						if (pGraphNode-&gt;QuestGraph_NodeStep)</span>
+						{
+<span style = "background-color:#dfd">							GetAllQuestByPredicate(pGraphNode-&gt;QuestGraph_NodeStep, bIncludeStep, OutResult, InPred);</span>
+						}
+					}
+				}
+			}
+		}
+<span style = "background-color:#dfd">	}</span>
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestAcceptable(const UHorizonQuestManagerComponent* InQuestManager,
+			UHorizonQuestGraph* InQuestGraph, const FHorizonQuestInfo&amp; InParam,
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestCompletable(const UHorizonQuestManagerComponent* InQuestManager,
+			UHorizonQuestGraph* InQuestGraph, const FHorizonQuestInfo&amp; InParam,
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static void GetQuestGraphDataInfo(const UHorizonQuestManagerComponent* InQuestManager,
+		UHorizonQuestGraph* InQuestGraph, 
+		FHorizonQuestGraphDataInfo&amp; OutGraphDataInfo, bool bRetriveCompleteData = true);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static EHorizonQuestState GetQuestGraphState(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestGraphSuccess(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestGraphInProgress(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestGraphFailed(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestGraphCompleted(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void MessageWarning(const FText&amp; InMsg, const FText&amp; InNotifyMsg);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static UHorizonQuestManagerComponent* GetQuestManager(AActor* InOwner);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void RefreshQuestListView(UListView* InListView, int32 InQuestStateFilter,
+		int32 InQuestTypeFilter, int32 InNumEntry);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void RefreshQuestListViewByTag(UListView* InListView, int32 InQuestStateFilter,
+			FGameplayTagContainer InQuestTypeTagFilter, int32 InNumEntry);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void RefreshQuestListViewByQuestList(UListView* InListView, TArray&lt;FHorizonQuestInfo&gt;&amp; InQuestList, int32 InNumEntry);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void ForceCompleteAllQuest(UHorizonQuestManagerComponent* InQuestManager,
+		UHorizonQuestGraph* InQuestGraph, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bSuccess);
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static bool IsQuestInfoValid(const FHorizonQuestInfo&amp; InQuestInfo) { return !InQuestInfo.QuestRowHandle.RowName.IsNone(); };
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static bool TriggerQuest(UHorizonQuestManagerComponent* InQuestManager,
+		const FHorizonQuestInfo&amp; InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		EHorizonQuestTriggerType InQuestTriggerType, bool bIsForce = false);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static FText GetRequirementsDisplayText(
+		AActor* InQuestOwner,
+		const FHorizonQuestInfo&amp; InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+		const TMap&lt;TSubclassOf&lt;class UHorizonQuestRequirement&gt;, FHorizonQuestRequirementTableData&gt;&amp; InRequirements);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Library")
+	static FText GetRewardsDisplayText(
+			AActor* InQuestOwner,
+			const FHorizonQuestInfo&amp; InQuestInfo,
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+			const TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;&amp; InRewards);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Library")
+	static void AddScore(APlayerState* InPlayerState, float InScore);
+
+
+	template&lt;typename EnumType&gt;
+	FORCEINLINE static FString GetEnumValueAsString(const EnumType EnumeratorValue, bool bWithEnumType = false)
+	{
+		FString sResult = UEnum::GetValueAsString(EnumeratorValue);
+
+		if (!bWithEnumType)
+		{
+			int32 index = INDEX_NONE;
+			sResult.FindLastChar(':', index);
+			sResult.RightChopInline(index + 1);
+		}
+		return sResult;
+	};
+
+
+	template&lt;typename EnumType&gt;
+	static bool HasEnumFlag(const int32&amp; Flags, EnumType TestFlag)
+	{
+		int32 bitFlag = static_cast&lt;int32&gt;(1 &lt;&lt; (int32)TestFlag); //shift to the bit corresponding to the enum value
+		return (Flags &amp; bitFlag) != 0;
+	}
+
+
+	static bool CheckQuestFilter(EHorizonQuestType InQuestType, int32 InQuestTypeFilter,
+								EHorizonQuestState InQuestState, int32 InQuestStateFilter);
+
+
+	static FString ToLongPackageName(const TArray&lt;FSoftClassPath&gt;&amp; InClassPathList);
+
+
+	static bool IsSameQuestContext(TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, FSoftClassPath InExpectedQuestContextClass);
+
+	static bool HasExpectedContext(TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, const TArray&lt;FSoftClassPath&gt;&amp; InExpectedQuestContexts);
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

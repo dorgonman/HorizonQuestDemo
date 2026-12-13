@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestHintWidget.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "Widget/HorizonQuestHintWidget.h"
+#include "HorizonQuestPrivate.h"
+
+// HorizonQuest
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestManagerComponent.h"
+#include "HorizonQuestType.h"
+
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestHintWidget)
+
+
+
+
+void UHorizonQuestHintWidget::NativeOnInitialized()
+<span style = "background-color:#dfd">{
+	Super::NativeOnInitialized();</span>
+}
+
+
+
+void UHorizonQuestHintWidget::NativeTick(const FGeometry&amp; MyGeometry, float InDeltaTime)
+<span style = "background-color:#dfd">{
+	Super::NativeTick(MyGeometry, InDeltaTime);
+	if (!bQuestManagerInitialized)</span>
+	{
+<span style = "background-color:#dfd">		InitQuestManager();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestHintWidget::NativeDestruct()
+<span style = "background-color:#fdd">{
+	auto pOwninerPlayer = GetOwningPlayer();
+	auto pQuestManager = UHorizonQuestLibrary::GetQuestManager(pOwninerPlayer);
+	if (pQuestManager)</span>
+	{
+<span style = "background-color:#fdd">		pQuestManager-&gt;OnAcceptQuestEventNative.RemoveAll(this);
+		pQuestManager-&gt;OnCompleteQuestEventNative.RemoveAll(this);
+		pQuestManager-&gt;OnDropQuestEventNative.RemoveAll(this);
+		pQuestManager-&gt;OnQuestStateChangedEventNative.RemoveAll(this);
+		pQuestManager-&gt;OnNetworkReplicatedEventNative.RemoveAll(this);</span>
+	}
+<span style = "background-color:#fdd">	Super::NativeDestruct();
+}</span>
+
+void UHorizonQuestHintWidget::SetQuestContext(TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#dfd">{
+	QuestContext = InQuestContext;
+	SynchronizeProperties();</span>
+}
+
+void UHorizonQuestHintWidget::InitQuestManager()
+<span style = "background-color:#dfd">{
+	ensure(!bQuestManagerInitialized);
+	auto pOwninerPlayer = GetOwningPlayer();
+	auto pQuestManager = UHorizonQuestLibrary::GetQuestManager(pOwninerPlayer);
+	if (pQuestManager)</span>
+	{
+<span style = "background-color:#dfd">		if(!bQuestManagerInitialized)</span>
+		{ 
+			bQuestManagerInitialized = true;
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnAcceptQuestEventNative.AddWeakLambda(this,</span>
+				[this](const FHorizonQuestInfo&amp; InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+			{
+				SynchronizeProperties();
+			});
+
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnCompleteQuestEventNative.AddWeakLambda(this,</span>
+				[this](const FHorizonQuestInfo&amp; InQuestInfo,
+					TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIsSuccess)
+			{
+				SynchronizeProperties();
+			});
+
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnDropQuestEventNative.AddWeakLambda(this,</span>
+				[this](const FHorizonQuestInfo&amp; InQuestInfo)
+			{
+				SynchronizeProperties();
+			});
+
+
+
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnQuestStateChangedEventNative.AddWeakLambda(this,</span>
+				[this](const FHorizonQuestGraphNodeData&amp; InGraphNodeData,
+					EHorizonQuestState InPreviousState, EHorizonQuestState InCurrentState)
+			{
+				SynchronizeProperties();
+			});
+
+
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnNetworkReplicatedEventNative.AddWeakLambda(this,</span>
+				[this]()
+			{
+				SynchronizeProperties();
+			});
+<span style = "background-color:#dfd">			SynchronizeProperties();</span>
+		}
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestHintWidget::SynchronizeProperties()
+<span style = "background-color:#dfd">{
+	Super::SynchronizeProperties();
+	auto pOwninerPlayer = GetOwningPlayer();
+	if(!pOwninerPlayer)</span>
+	{
+<span style = "background-color:#fdd">		pOwninerPlayer = UGameplayStatics::GetPlayerControllerFromID(this, 0);</span>
+	}
+<span style = "background-color:#dfd">	auto pQuestManagerComponent = UHorizonQuestLibrary::GetQuestManager(pOwninerPlayer);
+	if (WidgetSwitcher_QuestHint &amp;&amp; pQuestManagerComponent)</span>
+	{
+
+<span style = "background-color:#dfd">		int32 questStateFlag = pQuestManagerComponent-&gt;GetQuestContextAvaliableState(QuestContext, true);
+		bool bHasQuestAcceptable = UHorizonQuestLibrary::HasEnumFlag(questStateFlag,</span>
+			EHorizonQuestContextAvaliableState::HasQuestAcceptable);
+<span style = "background-color:#dfd">		bool bHasQuestCompletable = UHorizonQuestLibrary::HasEnumFlag(questStateFlag,</span>
+			EHorizonQuestContextAvaliableState::HasQuestCompletable);
+<span style = "background-color:#dfd">		bool bHasQuestInprogress_CompleteBy = UHorizonQuestLibrary::HasEnumFlag(questStateFlag,</span>
+			EHorizonQuestContextAvaliableState::HasQuestInprogress_CompleteBy);
+
+<span style = "background-color:#dfd">		WidgetSwitcher_QuestHint-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+		if (bHasQuestCompletable)</span>
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestHint-&gt;SetActiveWidget(PanelWidget_HasQuestCompletable);</span>
+		}
+<span style = "background-color:#dfd">		else if (bHasQuestAcceptable)</span>
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestHint-&gt;SetActiveWidget(PanelWidget_HasQuestAcceptable);</span>
+		}
+<span style = "background-color:#dfd">		else if (bHasQuestInprogress_CompleteBy)</span>
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestHint-&gt;SetActiveWidget(PanelWidget_HasQuestInProgress_CompleteBy);</span>
+		}
+		else
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestHint-&gt;SetVisibility(ESlateVisibility::Hidden);</span>
+		}
+	}
+	else
+	{
+<span style = "background-color:#fdd">		WidgetSwitcher_QuestHint-&gt;SetVisibility(ESlateVisibility::Hidden);</span>
+	}
+
+<span style = "background-color:#dfd">}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

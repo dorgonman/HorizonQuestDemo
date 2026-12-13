@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestGraph.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "Graph/HorizonQuestGraph.h"
+#include "HorizonQuestPrivate.h"
+#include "Graph/HorizonQuestGraphEdge.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestSetting.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestGraph)
+
+UHorizonQuestGraph::UHorizonQuestGraph()
+<span style = "background-color:#fdd">	: NodeType(UHorizonQuestGraphNode::StaticClass())
+	, EdgeType(UHorizonQuestGraphEdge::StaticClass())
+{</span>
+	
+<span style = "background-color:#fdd">}</span>
+
+#if 1 // Graph
+
+
+int UHorizonQuestGraph::GetLevelNum() const
+<span style = "background-color:#fdd">{
+	int Level = 0;
+	TArray&lt;UHorizonQuestGraphNode*&gt; currLevelNodes = RootNodes;
+	TArray&lt;UHorizonQuestGraphNode*&gt; nextLevelNodes;</span>
+
+<span style = "background-color:#fdd">	while (currLevelNodes.Num() != 0)</span>
+	{
+<span style = "background-color:#fdd">		for (int i = 0; i &lt; currLevelNodes.Num(); ++i)</span>
+		{
+<span style = "background-color:#fdd">			UHorizonQuestGraphNode* pNode = currLevelNodes[i];
+			ensure(pNode != nullptr);
+			if(pNode)</span>
+			{ 
+<span style = "background-color:#fdd">				for (int j = 0; j &lt; pNode-&gt;ChildrenNodes.Num(); ++j)</span>
+				{
+<span style = "background-color:#fdd">					nextLevelNodes.Add(pNode-&gt;ChildrenNodes[j]);</span>
+				}
+			}
+		}
+
+<span style = "background-color:#fdd">		currLevelNodes = nextLevelNodes;
+		nextLevelNodes.Reset();
+		++Level;</span>
+	}
+
+<span style = "background-color:#fdd">	return Level;
+}</span>
+
+void UHorizonQuestGraph::GetNodesByLevel(int32 Level, TArray&lt;UHorizonQuestGraphNode*&gt;&amp; Nodes)
+<span style = "background-color:#fdd">{</span>
+	int currentLevel = 0;
+<span style = "background-color:#fdd">	TArray&lt;UHorizonQuestGraphNode*&gt; nextLevelNodes;</span>
+
+<span style = "background-color:#fdd">	Nodes = RootNodes;</span>
+
+<span style = "background-color:#fdd">	while (Nodes.Num() != 0)</span>
+	{
+<span style = "background-color:#fdd">		if (currentLevel == Level)</span>
+			break;
+
+<span style = "background-color:#fdd">		for (int i = 0; i &lt; Nodes.Num(); ++i)</span>
+		{
+<span style = "background-color:#fdd">			UHorizonQuestGraphNode* Node = Nodes[i];
+			ensure(Node != nullptr);
+			if(Node)</span>
+			{ 
+<span style = "background-color:#fdd">				for (int j = 0; j &lt; Node-&gt;ChildrenNodes.Num(); ++j)</span>
+				{
+<span style = "background-color:#fdd">					nextLevelNodes.Add(Node-&gt;ChildrenNodes[j]);</span>
+				}
+			}
+		}
+
+<span style = "background-color:#fdd">		Nodes = nextLevelNodes;
+		nextLevelNodes.Reset();
+		++currentLevel;</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestGraph::ClearGraph()
+<span style = "background-color:#fdd">{
+	RootNodes.Empty();
+	for (auto&amp; it : QuestGraphNodeMap)</span>
+	{
+<span style = "background-color:#fdd">		UHorizonQuestGraphNode* Node = it.Value;</span>
+
+<span style = "background-color:#fdd">		Node-&gt;ParentNodes.Empty();
+		Node-&gt;ChildrenNodes.Empty();
+		Node-&gt;IncomingEdges.Empty();
+		Node-&gt;OutcomingEdges.Empty();</span>
+	}
+<span style = "background-color:#fdd">	QuestGraphNodeMap.Empty();
+}</span>
+
+void UHorizonQuestGraph::AddGraphNode(UHorizonQuestGraphNode* InGraphNode)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestGraph, AddGraphNode);
+	if (InGraphNode &amp;&amp; !InGraphNode-&gt;QuestRowName.IsNone())</span>
+	{
+<span style = "background-color:#dfd">		if (!QuestGraphNodeMap.Find(InGraphNode-&gt;QuestRowName))</span>
+		{
+<span style = "background-color:#dfd">			QuestGraphNodeMap.Add(InGraphNode-&gt;QuestRowName, InGraphNode);
+		}</span>
+		else
+		{
+<span style = "background-color:#fdd">			ensureMsgf(false, TEXT("%s already exists"), *InGraphNode-&gt;QuestRowName.ToString());</span>
+		}
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+const TMap&lt;FName, UHorizonQuestGraphNode*&gt;&amp; UHorizonQuestGraph::GetGraphNodeMap() const
+<span style = "background-color:#dfd">{
+	return QuestGraphNodeMap;
+}</span>
+
+#endif // Graph
+
+
+
+
+#if 1 // Quest
+
+UHorizonQuestGraphNode* UHorizonQuestGraph::GetQuestGraphNode(FName InQuestRowName)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestGraph, GetQuestGraphNode);</span>
+	UHorizonQuestGraphNode* pResult = nullptr;
+
+<span style = "background-color:#dfd">	auto pQuestNodeIt = QuestGraphNodeMap.Find(InQuestRowName);
+	if(pQuestNodeIt)</span>
+	{
+<span style = "background-color:#dfd">		pResult = Cast&lt;UHorizonQuestGraphNode&gt;(*pQuestNodeIt);	</span>
+	}
+
+<span style = "background-color:#dfd">	if (nullptr == pResult)</span>
+	{
+<span style = "background-color:#dfd">		for (auto&amp; it : QuestGraphNodeMap)</span>
+		{
+<span style = "background-color:#dfd">			auto pQuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+			if (pQuestGraphNode &amp;&amp; pQuestGraphNode-&gt;QuestGraph_NodeStep)</span>
+			{
+<span style = "background-color:#dfd">				pResult = pQuestGraphNode-&gt;QuestGraph_NodeStep-&gt;GetQuestGraphNode(InQuestRowName);
+				if (pResult)</span>
+				{
+					break;
+				}
+			}
+		}
+	}
+<span style = "background-color:#dfd">	ensureMsgf(pResult, TEXT("Can't find %s"), *InQuestRowName.ToString());
+	return pResult;
+}</span>
+
+
+
+#endif // Quest</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

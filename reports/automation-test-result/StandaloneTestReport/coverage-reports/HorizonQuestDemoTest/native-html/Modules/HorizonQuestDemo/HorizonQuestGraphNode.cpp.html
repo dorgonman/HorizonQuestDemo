@@ -1,0 +1,487 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestGraphNode.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestPrivate.h"
+#include "DataTable/HorizonQuestTableRow.h"
+#include "Graph/HorizonQuestGraph.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestSetting.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestGraphNode)
+
+
+#define LOCTEXT_NAMESPACE "HorizonQuestGraphNode"
+UHorizonQuestGraphNode::UHorizonQuestGraphNode()
+<span style = "background-color:#fdd">{</span>
+#if WITH_EDITORONLY_DATA
+	CompatibleGraphType = UHorizonQuestGraph::StaticClass();
+
+	BackgroundColor = FLinearColor::Black;
+#endif
+<span style = "background-color:#fdd">}</span>
+
+
+#if 1 // Graph
+
+UHorizonQuestGraphEdge* UHorizonQuestGraphNode::GetIncomingEdge(UHorizonQuestGraphNode* InParentNode)
+<span style = "background-color:#dfd">{
+	return IncomingEdges.Contains(InParentNode) ? IncomingEdges.FindChecked(InParentNode) : nullptr;
+}</span>
+
+
+UHorizonQuestGraphEdge* UHorizonQuestGraphNode::GetOutcomingEdge(UHorizonQuestGraphNode* InChildNode)
+<span style = "background-color:#fdd">{
+	return OutcomingEdges.Contains(InChildNode) ? OutcomingEdges.FindChecked(InChildNode) : nullptr;
+}</span>
+
+
+
+
+bool UHorizonQuestGraphNode::IsLeafNode() const
+<span style = "background-color:#fdd">{
+	return ChildrenNodes.Num() == 0;
+}</span>
+
+
+UHorizonQuestGraph* UHorizonQuestGraphNode::GetGraph() const
+<span style = "background-color:#dfd">{
+	return Graph;
+}</span>
+
+FText UHorizonQuestGraphNode::GetDescription_Implementation() const
+<span style = "background-color:#fdd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestGraphNode, GetDescription_Implementation);
+	FString nodeText = FString::Printf(TEXT("%s"), *QuestRowName.ToString());</span>
+
+
+<span style = "background-color:#fdd">	auto pQuestTableRow = GetQuestTableRow();
+	if (pQuestTableRow &amp;&amp; Graph)</span>
+	{
+#if WITH_EDITORONLY_DATA
+		if (Graph-&gt;bShowQuestContext)
+		{
+			if (pQuestTableRow-&gt;QuestContexts_AcceptedFrom.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\nAccepted From:%s"), *nodeText, *UHorizonQuestLibrary::ToLongPackageName(pQuestTableRow-&gt;QuestContexts_AcceptedFrom));
+			}
+			if (pQuestTableRow-&gt;QuestContexts_CompletedBy.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\nCompleted By:%s"), *nodeText, *UHorizonQuestLibrary::ToLongPackageName(pQuestTableRow-&gt;QuestContexts_CompletedBy));
+			}
+		}
+		if (Graph-&gt;bShowQuestTitle)
+		{
+			nodeText = FString::Printf(TEXT("%s\n%s"), *nodeText, *pQuestTableRow-&gt;Title.ToString());
+
+		}
+
+		if (Graph-&gt;bShowQuestDescription)
+		{
+			nodeText = FString::Printf(TEXT("%s\n%s"), *nodeText, *pQuestTableRow-&gt;Description.ToString());
+		}
+		if (Graph-&gt;bShowQuestLongDescription)
+		{
+			nodeText = FString::Printf(TEXT("%s\n%s"), *nodeText, *pQuestTableRow-&gt;LongDescription.ToString());
+		}
+
+		if (Graph-&gt;bShowQuestGraphNodeStepDescription)
+		{
+			if (QuestGraph_NodeStep)
+			{
+				for (auto&amp; it : QuestGraph_NodeStep-&gt;QuestGraphNodeMap)
+				{
+					auto pQuestNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+					if (pQuestNode)
+					{
+						FString questRowName = *pQuestNode-&gt;GetQuestRowName().ToString();
+						FString questDescription = *pQuestNode-&gt;GetQuestDescription().ToString();
+						nodeText = FString::Printf(TEXT("%s\n-%s[%s]"),
+							*nodeText, *questRowName, *questDescription);
+					}
+				}
+			}
+
+		}
+
+		if (Graph-&gt;bShowRequirement)
+		{
+			if (pQuestTableRow-&gt;AcceptRequirements.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\n-AcceptRequirement:"), *nodeText);
+				for (auto&amp; it : pQuestTableRow-&gt;AcceptRequirements)
+				{
+					if (it.Key)
+					{
+						nodeText = FString::Printf(TEXT("%s\n-%s[id: %s, amount: %.2f]"), *nodeText, *it.Key-&gt;GetName(),
+							*it.Value.ItemId.RowName.ToString(), it.Value.Amount);
+					}
+
+				}
+			}
+			if (pQuestTableRow-&gt;CompleteRequirements.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\n-CompleteRequirement:"), *nodeText);
+				for (auto&amp; it : pQuestTableRow-&gt;CompleteRequirements)
+				{
+					if (it.Key)
+					{
+						nodeText = FString::Printf(TEXT("%s\n-%s[id: %s, amount: %.2f]"), *nodeText, *it.Key-&gt;GetName(),
+							*it.Value.ItemId.RowName.ToString(), it.Value.Amount);
+					}
+
+				}
+			}
+		}
+
+
+		if (Graph-&gt;bShowReward)
+		{
+			if (pQuestTableRow-&gt;AcceptRewards.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\n-AcceptRewards:"), *nodeText);
+				for (auto&amp; it : pQuestTableRow-&gt;AcceptRewards)
+				{
+					if (it.Key)
+					{
+						nodeText = FString::Printf(TEXT("%s\n-%s[id: %s, amount: %.2f]"), *nodeText, *it.Key-&gt;GetName(),
+							*it.Value.ItemId.RowName.ToString(), it.Value.Amount);
+					}
+
+				}
+			}
+			if (pQuestTableRow-&gt;SuccessRewards.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\n-SuccessRewards:"), *nodeText);
+				for (auto&amp; it : pQuestTableRow-&gt;SuccessRewards)
+				{
+					if (it.Key)
+					{
+						nodeText = FString::Printf(TEXT("%s\n-%s[id: %s, amount: %.2f]"), *nodeText, *it.Key-&gt;GetName(),
+							*it.Value.ItemId.RowName.ToString(), it.Value.Amount);
+					}
+
+				}
+			}
+
+			if (pQuestTableRow-&gt;FailRewards.Num() &gt; 0)
+			{
+				nodeText = FString::Printf(TEXT("%s\n-FailRewards:"), *nodeText);
+				for (auto&amp; it : pQuestTableRow-&gt;FailRewards)
+				{
+					if (it.Key)
+					{
+						nodeText = FString::Printf(TEXT("%s\n-%s[id: %s, amount: %.2f]"), *nodeText, *it.Key-&gt;GetName(),
+							*it.Value.ItemId.RowName.ToString(), it.Value.Amount);
+					}
+
+				}
+			}
+		}
+#endif //#if WITH_EDITORONLY_DATA
+
+	}
+	else
+	{
+
+<span style = "background-color:#fdd">		if (Graph &amp;&amp; Graph-&gt;QuestDataTable)</span>
+		{
+<span style = "background-color:#fdd">			FString message = FString::Printf(TEXT("Can't find TableRow in %s"), *Graph-&gt;QuestDataTable-&gt;GetName());
+			nodeText = FString::Printf(TEXT("%s\n%s"), *nodeText, *message);
+		}</span>
+		else
+		{
+<span style = "background-color:#fdd">			nodeText = TEXT("Graph not initialized");</span>
+		}
+	}
+<span style = "background-color:#fdd">	return FText::FromString(nodeText);
+}</span>
+
+
+bool UHorizonQuestGraphNode::HasError() const
+<span style = "background-color:#fdd">{</span>
+	bool bResult = false;
+<span style = "background-color:#fdd">	auto pTableRow = GetQuestTableRow();</span>
+	if (pTableRow)
+	{
+		bResult = false;
+	}
+	else
+	{
+		bResult = true;
+	}
+<span style = "background-color:#fdd">	return bResult;
+}</span>
+
+
+
+#if WITH_EDITOR
+
+FLinearColor UHorizonQuestGraphNode::GetBackgroundColor() const
+{
+	if (IsQuestOptional())
+	{
+		return BackgroundColor_OptionalQuest;
+	}
+	else
+	{
+		return BackgroundColor;
+	}
+}
+
+FText UHorizonQuestGraphNode::GetNodeTitle(ENodeTitleType::Type TitleType) const
+{
+	FText result;
+	switch (TitleType)
+	{
+	case ENodeTitleType::FullTitle:
+		result = GetDescription();
+		break;
+	case ENodeTitleType::ListView:
+		result = FText::FromString(QuestRowName.ToString());
+		break;
+	case ENodeTitleType::EditableTitle:
+		result = FText::FromString(QuestRowName.ToString());
+		break;
+	case ENodeTitleType::MenuTitle:
+		result = FText::FromString(QuestRowName.ToString());
+		break;
+	default:
+		result = FText::FromString(QuestRowName.ToString());
+		break;
+
+	}
+	return result;
+}
+
+bool UHorizonQuestGraphNode::CanCreateConnection(UHorizonQuestGraphNode* Other, FText&amp; ErrorMessage)
+{
+	return true;
+}
+
+#endif
+
+
+#endif // Graph
+
+
+
+#if 1 // Quest
+FText UHorizonQuestGraphNode::GetQuestRowName()
+<span style = "background-color:#dfd">{
+	return FText::FromString(QuestRowName.ToString());
+}</span>
+
+
+FText UHorizonQuestGraphNode::GetQuestTitle()
+<span style = "background-color:#dfd">{
+	FText result;
+	auto pQuestTableRow = GetQuestTableRow();
+	if (pQuestTableRow)</span>
+	{
+<span style = "background-color:#dfd">		result = pQuestTableRow-&gt;Title;</span>
+	}
+
+	return result;
+<span style = "background-color:#dfd">}</span>
+
+
+FText UHorizonQuestGraphNode::GetQuestDescription()
+<span style = "background-color:#dfd">{
+	FText result;
+	auto pQuestTableRow = GetQuestTableRow();
+	if (pQuestTableRow)</span>
+	{
+<span style = "background-color:#dfd">		result = pQuestTableRow-&gt;Description;</span>
+	}
+	return result;
+<span style = "background-color:#dfd">}</span>
+
+FText UHorizonQuestGraphNode::GetQuestLongDescription()
+<span style = "background-color:#dfd">{
+	FText result;
+	auto pQuestTableRow = GetQuestTableRow();
+	if (pQuestTableRow)</span>
+	{
+<span style = "background-color:#dfd">		result = pQuestTableRow-&gt;LongDescription;</span>
+	}
+
+	return result;
+<span style = "background-color:#dfd">}</span>
+
+FHorizonQuestTableRow* UHorizonQuestGraphNode::GetQuestTableRow() const
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestGraphNode, GetQuestTableRow);</span>
+<span style = "background-color:#fdd">	FHorizonQuestTableRow* pResult = nullptr;</span>
+<span style = "background-color:#dfd">	UHorizonQuestGraph* pGraph = Cast&lt;UHorizonQuestGraph&gt;(Graph);
+	if (QuestRowName != NAME_None &amp;&amp; pGraph &amp;&amp; pGraph-&gt;QuestDataTable)</span>
+	{
+		auto pDataTable = pGraph-&gt;QuestDataTable;
+<span style = "background-color:#dfd">		pResult = pDataTable-&gt;FindRow&lt;FHorizonQuestTableRow&gt;(QuestRowName, "");</span>
+<span style = "background-color:#fdd">	}</span>
+	else
+	{
+
+		static bool bDoOnce = false;
+<span style = "background-color:#fdd">		if (!bDoOnce)</span>
+		{
+<span style = "background-color:#fdd">			bDoOnce = true;
+			if (pGraph &amp;&amp; pGraph-&gt;QuestDataTable)</span>
+			{
+<span style = "background-color:#fdd">				FString message = FString::Printf(TEXT("Can't find TableRow in %s"), *pGraph-&gt;QuestDataTable-&gt;GetName());
+				FText messageText = FText::FromString(message);
+				UHorizonQuestLibrary::MessageWarning(messageText, messageText);
+				ensureMsgf(false, TEXT("%s"), *message);
+			}</span>
+			else
+			{
+<span style = "background-color:#fdd">				ensureMsgf(false, TEXT("Can't find QuestDataTable"));</span>
+			}
+		}
+
+	}
+<span style = "background-color:#dfd">	return pResult;
+}</span>
+
+FHorizonQuestTableRow UHorizonQuestGraphNode::BP_GetQuestTableRow(bool&amp; OutExist) const
+<span style = "background-color:#fdd">{
+	FHorizonQuestTableRow result;
+	auto pTableRow = GetQuestTableRow();
+	if(pTableRow)</span>
+	{
+		OutExist = true;
+<span style = "background-color:#fdd">		result = *pTableRow;</span>
+	}
+	else
+	{
+		OutExist = false;
+	}
+	return result;
+<span style = "background-color:#fdd">}</span>
+
+bool UHorizonQuestGraphNode::IsQuestRepeatable() const
+<span style = "background-color:#dfd">{</span>
+	bool bResult = false;;
+<span style = "background-color:#dfd">	auto pTableRow = GetQuestTableRow();
+	if (pTableRow)</span>
+	{
+		bResult = pTableRow-&gt;bRepeatable;
+	}
+<span style = "background-color:#dfd">	return bResult;
+}</span>
+
+int32 UHorizonQuestGraphNode::GetQuestMaxRepeatableNum() const
+<span style = "background-color:#dfd">{</span>
+	int32 result = 0;
+<span style = "background-color:#dfd">	auto pTableRow = GetQuestTableRow();
+	if (pTableRow)</span>
+	{
+		result = pTableRow-&gt;MaxRepeatableNum;
+	}
+<span style = "background-color:#dfd">	return result;
+}</span>
+
+bool UHorizonQuestGraphNode::IsQuestOptional() const
+<span style = "background-color:#dfd">{
+	return bOptional;
+}</span>
+EHorizonQuestType UHorizonQuestGraphNode::GetQuestType() const
+<span style = "background-color:#fdd">{</span>
+	EHorizonQuestType eResult = EHorizonQuestType::Main;
+<span style = "background-color:#fdd">	auto pTableRow = GetQuestTableRow();
+	if (pTableRow)</span>
+	{
+		eResult = pTableRow-&gt;QuestType;
+	}
+<span style = "background-color:#fdd">	return eResult;
+}</span>
+
+FGameplayTagContainer UHorizonQuestGraphNode::GetQuestTypeContainer() const
+<span style = "background-color:#fdd">{
+	FGameplayTagContainer result;
+	auto pTableRow = GetQuestTableRow();
+	if (pTableRow)</span>
+	{
+<span style = "background-color:#fdd">		result = pTableRow-&gt;QuestTypeTag.GetSingleTagContainer();</span>
+	}
+	return result;
+<span style = "background-color:#fdd">}</span>
+
+UHorizonQuestGraph* UHorizonQuestGraphNode::GetQuestGraph() const
+<span style = "background-color:#fdd">{
+	return Cast&lt;UHorizonQuestGraph&gt;(Graph);
+}</span>
+
+
+
+#endif //Quest
+
+#if WITH_EDITOR
+
+void UHorizonQuestGraphNode::PreEditChange(FProperty* PropertyAboutToChange)
+{
+	Super::PreEditChange(PropertyAboutToChange);
+
+	const FName PropertyName = PropertyAboutToChange-&gt;GetFName();
+	if (PropertyName == GET_MEMBER_NAME_CHECKED(UHorizonQuestGraphNode, QuestGraph_NodeStep))
+	{
+		if (QuestGraph_NodeStep)
+		{
+			QuestGraph_NodeStep-&gt;SuperQuestDataTable = nullptr;
+			QuestGraph_NodeStep-&gt;SuperQuestRowName = NAME_None;
+			QuestGraph_NodeStep-&gt;Modify();
+		}
+	}
+}
+
+void UHorizonQuestGraphNode::PostEditChangeProperty(struct FPropertyChangedEvent&amp; PropertyChangedEvent)
+{
+	Super::PostEditChangeProperty(PropertyChangedEvent);
+	const FName PropertyName = PropertyChangedEvent.GetPropertyName();
+
+
+	if (PropertyName == GET_MEMBER_NAME_CHECKED(UHorizonQuestGraphNode, QuestGraph_NodeStep))
+	{
+		if(QuestGraph_NodeStep)
+		{
+			QuestGraph_NodeStep-&gt;SuperQuestDataTable = Graph-&gt;QuestDataTable;
+			QuestGraph_NodeStep-&gt;SuperQuestRowName = QuestRowName;
+			QuestGraph_NodeStep-&gt;Modify();
+		}
+		//UE_LOG(LogTexture, Warning, TEXT("Cannot use mip maps for non-power of two textures."));
+	}
+
+	
+	
+}
+#endif // WITH_EDITOR
+
+
+#undef LOCTEXT_NAMESPACE</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

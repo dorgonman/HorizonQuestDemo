@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestDemoTeaching.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "NeutralQuestTeachingSession.h"
+
+#include "HorizonQuestMapOpenFixture.h"
+#include "Engine/Engine.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/AutomationTest.h"
+#include "UObject/Package.h"
+
+#if WITH_EDITOR
+#include "HorizonQuestTeachingPIEFixture.h"
+#include "Tests/AutomationEditorCommon.h"
+#endif
+
+namespace
+{
+<span style = "background-color:#dfd">const FString TeachingMap(TEXT("/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"));</span>
+
+UWorld* FindGameWorld()
+{
+    if (!GEngine) return nullptr;
+    for (const FWorldContext&amp; Context : GEngine-&gt;GetWorldContexts())
+    {
+        UWorld* World = Context.World();
+        if ((Context.WorldType != EWorldType::PIE &amp;&amp; Context.WorldType != EWorldType::Game) || !World)
+        {
+            continue;
+        }
+        const UPackage* Package = World-&gt;GetOutermost();
+        if (Package &amp;&amp; UWorld::RemovePIEPrefix(Package-&gt;GetName()) == TeachingMap)
+        {
+            return World;
+        }
+    }
+    return nullptr;
+}
+}
+
+<span style = "background-color:#dfd">BEGIN_DEFINE_SPEC(FHorizonQuestDemoTeachingSpec, "Game.HorizonQuestDemo.Teaching",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</span>
+    FHorizonQuestMapOpenFixture MapOpenFixture;
+    UWorld* TestWorld = nullptr;
+    FNeutralQuestTeachingSession* Session = nullptr;
+    bool bOwnsPIE = false;
+    bool RunOperator(const TCHAR* Verb);
+<span style = "background-color:#dfd">END_DEFINE_SPEC(FHorizonQuestDemoTeachingSpec)</span>
+
+bool FHorizonQuestDemoTeachingSpec::RunOperator(const TCHAR* Verb)
+<span style = "background-color:#dfd">{
+    const FString Command = FString::Printf(TEXT("HorizonQuestDemo.Teaching %s"), Verb);
+    const bool bDispatched = IConsoleManager::Get().ProcessUserConsoleInput(*Command, *GLog, TestWorld);
+    TestTrue(*FString::Printf(TEXT("Operator console command dispatches: %s"), Verb), bDispatched);
+    return bDispatched &amp;&amp; Session &amp;&amp; Session-&gt;WasLastActionAccepted();
+}</span>
+
+void FHorizonQuestDemoTeachingSpec::Define()
+<span style = "background-color:#dfd">{
+    LatentBeforeEach(FTimespan::FromSeconds(60), [this](const FDoneDelegate&amp; Done)</span>
+    {
+        bOwnsPIE = false;
+#if WITH_EDITOR
+        if (GIsEditor)
+        {
+            if (!TestNotNull(TEXT("Editor is available"), GEditor) ||
+                !TestNull(TEXT("The teaching test does not take over a foreign PIE session"), GEditor-&gt;PlayWorld))
+            {
+                Done.ExecuteIfBound();
+                return;
+            }
+            FAutomationEditorCommonUtils::LoadMap(TeachingMap);
+            HorizonQuestTeachingPIE::StartOwnedPIE();
+            bOwnsPIE = true;
+        }
+#endif
+        MapOpenFixture.Open(TeachingMap, Done, *this);
+    });
+
+<span style = "background-color:#dfd">    BeforeEach([this]()
+    {
+        if (HasAnyErrors()) return;
+        TestWorld = FindGameWorld();
+        if (!TestNotNull(TEXT("Teaching map has a game world"), TestWorld)) return;
+        const UPackage* Package = TestWorld-&gt;GetOutermost();
+        if (!TestNotNull(TEXT("Teaching world has a package"), Package)) return;
+        TestEqual(TEXT("The requested Demo map was loaded"),</span>
+            UWorld::RemovePIEPrefix(Package-&gt;GetName()), TeachingMap);
+<span style = "background-color:#dfd">        Session = FNeutralQuestTeachingSession::FindOrCreate(TestWorld);
+        TestNotNull(TEXT("A map-scoped operator session is available"), Session);
+    });</span>
+
+<span style = "background-color:#dfd">    AfterEach([this]()</span>
+    {
+        if (TestWorld) FNeutralQuestTeachingSession::Release(TestWorld);
+        Session = nullptr;
+        TestWorld = nullptr;
+        MapOpenFixture.Cleanup();
+#if WITH_EDITOR
+        if (bOwnsPIE &amp;&amp; GEditor &amp;&amp; GEditor-&gt;PlayWorld) GEditor-&gt;EndPlayMap();
+#endif
+        bOwnsPIE = false;
+    });
+
+<span style = "background-color:#dfd">    It("ExplicitHandIn", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the collection example"), RunOperator(TEXT("reset-a")));
+        const FNeutralQuestHostModel* Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        TestTrue(TEXT("Activate the quest"), RunOperator(TEXT("accept")));
+        const FGuid Token = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("Acceptance creates a hand-in operation"), Token.IsValid());
+        TestFalse(TEXT("An empty collection is ineligible"),</span>
+            Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()));
+<span style = "background-color:#dfd">        TestFalse(TEXT("Premature hand-in is rejected"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Rejected hand-in leaves the step active"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo));
+        TestEqual(TEXT("Rejected hand-in grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);</span>
+
+        for (int32 Count = 1; Count &lt;= 3; ++Count)
+        {
+<span style = "background-color:#dfd">            TestTrue(TEXT("Collect one neutral sample"), RunOperator(TEXT("collect")));
+            TestEqual(TEXT("Host collection count advances"), Session-&gt;GetCollectedCount(), Count);
+            TestEqual(TEXT("Eligibility matches the threshold"),</span>
+                Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()), Count &gt;= 3);
+<span style = "background-color:#dfd">            TestTrue(TEXT("Collection alone never completes"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo));
+            TestEqual(TEXT("Collection alone never rewards"), Model-&gt;Context-&gt;GetRewardCount(), 0);</span>
+        }
+<span style = "background-color:#dfd">        TestTrue(TEXT("Make the provider unavailable at the threshold"), RunOperator(TEXT("unavailable")));
+        TestFalse(TEXT("Unavailable provider prevents completion"),</span>
+            Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()));
+<span style = "background-color:#dfd">        TestFalse(TEXT("Unavailable provider rejects checked hand-in"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Unavailable provider grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("Restore provider readiness"), RunOperator(TEXT("ready")));
+        TestTrue(TEXT("Threshold becomes eligible again"),</span>
+            Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()));
+<span style = "background-color:#dfd">        TestEqual(TEXT("Readiness alone grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("Losing a sample invalidates eligibility"),</span>
+            RunOperator(TEXT("lose")));
+<span style = "background-color:#dfd">        TestFalse(TEXT("Changed facts are checked at hand-in"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Checked rejection leaves progress intact"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo));
+        TestEqual(TEXT("Checked rejection grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("Collect back to threshold"), RunOperator(TEXT("collect")));
+        TestTrue(TEXT("Explicit valid hand-in completes"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Manager reports success"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;StepInfo));
+        const FHorizonQuestGraphNodeData* StepData = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        if (TestNotNull(TEXT("Completed step data"), StepData))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("Exactly one successful round"), StepData-&gt;SuccessCount, 1);</span>
+        }
+<span style = "background-color:#dfd">        TestEqual(TEXT("Exactly one external reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestFalse(TEXT("Consumed operation cannot submit again"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Repeated callback cannot duplicate reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);</span>
+
+<span style = "background-color:#dfd">        TStrongObjectPtr&lt;UHorizonQuestDemoNeutralContext&gt; PreviousContext(Model-&gt;Context.Get());
+        TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; PreviousObserver(Session-&gt;GetObserver());
+        TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; PreviousHandIn(Session-&gt;GetHandIn());
+        const int32 PreviousReads = PreviousObserver-&gt;GetReevaluationCount();
+        TestTrue(TEXT("Operator reset begins a fresh isolated attempt"), RunOperator(TEXT("reset-a")));
+        const FNeutralQuestHostModel* FreshModel = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Fresh neutral model"), FreshModel)) return;
+        TestTrue(TEXT("Reset replaces the context"), FreshModel-&gt;Context.Get() != PreviousContext.Get());
+        TestEqual(TEXT("Reset clears collection count"), Session-&gt;GetCollectedCount(), 0);
+        TestEqual(TEXT("Reset starts with no reward"), FreshModel-&gt;Context-&gt;GetRewardCount(), 0);
+        TestNull(TEXT("Reset starts without accepted quest state"),</span>
+            FreshModel-&gt;Manager-&gt;GetQuestData(FreshModel-&gt;StepInfo));
+<span style = "background-color:#dfd">        TestFalse(TEXT("Reset invalidates the old hand-in operation"),</span>
+            PreviousHandIn-&gt;GetOperationToken().IsValid());
+<span style = "background-color:#dfd">        const int32 FreshReads = Session-&gt;GetObserver()-&gt;GetReevaluationCount();
+        PreviousContext-&gt;SetProviderState(false, false);
+        TestEqual(TEXT("Teardown removes old fact subscription"),</span>
+            PreviousObserver-&gt;GetReevaluationCount(), PreviousReads);
+<span style = "background-color:#dfd">        TestEqual(TEXT("Old context cannot refresh fresh session"),</span>
+            Session-&gt;GetObserver()-&gt;GetReevaluationCount(), FreshReads);
+
+<span style = "background-color:#dfd">        TStrongObjectPtr&lt;UHorizonQuestDemoNeutralContext&gt; TeardownContext(FreshModel-&gt;Context.Get());
+        TStrongObjectPtr&lt;UHorizonQuestDemoConditionObserver&gt; TeardownObserver(Session-&gt;GetObserver());
+        const int32 ReadsBeforeRelease = TeardownObserver-&gt;GetReevaluationCount();
+        FNeutralQuestTeachingSession::Release(TestWorld);
+        Session = nullptr;
+        TeardownContext-&gt;SetProviderState(true, true);
+        TestEqual(TEXT("Session teardown removes fact subscriptions"),</span>
+            TeardownObserver-&gt;GetReevaluationCount(), ReadsBeforeRelease);
+<span style = "background-color:#dfd">        Session = FNeutralQuestTeachingSession::FindOrCreate(TestWorld);
+        if (TestNotNull(TEXT("Same loaded map can create an isolated session"), Session))</span>
+        {
+<span style = "background-color:#dfd">            TestNull(TEXT("A recreated session carries no previous model"), Session-&gt;GetModel());</span>
+        }
+<span style = "background-color:#dfd">    });</span>
+
+<span style = "background-color:#dfd">    It("EarlyInteraction", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the early-interaction example"),</span>
+            RunOperator(TEXT("reset-b")));
+<span style = "background-color:#dfd">        const FNeutralQuestHostModel* Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        TestFalse(TEXT("Interaction begins unrecorded"), Model-&gt;Context-&gt;HasRecordedInteraction());
+        TestTrue(TEXT("Interact before quest activation"), RunOperator(TEXT("interact")));
+        TestTrue(TEXT("Host latches the early fact"), Model-&gt;Context-&gt;HasRecordedInteraction());
+        TestNull(TEXT("No quest state exists before activation"), Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo));
+        TestFalse(TEXT("Early fact cannot hand in an inactive step"),</span>
+            RunOperator(TEXT("handin")));
+<span style = "background-color:#dfd">        TestEqual(TEXT("Early fact grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">        TestTrue(TEXT("Activate after the interaction"), RunOperator(TEXT("accept")));
+        TestTrue(TEXT("Nested step is now active"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo));
+        TestTrue(TEXT("Latched fact is recognized after activation"),</span>
+            Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()));
+<span style = "background-color:#dfd">        TestTrue(TEXT("Host eligibility display refreshes after accept"), Session-&gt;GetObserver()-&gt;WasLastEligible());
+        TestEqual(TEXT("Eligibility is not completion"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("A later explicit hand-in completes"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Manager reports completion"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;StepInfo));
+        TestEqual(TEXT("One real hand-in grants one reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+    });</span>
+
+<span style = "background-color:#dfd">    It("CheckedDependencyAndOptionalStep", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the checked dependency example"), RunOperator(TEXT("reset-d")));
+        const FNeutralQuestHostModel* Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        TestFalse(TEXT("An inactive prerequisite cannot complete"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Checked parent acceptance activates available steps"), RunOperator(TEXT("accept")));
+        TestTrue(TEXT("Required prerequisite is active"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;PrerequisiteInfo));
+        TestTrue(TEXT("Independent optional sibling is active"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;OptionalInfo));
+        TestNull(TEXT("Required dependency prevents target acceptance"), Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo));
+        TestFalse(TEXT("Checked target accept rejects before prerequisite"), RunOperator(TEXT("accept-step")));
+        TestFalse(TEXT("An inactive target cannot hand in"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Rejected operations have no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">        TestTrue(TEXT("Optional sibling completes through the checked API"), RunOperator(TEXT("optional")));
+        TestTrue(TEXT("Optional sibling succeeded"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;OptionalInfo));
+        TestTrue(TEXT("Optional success does not finish the required prerequisite"),</span>
+            Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;PrerequisiteInfo));
+<span style = "background-color:#dfd">        TestFalse(TEXT("Optional success cannot replace the required dependency"), RunOperator(TEXT("accept-step")));
+        TestEqual(TEXT("The optional row has no configured reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("Checked prerequisite completion unlocks the target"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Required prerequisite succeeded"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;PrerequisiteInfo));
+        TestFalse(TEXT("Nonrepeatable prerequisite cannot complete twice"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Explicit checked target acceptance now succeeds"), RunOperator(TEXT("accept-step")));
+        TestTrue(TEXT("Target completes through the same hand-in entrypoint"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Required work completes the parent"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;ParentInfo));
+        TestEqual(TEXT("Only the target grants one external reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestFalse(TEXT("Duplicate target hand-in is rejected"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Duplicate hand-in does not duplicate reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        const FHorizonQuestGraphNodeData* OptionalData = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;OptionalInfo);
+        if (TestNotNull(TEXT("Optional sibling data"), OptionalData))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("Target completion never replays optional success"), OptionalData-&gt;SuccessCount, 1);</span>
+        }
+
+<span style = "background-color:#dfd">        TestTrue(TEXT("Reset creates a separate optional-omission attempt"), RunOperator(TEXT("reset-d")));
+        Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Fresh dependency model"), Model)) return;
+        TestEqual(TEXT("Fresh attempt starts with no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestTrue(TEXT("Accept the fresh parent"), RunOperator(TEXT("accept")));
+        TestTrue(TEXT("Complete only its required prerequisite"), RunOperator(TEXT("prerequisite")));
+        TestTrue(TEXT("Accept its unlocked target"), RunOperator(TEXT("accept-step")));
+        TestTrue(TEXT("Hand in without completing the optional row"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Zero required optional successes permits parent success"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;ParentInfo));
+        TestFalse(TEXT("Omitted optional sibling was not silently completed"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;OptionalInfo));
+        OptionalData = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;OptionalInfo);
+        if (TestNotNull(TEXT("Omitted optional sibling data"), OptionalData))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("Omitted optional row has no success history"), OptionalData-&gt;SuccessCount, 0);
+            TestEqual(TEXT("Omission is not a failed round"), OptionalData-&gt;FailedCount, 0);</span>
+        }
+<span style = "background-color:#dfd">        TestEqual(TEXT("Omission attempt has exactly one target reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+    });</span>
+
+<span style = "background-color:#dfd">    It("FiniteRepeat", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the finite-repeat example"), RunOperator(TEXT("reset-e")));
+        const FNeutralQuestHostModel* Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        int32 AcceptEffects = 0;
+        int32 CompleteEffects = 0;
+        const FDelegateHandle AcceptHandle = Model-&gt;Manager-&gt;OnAcceptQuestEventNative.AddLambda(</span>
+            [&amp;AcceptEffects](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;) { ++AcceptEffects; });
+<span style = "background-color:#dfd">        const FDelegateHandle CompleteHandle = Model-&gt;Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+            [&amp;CompleteEffects](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool) { ++CompleteEffects; });
+<span style = "background-color:#dfd">        TestTrue(TEXT("First round uses checked acceptance"), RunOperator(TEXT("accept")));
+        const FGuid FirstToken = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("First round receives a hand-in operation"), FirstToken.IsValid());
+        TestFalse(TEXT("Unsatisfied facts reject success"), RunOperator(TEXT("handin")));
+        TestFalse(TEXT("Unsatisfied facts also reject checked failure"), RunOperator(TEXT("fail")));
+        TestEqual(TEXT("Rejection grants no reward"), Model-&gt;Context-&gt;GetRewardCount(), 0);
+        TestEqual(TEXT("Rejection emits no completion"), CompleteEffects, 0);
+        const FHorizonQuestGraphNodeData* Data = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        if (TestNotNull(TEXT("First active round data"), Data))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("Rejection consumes no successful round"), Data-&gt;SuccessCount, 0);
+            TestEqual(TEXT("Rejection consumes no failed round"), Data-&gt;FailedCount, 0);</span>
+        }
+<span style = "background-color:#dfd">        TestEqual(TEXT("Rejected hand-in preserves the same retryable token"), Session-&gt;GetHandIn()-&gt;GetOperationToken(), FirstToken);
+        TestTrue(TEXT("Make first-round facts eligible"), RunOperator(TEXT("ready")));
+        TestTrue(TEXT("First round ends successfully"), RunOperator(TEXT("handin")));
+        TestFalse(TEXT("Consumed success cannot replay"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Success grants its configured reward once"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestTrue(TEXT("Second round is a legitimate checked reaccept"), RunOperator(TEXT("accept")));
+        const FGuid SecondToken = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("Reaccept creates a distinct operation"), SecondToken.IsValid() &amp;&amp; SecondToken != FirstToken);
+        TestFalse(TEXT("An active round cannot be reaccepted"), RunOperator(TEXT("accept")));
+        TestFalse(TEXT("The first callback cannot submit the second round"), Session-&gt;GetHandIn()-&gt;Submit(FirstToken));
+        TestTrue(TEXT("Make second-round facts unavailable"), RunOperator(TEXT("unavailable")));
+        TestFalse(TEXT("Unavailable provider rejects checked failure"), RunOperator(TEXT("fail")));
+        TestFalse(TEXT("Unavailable provider rejects checked success"), RunOperator(TEXT("handin")));
+        TestEqual(TEXT("Second-round rejections have no reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestEqual(TEXT("Only the first terminal outcome emitted completion"), CompleteEffects, 1);
+        TestTrue(TEXT("Restore second-round eligibility"), RunOperator(TEXT("ready")));
+        TestTrue(TEXT("Second round ends through checked failure"), RunOperator(TEXT("fail")));
+        TestTrue(TEXT("Manager reports the failed terminal state"), Model-&gt;Manager-&gt;IsQuestFailed(Model-&gt;StepInfo));
+        Data = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        if (TestNotNull(TEXT("Finite history"), Data))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("One successful round is retained"), Data-&gt;SuccessCount, 1);
+            TestEqual(TEXT("One failed round is retained"), Data-&gt;FailedCount, 1);</span>
+        }
+<span style = "background-color:#dfd">        TestEqual(TEXT("Explicit success and failure reward policies grant two rewards"), Model-&gt;Context-&gt;GetRewardCount(), 2);
+        TestFalse(TEXT("Failure invalidates its hand-in operation"), Session-&gt;GetHandIn()-&gt;GetOperationToken().IsValid());
+        TestFalse(TEXT("Success plus failure reaches the positive cap of two"), RunOperator(TEXT("accept")));
+        TestFalse(TEXT("A terminal failure cannot replay"), RunOperator(TEXT("fail")));
+        TestFalse(TEXT("The second callback cannot replay after the cap"), Session-&gt;GetHandIn()-&gt;Submit(SecondToken));
+        TestEqual(TEXT("Exactly two rounds emitted accept effects"), AcceptEffects, 2);
+        TestEqual(TEXT("Exactly two terminal outcomes emitted complete effects"), CompleteEffects, 2);
+        TestEqual(TEXT("Boundary rejections create no third reward"), Model-&gt;Context-&gt;GetRewardCount(), 2);
+        Model-&gt;Manager-&gt;OnAcceptQuestEventNative.Remove(AcceptHandle);
+        Model-&gt;Manager-&gt;OnCompleteQuestEventNative.Remove(CompleteHandle);
+    });</span>
+
+<span style = "background-color:#dfd">    It("ArchiveRestore", [this]()
+    {
+        if (!TestNotNull(TEXT("Operator session"), Session)) return;
+        TestTrue(TEXT("Reset the Archive example"), RunOperator(TEXT("reset-c")));
+        const FNeutralQuestHostModel* Model = Session-&gt;GetModel();
+        if (!TestNotNull(TEXT("Neutral model"), Model)) return;
+        TestTrue(TEXT("Activate before snapshot"), RunOperator(TEXT("accept")));
+        const FGuid SnapshotToken = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("Snapshot has an active host operation"), SnapshotToken.IsValid());
+        const FHorizonQuestGraphNodeData* BeforeData = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        if (!TestNotNull(TEXT("Step exists at snapshot"), BeforeData)) return;</span>
+        const int32 SavedSuccessCount = BeforeData-&gt;SuccessCount;
+<span style = "background-color:#dfd">        TestTrue(TEXT("Save whole-manager Archive"), RunOperator(TEXT("snapshot")));
+        TestTrue(TEXT("Complete through checked host hand-in"), RunOperator(TEXT("handin")));
+        TestTrue(TEXT("Mutation reaches completed state"), Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;StepInfo));
+        TestEqual(TEXT("Mutation grants one external reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestTrue(TEXT("Make the external provider unavailable"),</span>
+            RunOperator(TEXT("unavailable")));
+
+<span style = "background-color:#dfd">        int32 AcceptEffects = 0;</span>
+        int32 CompleteEffects = 0;
+<span style = "background-color:#dfd">        const FDelegateHandle AcceptHandle = Model-&gt;Manager-&gt;OnAcceptQuestEventNative.AddLambda(</span>
+            [&amp;AcceptEffects](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;)
+            {
+                ++AcceptEffects;
+            });
+<span style = "background-color:#dfd">        const FDelegateHandle CompleteHandle = Model-&gt;Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+            [&amp;CompleteEffects](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+            {
+                ++CompleteEffects;
+            });
+
+<span style = "background-color:#dfd">        TestTrue(TEXT("Restore whole-manager Archive"), RunOperator(TEXT("restore")));
+        TestTrue(TEXT("Step returns to in-progress"), Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo));
+        const FHorizonQuestGraphNodeData* RestoredData = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        if (TestNotNull(TEXT("Restored step data"), RestoredData))</span>
+        {
+<span style = "background-color:#dfd">            TestEqual(TEXT("Success history returns to snapshot"), RestoredData-&gt;SuccessCount, SavedSuccessCount);</span>
+        }
+<span style = "background-color:#dfd">        const FGuid FirstRestoredToken = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("Restore issues a new host operation"),</span>
+            FirstRestoredToken.IsValid() &amp;&amp; FirstRestoredToken != SnapshotToken);
+<span style = "background-color:#dfd">        TestFalse(TEXT("Provider state stays unavailable outside Archive"),</span>
+            Model-&gt;Context-&gt;IsCurrentConditionSatisfied());
+<span style = "background-color:#dfd">        TestFalse(TEXT("Host refresh reads the still-unavailable provider"), Session-&gt;GetObserver()-&gt;WasLastEligible());
+        TestEqual(TEXT("External reward is not rolled back"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        TestFalse(TEXT("Pre-restore callback cannot submit restored step"),</span>
+            RunOperator(TEXT("stale")));
+
+<span style = "background-color:#dfd">        TestTrue(TEXT("Repeated restore remains supported"), RunOperator(TEXT("restore")));
+        const FGuid SecondRestoredToken = Session-&gt;GetHandIn()-&gt;GetOperationToken();
+        TestTrue(TEXT("Repeated restore invalidates the previous operation"),</span>
+            SecondRestoredToken.IsValid() &amp;&amp; SecondRestoredToken != FirstRestoredToken);
+<span style = "background-color:#dfd">        TestEqual(TEXT("Restore emits no accept gameplay effect"), AcceptEffects, 0);
+        TestEqual(TEXT("Restore emits no complete gameplay effect"), CompleteEffects, 0);
+        TestEqual(TEXT("Repeated restore replays no reward"), Model-&gt;Context-&gt;GetRewardCount(), 1);
+        Model-&gt;Manager-&gt;OnAcceptQuestEventNative.Remove(AcceptHandle);
+        Model-&gt;Manager-&gt;OnCompleteQuestEventNative.Remove(CompleteHandle);
+    });
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

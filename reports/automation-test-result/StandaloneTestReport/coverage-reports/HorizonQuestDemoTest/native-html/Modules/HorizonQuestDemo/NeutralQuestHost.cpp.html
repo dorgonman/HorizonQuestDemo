@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>NeutralQuestHost.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "NeutralQuestHost.h"
+
+#include "HorizonQuestManagerComponent.h"
+
+void UHorizonQuestDemoNeutralContext::TriggerQuest_Implementation(APlayerController* InPlayerController)
+<span style = "background-color:#fdd">{</span>
+    // The neutral example uses explicit host actions instead of a content trigger.
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestDemoNeutralContext::RecordInteraction()
+<span style = "background-color:#dfd">{
+    if (!bInteractionRecorded)</span>
+    {
+<span style = "background-color:#dfd">        bInteractionRecorded = true;
+        FactsChanged.Broadcast();</span>
+    }
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestDemoNeutralContext::SetProviderState(bool bInReady, bool bInSatisfied)
+<span style = "background-color:#dfd">{
+    if (bProviderReady != bInReady || bConditionSatisfied != bInSatisfied)</span>
+    {
+<span style = "background-color:#dfd">        bProviderReady = bInReady;
+        bConditionSatisfied = bInSatisfied;
+        FactsChanged.Broadcast();</span>
+    }
+<span style = "background-color:#dfd">}</span>
+
+TScriptInterface&lt;IHorizonQuestContextInterface&gt; UHorizonQuestDemoNeutralContext::AsQuestContext()
+<span style = "background-color:#dfd">{</span>
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; Result;
+<span style = "background-color:#dfd">    Result.SetObject(this);
+    Result.SetInterface(this);
+    return Result;
+}</span>
+
+bool UHorizonQuestDemoLatchedRequirement::CheckRequirement(AActor* InOwner,
+    const FHorizonQuestInfo&amp; InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+    const FHorizonQuestRequirementTableData&amp; InRequirementData)
+<span style = "background-color:#dfd">{
+    const auto* HostContext = Cast&lt;UHorizonQuestDemoNeutralContext&gt;(InQuestContext.GetObject());
+    return HostContext &amp;&amp; HostContext-&gt;HasRecordedInteraction();
+}</span>
+
+bool UHorizonQuestDemoContinuousRequirement::CheckRequirement(AActor* InOwner,
+    const FHorizonQuestInfo&amp; InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+    const FHorizonQuestRequirementTableData&amp; InRequirementData)
+<span style = "background-color:#dfd">{
+    const auto* HostContext = Cast&lt;UHorizonQuestDemoNeutralContext&gt;(InQuestContext.GetObject());
+    return HostContext &amp;&amp; HostContext-&gt;IsCurrentConditionSatisfied();
+}</span>
+
+bool UHorizonQuestDemoCountingReward::ReceiveReward(AActor* InOwner,
+    const FHorizonQuestInfo&amp; InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+    const FHorizonQuestRewardTableData&amp; InRewardData)
+<span style = "background-color:#dfd">{
+    auto* HostContext = Cast&lt;UHorizonQuestDemoNeutralContext&gt;(InQuestContext.GetObject());</span>
+    if (!HostContext)
+    {
+<span style = "background-color:#fdd">        return false;</span>
+    }
+
+<span style = "background-color:#dfd">    HostContext-&gt;RecordReward();
+    return true;
+}</span>
+
+bool UHorizonQuestDemoConditionObserver::Bind(UHorizonQuestManagerComponent* InManager,
+    UHorizonQuestDemoNeutralContext* InContext, const FHorizonQuestInfo&amp; InQuestInfo)
+<span style = "background-color:#dfd">{
+    if (!IsValid(InManager) || !IsValid(InContext) || InQuestInfo.QuestRowHandle.RowName.IsNone())</span>
+    {
+<span style = "background-color:#fdd">        Unbind();
+        return false;</span>
+    }
+
+    if (Manager == InManager &amp;&amp; Context == InContext &amp;&amp;
+        QuestInfo.QuestRowHandle.RowName == InQuestInfo.QuestRowHandle.RowName &amp;&amp;
+<span style = "background-color:#dfd">        QuestInfo.QuestRowHandle.DataTable == InQuestInfo.QuestRowHandle.DataTable &amp;&amp;</span>
+        FactsChangedHandle.IsValid())
+    {
+        return true;
+    }
+
+<span style = "background-color:#dfd">    Unbind();
+    Manager = InManager;
+    Context = InContext;</span>
+    QuestInfo = InQuestInfo;
+<span style = "background-color:#dfd">    FactsChangedHandle = Context-&gt;OnFactsChanged().AddUObject(this, &amp;UHorizonQuestDemoConditionObserver::HandleFactsChanged);
+    AcceptedHandle = Manager-&gt;OnAcceptQuestEventNative.AddUObject(this,</span>
+        &amp;UHorizonQuestDemoConditionObserver::HandleQuestAccepted);
+<span style = "background-color:#dfd">    CompletedHandle = Manager-&gt;OnCompleteQuestEventNative.AddUObject(this,</span>
+        &amp;UHorizonQuestDemoConditionObserver::HandleQuestCompleted);
+<span style = "background-color:#dfd">    DroppedHandle = Manager-&gt;OnDropQuestEventNative.AddUObject(this,</span>
+        &amp;UHorizonQuestDemoConditionObserver::HandleQuestDropped);
+<span style = "background-color:#dfd">    Reevaluate();</span>
+    return true;
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestDemoConditionObserver::Unbind()
+<span style = "background-color:#dfd">{
+    if (IsValid(Context) &amp;&amp; FactsChangedHandle.IsValid())</span>
+    {
+<span style = "background-color:#dfd">        Context-&gt;OnFactsChanged().Remove(FactsChangedHandle);</span>
+    }
+
+<span style = "background-color:#dfd">    if (IsValid(Manager))</span>
+    {
+<span style = "background-color:#dfd">        if (AcceptedHandle.IsValid())</span>
+        {
+<span style = "background-color:#dfd">            Manager-&gt;OnAcceptQuestEventNative.Remove(AcceptedHandle);</span>
+        }
+<span style = "background-color:#dfd">        if (CompletedHandle.IsValid())</span>
+        {
+<span style = "background-color:#dfd">            Manager-&gt;OnCompleteQuestEventNative.Remove(CompletedHandle);</span>
+        }
+<span style = "background-color:#dfd">        if (DroppedHandle.IsValid())</span>
+        {
+<span style = "background-color:#dfd">            Manager-&gt;OnDropQuestEventNative.Remove(DroppedHandle);</span>
+        }
+    }
+
+<span style = "background-color:#dfd">    FactsChangedHandle.Reset();</span>
+    AcceptedHandle.Reset();
+    CompletedHandle.Reset();
+    DroppedHandle.Reset();
+<span style = "background-color:#dfd">    Context = nullptr;
+    Manager = nullptr;
+    QuestInfo = FHorizonQuestInfo();
+    bLastEligible = false;
+}</span>
+
+bool UHorizonQuestDemoConditionObserver::Reevaluate()
+<span style = "background-color:#dfd">{
+    ++ReevaluationCount;
+    bLastEligible = IsValid(Manager) &amp;&amp; IsValid(Context) &amp;&amp;</span>
+        Manager-&gt;IsQuestCompletable(QuestInfo, Context-&gt;AsQuestContext());
+<span style = "background-color:#dfd">    return bLastEligible;
+}</span>
+
+void UHorizonQuestDemoConditionObserver::HandleFactsChanged()
+<span style = "background-color:#dfd">{
+    Reevaluate();</span>
+}
+
+bool UHorizonQuestDemoConditionObserver::IsObservedQuest(const FHorizonQuestInfo&amp; InQuestInfo) const
+<span style = "background-color:#fdd">{</span>
+    // Manager state is keyed by row name; notifications may carry a row-only handle.
+<span style = "background-color:#fdd">    return QuestInfo.QuestRowHandle.RowName == InQuestInfo.QuestRowHandle.RowName;
+}</span>
+
+void UHorizonQuestDemoConditionObserver::HandleQuestAccepted(const FHorizonQuestInfo&amp; InQuestInfo,
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#dfd">{
+    if (IsObservedQuest(InQuestInfo))</span>
+    {
+        Reevaluate();
+    }
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestDemoConditionObserver::HandleQuestCompleted(const FHorizonQuestInfo&amp; InQuestInfo,
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIsSuccess)
+<span style = "background-color:#dfd">{
+    if (IsObservedQuest(InQuestInfo))</span>
+    {
+        Reevaluate();
+    }
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestDemoConditionObserver::HandleQuestDropped(const FHorizonQuestInfo&amp; InQuestInfo)
+<span style = "background-color:#dfd">{
+    if (IsObservedQuest(InQuestInfo))</span>
+    {
+        Reevaluate();
+    }
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestDemoConditionObserver::BeginDestroy()
+<span style = "background-color:#fdd">{
+    Unbind();
+    Super::BeginDestroy();
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

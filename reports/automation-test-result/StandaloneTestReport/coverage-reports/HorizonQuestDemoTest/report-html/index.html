@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coverage Report</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.commit-info { font-size: 12px; color: var(--muted); margin: 0 0 12px; } .commit-summary { color: var(--accent); }</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>Coverage Report</h1>
+        <p>Repo-owned static coverage view for dogfooding before extraction into kano-cpp-test-skill.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Files: 76</span><span class="chip">Line: 75.30%</span></div>
+    </header>
+    <div class="commit-info"><span>Report generated from commit <a href="http[redacted-path]" target="_blank" rel="noopener">9887de3</a> by dorgon.chang on 2026-11-20</span><span class="commit-summary"> — [HorizonQuestDemo][CI] Run the Win64 builds on every UE 5.9 capable agent again </span></div>
+<section class="section">
+  <h2>Summary</h2>
+  <div class="card-grid"><div class="card">
+  <span class="label">Line coverage</span>
+  <div class="value metric-warn">75.30%</div>
+  <div class="detail">4011/5327 lines covered</div>
+</div><div class="card">
+  <span class="label">Files</span>
+  <div class="value ">76</div>
+  <div class="detail">Files included after filtering</div>
+</div></div>
+</section>
+<section class="section">
+  <h2>Modules</h2>
+  <div class="link-list"><a class="link-card" href="modules/plugins-horizonquest-f752f107c16a.html">
+  <strong>Plugins/HorizonQuest</strong>
+  <span>1 files</span>
+</a><a class="link-card" href="modules/plugins-horizonquest-source-horizonquest-9a0647ad3cd4.html">
+  <strong>Plugins/HorizonQuest/Source/HorizonQuest</strong>
+  <span>44 files</span>
+</a><a class="link-card" href="modules/plugins-horizonquest-source-horizonquestflag-01b606d8dcc3.html">
+  <strong>Plugins/HorizonQuest/Source/HorizonQuestFlag</strong>
+  <span>13 files</span>
+</a><a class="link-card" href="modules/source-horizonquestdemo-7f0b340cfa14.html">
+  <strong>Source/HorizonQuestDemo</strong>
+  <span>18 files</span>
+</a></div>
+</section>
+<section class="section">
+  <h2>Files</h2>
+  <table class="coverage-report-table">
+    <colgroup>
+      <col class="file-col">
+      <col class="name-col">
+      <col class="line-col">
+      
+    </colgroup>
+    <thead>
+      <tr><th>File</th><th>Name</th><th>Line %</th></tr>
+    </thead>
+    <tbody><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-8fe26d9ab76f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Data/HorizonQuestGraphDataContainer.cpp</code></a></td>
+  <td>HorizonQuestGraphDataContainer.cpp</td>
+  <td class="metric-bad">62.07%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-e04947727f1f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Graph/HorizonQuestGraph.cpp</code></a></td>
+  <td>HorizonQuestGraph.cpp</td>
+  <td class="metric-bad">34.29%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-bc94b932cd6c.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Graph/HorizonQuestGraphEdge.cpp</code></a></td>
+  <td>HorizonQuestGraphEdge.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-07ec314cd572.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Graph/HorizonQuestGraphNode.cpp</code></a></td>
+  <td>HorizonQuestGraphNode.cpp</td>
+  <td class="metric-bad">46.08%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-d00b9ba9da4b.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestLibrary.cpp</code></a></td>
+  <td>HorizonQuestLibrary.cpp</td>
+  <td class="metric-bad">50.65%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-35c8cc9c3bd5.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestManagerComponent.cpp</code></a></td>
+  <td>HorizonQuestManagerComponent.cpp</td>
+  <td class="metric-bad">61.13%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-1b9f09934cf4.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestModule.cpp</code></a></td>
+  <td>HorizonQuestModule.cpp</td>
+  <td class="metric-bad">66.67%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-6c244113679f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestPrivate.h</code></a></td>
+  <td>HorizonQuestPrivate.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-339401f048ae.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestRequirement.cpp</code></a></td>
+  <td>HorizonQuestRequirement.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-91b6793239a6.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestReward.cpp</code></a></td>
+  <td>HorizonQuestReward.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-e49bbfeb98b3.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/HorizonQuestTriggerVolume.cpp</code></a></td>
+  <td>HorizonQuestTriggerVolume.cpp</td>
+  <td class="metric-bad">46.67%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-17e3a993ad6a.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Serialization/HorizonQuestArchive.cpp</code></a></td>
+  <td>HorizonQuestArchive.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-bab503f90920.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuest.spec.cpp</code></a></td>
+  <td>HorizonQuest.spec.cpp</td>
+  <td class="metric-good">99.30%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-7e0e11ebaacf.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestDataContainer.spec.cpp</code></a></td>
+  <td>HorizonQuestDataContainer.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-27b755547152.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestGraphAggregate.spec.cpp</code></a></td>
+  <td>HorizonQuestGraphAggregate.spec.cpp</td>
+  <td class="metric-good">99.02%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-526e744908a6.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Test/HorizonQuestMapOpenFixture.spec.cpp</code></a></td>
+  <td>HorizonQuestMapOpenFixture.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-bc0adcc8cca0.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestDebugListIItemWidget.cpp</code></a></td>
+  <td>HorizonQuestDebugListIItemWidget.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-a51bfc0493a8.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestDebugTileView.cpp</code></a></td>
+  <td>HorizonQuestDebugTileView.cpp</td>
+  <td class="metric-good">94.44%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-d630cfc2752d.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestDetailWidget.cpp</code></a></td>
+  <td>HorizonQuestDetailWidget.cpp</td>
+  <td class="metric-bad">58.06%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-01b4804ff159.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestHintWidget.cpp</code></a></td>
+  <td>HorizonQuestHintWidget.cpp</td>
+  <td class="metric-warn">76.36%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-176055a9448a.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestListIItemWidget.cpp</code></a></td>
+  <td>HorizonQuestListIItemWidget.cpp</td>
+  <td class="metric-bad">67.44%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-f88569e922d9.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestMenuWidget.cpp</code></a></td>
+  <td>HorizonQuestMenuWidget.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-private-fe141bf5892f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Private/Widget/HorizonQuestTreeView.cpp</code></a></td>
+  <td>HorizonQuestTreeView.cpp</td>
+  <td class="metric-bad">64.18%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--8fefc9be5fb5.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/DataTable/HorizonQuestTableRow.h</code></a></td>
+  <td>HorizonQuestTableRow.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--207ec4274bb2.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Graph/HorizonQuestGraph.h</code></a></td>
+  <td>HorizonQuestGraph.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--465b9b2345bd.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Graph/HorizonQuestGraphEdge.h</code></a></td>
+  <td>HorizonQuestGraphEdge.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--d2f0d00c3091.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Graph/HorizonQuestGraphNode.h</code></a></td>
+  <td>HorizonQuestGraphNode.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--de2616f5b5de.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestCharacter.h</code></a></td>
+  <td>HorizonQuestCharacter.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--880d067e3d91.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestLibrary.h</code></a></td>
+  <td>HorizonQuestLibrary.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--579f7b3e37cf.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestManagerComponent.h</code></a></td>
+  <td>HorizonQuestManagerComponent.h</td>
+  <td class="metric-bad">50.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--c0d03352e1e5.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestRequirement.h</code></a></td>
+  <td>HorizonQuestRequirement.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--acb357bb8a81.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestReward.h</code></a></td>
+  <td>HorizonQuestReward.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--5438ea4b08ee.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestTriggerVolume.h</code></a></td>
+  <td>HorizonQuestTriggerVolume.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--d2d2fa26b0f8.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestType.h</code></a></td>
+  <td>HorizonQuestType.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--6d7b1f443975.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Interface/HorizonQuestContextInterface.h</code></a></td>
+  <td>HorizonQuestContextInterface.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--ffd622090b77.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Interface/HorizonQuestExtraDataInterface.h</code></a></td>
+  <td>HorizonQuestExtraDataInterface.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--956845c2b15a.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Serialization/HorizonQuestArchive.h</code></a></td>
+  <td>HorizonQuestArchive.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--98d6f7d84e7f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestDebugListIItemWidget.h</code></a></td>
+  <td>HorizonQuestDebugListIItemWidget.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--59e21bda574e.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestDebugTileView.h</code></a></td>
+  <td>HorizonQuestDebugTileView.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--49b0d469331a.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestDetailWidget.h</code></a></td>
+  <td>HorizonQuestDetailWidget.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--878e9a13d7a1.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestHintWidget.h</code></a></td>
+  <td>HorizonQuestHintWidget.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--5f47c32ad924.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestListIItemWidget.h</code></a></td>
+  <td>HorizonQuestListIItemWidget.h</td>
+  <td class="metric-bad">11.11%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--efdf81877c6f.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestMenuWidget.h</code></a></td>
+  <td>HorizonQuestMenuWidget.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquest-public--8cb1d0e1a467.html"><code>Plugins/HorizonQuest/Source/HorizonQuest/Public/Widget/HorizonQuestTreeView.h</code></a></td>
+  <td>HorizonQuestTreeView.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-2c9c02bcc623.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Data/HorizonQuestFlagDataContainer.cpp</code></a></td>
+  <td>HorizonQuestFlagDataContainer.cpp</td>
+  <td class="metric-warn">72.41%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-3e9b82981746.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/HorizonQuestFlagLibrary.cpp</code></a></td>
+  <td>HorizonQuestFlagLibrary.cpp</td>
+  <td class="metric-bad">68.18%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-ae6f56a77ac6.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/HorizonQuestFlagManagerComponent.cpp</code></a></td>
+  <td>HorizonQuestFlagManagerComponent.cpp</td>
+  <td class="metric-warn">75.47%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-d1b9ab92a2ac.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/HorizonQuestFlagModule.cpp</code></a></td>
+  <td>HorizonQuestFlagModule.cpp</td>
+  <td class="metric-bad">66.67%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-add3c86974c2.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/HorizonQuestFlagTriggerVolume.cpp</code></a></td>
+  <td>HorizonQuestFlagTriggerVolume.cpp</td>
+  <td class="metric-bad">56.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-d44e9abda50c.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Serialization/HorizonQuestFlagArchive.cpp</code></a></td>
+  <td>HorizonQuestFlagArchive.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-c93ebaf7a055.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlag.spec.cpp</code></a></td>
+  <td>HorizonQuestFlag.spec.cpp</td>
+  <td class="metric-good">99.03%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-feaf2258f2b6.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagDataContainer.spec.cpp</code></a></td>
+  <td>HorizonQuestFlagDataContainer.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-57ec2c8f4e8c.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutation.spec.cpp</code></a></td>
+  <td>HorizonQuestFlagMutation.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-e00efe8e9f04.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.cpp</code></a></td>
+  <td>HorizonQuestFlagMutationObserver.cpp</td>
+  <td class="metric-bad">46.15%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pri-36be10f6a751.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Private/Test/HorizonQuestFlagMutationObserver.h</code></a></td>
+  <td>HorizonQuestFlagMutationObserver.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pub-f5c53e8b803d.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Public/HorizonQuestFlagTriggerVolume.h</code></a></td>
+  <td>HorizonQuestFlagTriggerVolume.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-source-horizonquestflag-pub-85a1f1a44dce.html"><code>Plugins/HorizonQuest/Source/HorizonQuestFlag/Public/Serialization/HorizonQuestFlagArchive.h</code></a></td>
+  <td>HorizonQuestFlagArchive.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/plugins-horizonquest-tests-private-horizonquestm-0ed77e502587.html"><code>Plugins/HorizonQuest/Tests/Private/HorizonQuestMapOpenFixture.h</code></a></td>
+  <td>HorizonQuestMapOpenFixture.h</td>
+  <td class="metric-good">92.08%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-horizonquestdemo-afcbf6d5ed1a.html"><code>Source/HorizonQuestDemo/Private/HorizonQuestDemo.cpp</code></a></td>
+  <td>HorizonQuestDemo.cpp</td>
+  <td class="metric-bad">33.33%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-horizonquestdemo-c779cf55efc5.html"><code>Source/HorizonQuestDemo/Private/HorizonQuestDemoCharacter.cpp</code></a></td>
+  <td>HorizonQuestDemoCharacter.cpp</td>
+  <td class="metric-bad">60.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-horizonquestdemo-8fd26cbe00d1.html"><code>Source/HorizonQuestDemo/Private/HorizonQuestDemoGameMode.cpp</code></a></td>
+  <td>HorizonQuestDemoGameMode.cpp</td>
+  <td class="metric-warn">83.33%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquestdiag-bc866b2c4798.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestDiagnosticPanel.cpp</code></a></td>
+  <td>NeutralQuestDiagnosticPanel.cpp</td>
+  <td class="metric-bad">5.24%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquesthand-43873d92ffd8.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestHandIn.cpp</code></a></td>
+  <td>NeutralQuestHandIn.cpp</td>
+  <td class="metric-warn">78.65%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquesthost-85a957af5541.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestHost.cpp</code></a></td>
+  <td>NeutralQuestHost.cpp</td>
+  <td class="metric-warn">83.53%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquesthost-d032f7cfc126.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestHostModel.cpp</code></a></td>
+  <td>NeutralQuestHostModel.cpp</td>
+  <td class="metric-warn">82.69%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquesthost-15bb7aaca107.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestHostModel.h</code></a></td>
+  <td>NeutralQuestHostModel.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquestteac-12d8ef902ec3.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestTeachingPanel.cpp</code></a></td>
+  <td>NeutralQuestTeachingPanel.cpp</td>
+  <td class="metric-bad">8.33%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-neutralquestteac-ace38b7aad42.html"><code>Source/HorizonQuestDemo/Private/NeutralQuestTeachingSession.cpp</code></a></td>
+  <td>NeutralQuestTeachingSession.cpp</td>
+  <td class="metric-warn">75.42%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-e50dfd66552c.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoArchive.spec.cpp</code></a></td>
+  <td>HorizonQuestDemoArchive.spec.cpp</td>
+  <td class="metric-good">97.75%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-1d3527e78335.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoConditions.spec.cpp</code></a></td>
+  <td>HorizonQuestDemoConditions.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-41f1a734b55f.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoDiagnosticUITestTypes.cpp</code></a></td>
+  <td>HorizonQuestDemoDiagnosticUITestTypes.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-9d03d63325e7.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoDiagnosticUITestTypes.h</code></a></td>
+  <td>HorizonQuestDemoDiagnosticUITestTypes.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-67b097f429ad.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoHandIn.spec.cpp</code></a></td>
+  <td>HorizonQuestDemoHandIn.spec.cpp</td>
+  <td class="metric-good">99.56%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-private-test-horizonques-ba29fb1c9e6e.html"><code>Source/HorizonQuestDemo/Private/Test/HorizonQuestDemoTeaching.spec.cpp</code></a></td>
+  <td>HorizonQuestDemoTeaching.spec.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-public-neutralquesthandi-daba9fa30a92.html"><code>Source/HorizonQuestDemo/Public/NeutralQuestHandIn.h</code></a></td>
+  <td>NeutralQuestHandIn.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="files/source-horizonquestdemo-public-neutralquesthost--8a98adf46437.html"><code>Source/HorizonQuestDemo/Public/NeutralQuestHost.h</code></a></td>
+  <td>NeutralQuestHost.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr></tbody>
+  </table>
+</section>
+
+  </main>
+  
+</body>
+</html>

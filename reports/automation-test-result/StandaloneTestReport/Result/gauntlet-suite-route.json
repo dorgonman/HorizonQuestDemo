@@ -1,0 +1,8 @@
+{
+  "automationFilter": "Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap",
+  "contractId": "kano-gauntlet-suite-route-v1",
+  "reason": "Jenkins CI must execute every required product automation lane.",
+  "state": "required",
+  "suiteKey": "ci",
+  "timeoutSeconds": 900
+}

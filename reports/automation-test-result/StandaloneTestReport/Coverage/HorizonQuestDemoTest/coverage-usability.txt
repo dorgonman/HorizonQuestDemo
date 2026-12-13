@@ -1,0 +1,13 @@
+classes=76
+expected_modules=
+expected_sources=
+line_elements=5327
+lines_covered=4011
+lines_valid=5327
+methods=0
+missing_modules=
+missing_sources=
+packages=1
+path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-e6fb7f53be2c4ed1\cobertura.xml
+reason=expected-coverage-present
+status=usable

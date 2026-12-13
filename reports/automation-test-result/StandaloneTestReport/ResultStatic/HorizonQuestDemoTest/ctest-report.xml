@@ -7,6 +7,11 @@
     <EndTestTime>0</EndTestTime>
     <ElapsedMinutes>0.00</ElapsedMinutes>
     <TestList>
+      <Test>Game.HorizonQuestDemo.Teaching.ArchiveRestore</Test>
+      <Test>Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep</Test>
+      <Test>Game.HorizonQuestDemo.Teaching.EarlyInteraction</Test>
+      <Test>Game.HorizonQuestDemo.Teaching.ExplicitHandIn</Test>
+      <Test>Game.HorizonQuestDemo.Teaching.FiniteRepeat</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context</Test>
@@ -14,18 +19,155 @@
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete </Test>
+      <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest</Test>
+      <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting</Test>
+      <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome</Test>
+      <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting</Test>
       <Test>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval</Test>
+      <Test>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts</Test>
+      <Test>Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion</Test>
+      <Test>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event</Test>
+      <Test>Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs</Test>
+      <Test>Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects</Test>
+      <Test>Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh</Test>
+      <Test>Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes</Test>
+      <Test>Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn</Test>
+      <Test>Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness</Test>
+      <Test>Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation</Test>
+      <Test>Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched</Test>
+      <Test>Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown</Test>
+      <Test>Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation</Test>
+      <Test>Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation</Test>
       <Test>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count</Test>
+      <Test>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load</Test>
       <Test>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization</Test>
+      <Test>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval</Test>
+      <Test>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence</Test>
+      <Test>Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair</Test>
     </TestList>
     <Test Status="passed">
-      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed</Name>
-      <Path>Failed</Path>
-      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed</FullName>
+      <Name>Game.HorizonQuestDemo.Teaching.ArchiveRestore</Name>
+      <Path>ArchiveRestore</Path>
+      <FullName>Game.HorizonQuestDemo.Teaching.ArchiveRestore</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.15334469079971313</Value>
+          <Value>0.3958841860294342</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>1</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Warning] LogAudioMixer: FMixerNullCallback: Large time delta between simulated audio clock and realtime [-327ms], ThreadID=33732 | Context: log</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.3958841860294342</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep</Name>
+      <Path>CheckedDependencyAndOptionalStep</Path>
+      <FullName>Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.10530820488929749</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -43,10 +185,126 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.15334469079971313</ExecutionTime>
+      <ExecutionTime>0.10530820488929749</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Game.HorizonQuestDemo.Teaching.EarlyInteraction</Name>
+      <Path>EarlyInteraction</Path>
+      <FullName>Game.HorizonQuestDemo.Teaching.EarlyInteraction</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.029565703123807907</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.029565703123807907</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Game.HorizonQuestDemo.Teaching.ExplicitHandIn</Name>
+      <Path>ExplicitHandIn</Path>
+      <FullName>Game.HorizonQuestDemo.Teaching.ExplicitHandIn</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.06299339979887009</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.06299339979887009</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Game.HorizonQuestDemo.Teaching.FiniteRepeat</Name>
+      <Path>FiniteRepeat</Path>
+      <FullName>Game.HorizonQuestDemo.Teaching.FiniteRepeat</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.08001609891653061</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.08001609891653061</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed</Name>
+      <Path>Failed</Path>
+      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.08553279936313629</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.08553279936313629</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success</Name>
@@ -54,7 +312,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.06977540254592896</Value>
+          <Value>0.07166449725627899</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -72,10 +330,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.06977540254592896</ExecutionTime>
+      <ExecutionTime>0.07166449725627899</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context</Name>
@@ -83,7 +341,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.020466402173042297</Value>
+          <Value>0.02221740037202835</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -101,10 +359,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.020466402173042297</ExecutionTime>
+      <ExecutionTime>0.02221740037202835</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works</Name>
@@ -112,7 +370,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03840170055627823</Value>
+          <Value>0.038079798221588135</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -130,10 +388,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03840170055627823</ExecutionTime>
+      <ExecutionTime>0.038079798221588135</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest</Name>
@@ -141,7 +399,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.012062299996614456</Value>
+          <Value>0.014480900019407272</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -159,10 +417,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.012062299996614456</ExecutionTime>
+      <ExecutionTime>0.014480900019407272</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress</Name>
@@ -170,7 +428,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.15418079495429993</Value>
+          <Value>0.17206919193267822</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -188,10 +446,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.15418079495429993</ExecutionTime>
+      <ExecutionTime>0.17206919193267822</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete </Name>
@@ -199,7 +457,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete </FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.11440140008926392</Value>
+          <Value>0.12612059712409973</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -217,10 +475,39 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.11440140008926392</ExecutionTime>
+      <ExecutionTime>0.12612059712409973</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events</Name>
+      <Path>Dispatches accurate native quest events</Path>
+      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03505599871277809</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03505599871277809</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest</Name>
@@ -228,7 +515,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.025712698698043823</Value>
+          <Value>0.033297497779130936</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -246,10 +533,97 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.025712698698043823</ExecutionTime>
+      <ExecutionTime>0.033297497779130936</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting</Name>
+      <Path>Honors the debug tile force setting</Path>
+      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.05848639830946922</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.05848639830946922</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome</Name>
+      <Path>Library Force Complete All Quest preserves failed outcome</Path>
+      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.04063619673252106</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.04063619673252106</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting</Name>
+      <Path>Propagates the quest trigger volume force setting</Path>
+      <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.025366801768541336</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.025366801768541336</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest</Name>
@@ -257,7 +631,7 @@
       <FullName>Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.11287589371204376</Value>
+          <Value>0.14240999519824982</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -275,10 +649,2195 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.11287589371204376</ExecutionTime>
+      <ExecutionTime>0.14240999519824982</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity</Name>
+      <Path>FindOrAddCreatesDefaultIdentity</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.12480929493904114</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.12480929493904114</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData</Name>
+      <Path>FindOrAddExistingPreservesIdentityAndData</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.1428585946559906</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.1428585946559906</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey</Name>
+      <Path>IndependentContainersIsolateSameKey</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.04800709709525108</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.04800709709525108</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData</Name>
+      <Path>MissingLookupsAndRemovePreserveExistingData</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.5756880044937134</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.5756880044937134</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh</Name>
+      <Path>RemoveAndReinsertStartsFresh</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.07058499753475189</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.07058499753475189</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData</Name>
+      <Path>RepeatedClearCachePreservesIdentityAndData</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.08279579877853394</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.08279579877853394</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</Name>
+      <Path>RepeatedEmptyThenRebuildDropsOldKeys</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.028462298214435577</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.028462298214435577</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval</Name>
+      <Path>WarmLookupsSurviveFirstRemoval</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.014665696769952774</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.014665696769952774</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval</Name>
+      <Path>WarmLookupsSurviveLastRemoval</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006229199469089508</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006229199469089508</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval</Name>
+      <Path>WarmLookupsSurviveMiddleRemoval</Path>
+      <FullName>Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.004566200077533722</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.004566200077533722</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota</Name>
+      <Path>CheckedParentStepWaitsForOptionalQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.07278849929571152</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.07278849929571152</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota</Name>
+      <Path>EmptyUnstartedBeforeImpossibleQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03831229731440544</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03831229731440544</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess</Name>
+      <Path>MixedRequiredProgressWithOptionalSuccess</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03239839896559715</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03239839896559715</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput</Name>
+      <Path>NullInputsPreserveFreshDefaultAndSuppliedOutput</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.020038500428199768</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.020038500428199768</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute</Name>
+      <Path>OptionalFailedAfterPriorSuccessCannotContribute</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.009504899382591248</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.009504899382591248</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1</Name>
+      <Path>OptionalFailureExhaustsQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006641998887062073</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006641998887062073</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity</Name>
+      <Path>OptionalFailureStillHasInitCapacity</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.009881202131509781</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.009881202131509781</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity</Name>
+      <Path>OptionalFailureStillHasInProgressCapacity</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006024997681379318</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006024997681379318</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0</Name>
+      <Path>OptionalOnlyFailedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.004862599074840546</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.004862599074840546</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1</Name>
+      <Path>OptionalOnlyFailedQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.09867320209741592</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.09867320209741592</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1</Name>
+      <Path>OptionalOnlyPendingQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.007035300135612488</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.007035300135612488</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0</Name>
+      <Path>OptionalOnlyStartedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008409500122070312</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008409500122070312</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1</Name>
+      <Path>OptionalOnlySuccessQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008985299617052078</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008985299617052078</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota</Name>
+      <Path>OptionalOnlyUnstartedBeforeImpossibleQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0075531005859375</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0075531005859375</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0</Name>
+      <Path>OptionalOnlyUnstartedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.011129997670650482</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.011129997670650482</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable</Name>
+      <Path>OptionalQuota2UnmetButReachable</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008778799325227737</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008778799325227737</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes</Name>
+      <Path>OptionalQuotaCountsDistinctCurrentSuccessNodes</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010335497558116913</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010335497558116913</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota</Name>
+      <Path>PendingRequiredWithImpossibleQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008756998926401138</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008756998926401138</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped</Name>
+      <Path>PositiveQuotaAboveCapacityIsNotClamped</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.013823900371789932</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.013823900371789932</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects</Name>
+      <Path>RejectedCheckedOperationsDoNotChangeAggregateOrEffects</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.054367803037166595</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.054367803037166595</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0</Name>
+      <Path>RequiredFailedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018065698444843292</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018065698444843292</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus</Name>
+      <Path>RequiredFailureOverridesOptionalSurplus</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.013945598155260086</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.013945598155260086</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0</Name>
+      <Path>RequiredInitOptionalSuccessQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008497200906276703</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008497200906276703</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota</Name>
+      <Path>RequiredInProgressDefaultQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.009801499545574188</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.009801499545574188</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0</Name>
+      <Path>RequiredPendingOptionalSuccessQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.013887997716665268</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.013887997716665268</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota</Name>
+      <Path>RequiredSuccessDefaultQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.014051098376512527</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.014051098376512527</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0</Name>
+      <Path>RequiredSuccessOptionalFailedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012109998613595963</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012109998613595963</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1</Name>
+      <Path>RequiredSuccessOptionalInitCapacityQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.007343500852584839</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.007343500852584839</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0</Name>
+      <Path>RequiredSuccessOptionalOmittedQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006710100919008255</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006710100919008255</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0</Name>
+      <Path>RequiredSuccessOptionalPendingQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.008633799850940704</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.008633799850940704</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1</Name>
+      <Path>RequiredSuccessOptionalPendingQuota1</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0074102021753787994</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0074102021753787994</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met</Name>
+      <Path>RequiredSuccessOptionalQuota1Met</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006552096456289291</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006552096456289291</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0</Name>
+      <Path>RequiredSuccessOptionalSuccessQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.007828500121831894</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.007828500121831894</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0</Name>
+      <Path>RequiredSuccessQuota0</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.007811300456523895</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.007811300456523895</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota</Name>
+      <Path>RequiredUnstartedBeforeImpossibleQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.005907800048589706</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.005907800048589706</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota</Name>
+      <Path>RequiredUnstartedDefaultQuota</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.006065100431442261</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Info] Forward insertion order
+[Info] Reverse insertion order</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.006065100431442261</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts</Name>
+      <Path>ReusedOutputReplacesCurrentGraphCounts</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02718469873070717</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02718469873070717</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph</Name>
+      <Path>UnrelatedQuestRecordDoesNotStartGraph</Path>
+      <FullName>Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.035918302834033966</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.035918302834033966</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world</Name>
+      <Path>Allows the editor route without a pre-existing game world</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0538283996284008</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0538283996284008</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open</Name>
+      <Path>Defers completion when the requested map is already open</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.015379700809717178</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.015379700809717178</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles</Name>
+      <Path>Executes Done once and tears down owned handles</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.029922902584075928</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.029922902584075928</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads</Name>
+      <Path>Handles delayed and synchronous map loads</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018892399966716766</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018892399966716766</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation</Name>
+      <Path>Invalidates callbacks from a repeated invocation</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.023196198046207428</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.023196198046207428</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results</Name>
+      <Path>Reports null, mismatched, and failed map-open results</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.028459202498197556</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.028459202498197556</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion</Name>
+      <Path>Reports preflight failures and defers their completion</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018699299544095993</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018699299544095993</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event</Name>
+      <Path>Waits for the requested game world without a post-load event</Path>
+      <FullName>Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02327600121498108</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02327600121498108</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs</Name>
+      <Path>Rejects missing quest manager or quest graph inputs</Path>
+      <FullName>Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01308479905128479</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01308479905128479</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects</Name>
+      <Path>Rejects missing quest graph nodes without side effects</Path>
+      <FullName>Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0426940992474556</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>5</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Warning] LogOutputDevice: 
+
+Script Stack (0 frames) : | Context: log
+[Warning] LogHorizonQuest: AcceptQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log
+[Warning] LogHorizonQuest: AcceptQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log
+[Warning] LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log
+[Warning] LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0426940992474556</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh</Name>
+      <Path>ManagerIsolationAndRefresh</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.036109499633312225</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.036109499633312225</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes</Name>
+      <Path>MixedRowsHistoryAndTimes</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.048782799392938614</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.048782799392938614</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn</Name>
+      <Path>RestoredRepeatableHandIn</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.030988000333309174</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.030988000333309174</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness</Name>
+      <Path>ContinuousAndReadiness</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02217089757323265</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02217089757323265</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation</Name>
+      <Path>ManagerContextIsolation</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01577860116958618</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01577860116958618</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched</Name>
+      <Path>PreActivationLatched</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.016177698969841003</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.016177698969841003</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown</Name>
+      <Path>RestoreAndTeardown</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02055560052394867</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02055560052394867</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility</Name>
+      <Path>RestoreInProgressEligibility</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.017118997871875763</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.017118997871875763</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore</Name>
+      <Path>ArchiveRestore</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02586739882826805</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02586739882826805</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept</Name>
+      <Path>CancelExpiryDropReaccept</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.037787798792123795</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.037787798792123795</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry</Name>
+      <Path>CheckedCompletionAndRetry</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.020947400480508804</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.020947400480508804</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects</Name>
+      <Path>EligibilityNoEffects</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.014007002115249634</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.014007002115249634</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback</Name>
+      <Path>ReacceptDuringCompletionCallback</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.024527698755264282</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.024527698755264282</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate</Name>
+      <Path>ReentrantAndDuplicate</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.015856299549341202</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.015856299549341202</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation</Name>
+      <Path>RepeatableNewOperation</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.017948899418115616</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.017948899418115616</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation</Name>
+      <Path>SkipAndManagerIsolation</Path>
+      <FullName>Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.031653400510549545</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.031653400510549545</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count</Name>
@@ -286,7 +2845,7 @@
       <FullName>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.039282601326704025</Value>
+          <Value>0.032469503581523895</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -304,10 +2863,39 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.039282601326704025</ExecutionTime>
+      <ExecutionTime>0.032469503581523895</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load</Name>
+      <Path>Invalidates cached flag lookups after archive load</Path>
+      <FullName>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.030836399644613266</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.030836399644613266</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization</Name>
@@ -315,7 +2903,7 @@
       <FullName>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.04667310044169426</Value>
+          <Value>0.01773890107870102</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -333,10 +2921,851 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.04667310044169426</ExecutionTime>
+      <ExecutionTime>0.01773890107870102</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-17T14:38:26Z</StartTime>
-      <EndTime>2026-06-17T14:38:26Z</EndTime>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap</Name>
+      <Path>Triggers a valid QuestFlag on pawn overlap</Path>
+      <FullName>Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.016818400472402573</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.016818400472402573</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity</Name>
+      <Path>FindOrAddCreatesDefaultIdentity</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.013207998126745224</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.013207998126745224</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData</Name>
+      <Path>FindOrAddExistingPreservesIdentityAndData</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01008879765868187</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01008879765868187</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey</Name>
+      <Path>IndependentContainersIsolateSameKey</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018474198877811432</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018474198877811432</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData</Name>
+      <Path>MissingLookupsAndRemovePreserveExistingData</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01624009758234024</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01624009758234024</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh</Name>
+      <Path>RemoveAndReinsertStartsFresh</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012312300503253937</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012312300503253937</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData</Name>
+      <Path>RepeatedClearCachePreservesIdentityAndData</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010344598442316055</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010344598442316055</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</Name>
+      <Path>RepeatedEmptyThenRebuildDropsOldKeys</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.020881298929452896</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.020881298929452896</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval</Name>
+      <Path>WarmLookupsSurviveFirstRemoval</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012255098670721054</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012255098670721054</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval</Name>
+      <Path>WarmLookupsSurviveLastRemoval</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.005913298577070236</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.005913298577070236</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval</Name>
+      <Path>WarmLookupsSurviveMiddleRemoval</Path>
+      <FullName>Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.005264200270175934</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.005264200270175934</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair</Name>
+      <Path>AddChangedCountEmitsOnePair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.031658101826906204</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.031658101826906204</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair</Name>
+      <Path>AddMissingCountEmitsOnePair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.00925150141119957</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.00925150141119957</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent</Name>
+      <Path>AddZeroExistingIsSilent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01207439973950386</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01207439973950386</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence</Name>
+      <Path>AddZeroMissingCreatesSilentPresence</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010257299989461899</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010257299989461899</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent</Name>
+      <Path>ArchiveRestoreIsSilentAndCacheCoherent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018616199493408203</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018616199493408203</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping</Name>
+      <Path>CharacterizesNegativeAddWithoutClamping</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010003700852394104</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010003700852394104</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping</Name>
+      <Path>CharacterizesNegativeSetWithoutClamping</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010340001434087753</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010340001434087753</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent</Name>
+      <Path>ClearAndRepeatedClearAreSilent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.013232197612524033</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.013232197612524033</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated</Name>
+      <Path>DifferentTagsRemainIsolated</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012818299233913422</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012818299233913422</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent</Name>
+      <Path>RemoveMissingIsSilent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012446001172065735</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012446001172065735</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair</Name>
+      <Path>RemoveNonzeroEmitsOneRemovalPair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.009992901235818863</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.009992901235818863</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair</Name>
+      <Path>RemoveZeroEmitsOneRemovalPair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.012120600789785385</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.012120600789785385</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent</Name>
+      <Path>RepeatedArchiveRestoreIsSilent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01908870041370392</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01908870041370392</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair</Name>
+      <Path>SetChangedCountEmitsOnePair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.00921110063791275</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.00921110063791275</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair</Name>
+      <Path>SetMissingCountEmitsOnePair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010884102433919907</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010884102433919907</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent</Name>
+      <Path>SetSameCountIsSilent</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.01015690341591835</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.01015690341591835</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence</Name>
+      <Path>SetZeroMissingCreatesSilentPresence</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.010278299450874329</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.010278299450874329</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair</Name>
+      <Path>SetZeroRetainsPresenceAndEmitsOnePair</Path>
+      <FullName>Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.011072501540184021</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.011072501540184021</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T19:28:23Z</StartTime>
+      <EndTime>2026-11-23T19:28:23Z</EndTime>
     </Test>
   </Testing>
 </Site>

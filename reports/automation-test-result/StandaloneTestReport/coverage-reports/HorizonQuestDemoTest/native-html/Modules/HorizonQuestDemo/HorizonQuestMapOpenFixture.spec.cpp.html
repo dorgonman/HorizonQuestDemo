@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestMapOpenFixture.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "HorizonQuestMapOpenFixture.h"
+
+#include "Misc/AutomationTest.h"
+#include "UObject/Package.h"
+#include "UObject/StrongObjectPtr.h"
+
+namespace
+{
+constexpr const TCHAR* RequestedMap = TEXT("/Game/HorizonQuestFixture/RequestedMap");
+constexpr const TCHAR* OtherMap = TEXT("/Game/HorizonQuestFixture/OtherMap");
+
+UWorld* MakeFixtureWorld(const TCHAR* PackageName)
+<span style = "background-color:#dfd">{
+	return NewObject&lt;UWorld&gt;(CreatePackage(PackageName), NAME_None, RF_Transient);
+}</span>
+
+struct FHorizonQuestMapOpenHarness
+{
+	bool bEngineAvailable = true;
+	bool bCanOpenWithoutGameWorld = false;
+	UWorld* CurrentWorld = nullptr;
+	bool bOpenResult = true;
+	int32 OpenCount = 0;
+	int32 PostLoadRemoveCount = 0;
+	int32 TickerAddCount = 0;
+	int32 TickerRemoveCount = 0;
+	TArray&lt;FString&gt; Errors;
+	TFunction&lt;void(UWorld*)&gt; PostLoadCallback;
+	TFunction&lt;bool(float)&gt; TickerCallback;
+	TFunction&lt;void()&gt; DuringOpen;
+	FTSTicker::FDelegateHandle ActiveTickerHandle;
+
+	~FHorizonQuestMapOpenHarness()
+	{
+		RemoveActiveTicker();
+	}
+
+	FHorizonQuestMapOpenFixture::FHooks MakeHooks()
+<span style = "background-color:#dfd">	{
+		FHorizonQuestMapOpenFixture::FHooks Hooks;
+		Hooks.IsEngineAvailable = [this]() { return bEngineAvailable; };
+		Hooks.CanOpenWithoutGameWorld = [this]() { return bCanOpenWithoutGameWorld; };
+		Hooks.FindGameWorld = [this]() { return CurrentWorld; };
+		Hooks.OpenMap = [this](const FString&amp;)</span>
+		{
+			++OpenCount;
+			if (DuringOpen)
+			{
+				DuringOpen();
+			}
+			return bOpenResult;
+		};
+<span style = "background-color:#dfd">		Hooks.AddPostLoad = [this](TFunction&lt;void(UWorld*)&gt; Callback)
+		{
+			PostLoadCallback = MoveTemp(Callback);
+			return FDelegateHandle(FDelegateHandle::GenerateNewHandle);
+		};
+		Hooks.RemovePostLoad = [this](FDelegateHandle)</span>
+		{
+			++PostLoadRemoveCount;
+			PostLoadCallback.Reset();
+		};
+<span style = "background-color:#dfd">		Hooks.AddTicker = [this](TFunction&lt;bool(float)&gt; Callback)
+		{
+			++TickerAddCount;
+			TickerCallback = MoveTemp(Callback);
+			ActiveTickerHandle = FTSTicker::GetCoreTicker().AddTicker(</span>
+				FTickerDelegate::CreateLambda([](float) { return false; }),
+				3600.0f);
+<span style = "background-color:#dfd">			return ActiveTickerHandle;
+		};
+		Hooks.RemoveTicker = [this](FTSTicker::FDelegateHandle Handle)
+		{
+			++TickerRemoveCount;
+			FTSTicker::RemoveTicker(Handle);
+			ActiveTickerHandle.Reset();
+			TickerCallback.Reset();
+		};
+		Hooks.ReportError = [this](FAutomationTestBase&amp;, const FString&amp; Message)
+		{
+			Errors.Add(Message);
+		};</span>
+		return Hooks;
+<span style = "background-color:#dfd">	}</span>
+
+	void FirePostLoad(UWorld* World)
+<span style = "background-color:#dfd">	{
+		TFunction&lt;void(UWorld*)&gt; Callback = PostLoadCallback;
+		if (Callback)</span>
+		{
+<span style = "background-color:#dfd">			Callback(World);</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+
+	void FireTicker()
+<span style = "background-color:#dfd">	{
+		TFunction&lt;bool(float)&gt; Callback = TickerCallback;
+		TickerCallback.Reset();
+		RemoveActiveTicker();
+		if (Callback)</span>
+		{
+<span style = "background-color:#dfd">			Callback(0.0f);</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+
+	void RemoveActiveTicker()
+<span style = "background-color:#dfd">	{
+		if (ActiveTickerHandle.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			FTSTicker::RemoveTicker(ActiveTickerHandle);
+			ActiveTickerHandle.Reset();</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+};
+}
+
+#if UE_VERSION_OLDER_THAN(5, 5, 0)
+BEGIN_DEFINE_SPEC(
+	FHorizonQuestMapOpenFixtureSpec,
+	"Plugin.HorizonQuest.MapOpenFixture",
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)
+#else
+<span style = "background-color:#dfd">BEGIN_DEFINE_SPEC(</span>
+	FHorizonQuestMapOpenFixtureSpec,
+	"Plugin.HorizonQuest.MapOpenFixture",
+<span style = "background-color:#dfd">	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</span>
+#endif
+<span style = "background-color:#dfd">END_DEFINE_SPEC(FHorizonQuestMapOpenFixtureSpec)</span>
+
+void FHorizonQuestMapOpenFixtureSpec::Define()
+<span style = "background-color:#dfd">{
+	Describe("Open lifecycle", [this]()
+	{
+		It("Defers completion when the requested map is already open", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; World(MakeFixtureWorld(RequestedMap));
+			FHorizonQuestMapOpenHarness Harness;
+			Harness.CurrentWorld = World.Get();
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);</span>
+
+<span style = "background-color:#dfd">			TestEqual("Map open calls", Harness.OpenCount, 0);
+			TestEqual("Completion before ticker", DoneCount, 0);
+			Harness.FireTicker();
+			TestEqual("Completion after ticker", DoneCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Handles delayed and synchronous map loads", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; ExistingWorld(MakeFixtureWorld(OtherMap));
+			TStrongObjectPtr&lt;UWorld&gt; LoadedWorld(MakeFixtureWorld(RequestedMap));
+			FHorizonQuestMapOpenHarness Harness;
+			Harness.CurrentWorld = ExistingWorld.Get();
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;
+			const FDoneDelegate Done = FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; });</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, Done, *this);
+			Harness.FirePostLoad(LoadedWorld.Get());
+			TestEqual("Delayed completion before ticker", DoneCount, 0);
+			Harness.FireTicker();
+			TestEqual("Delayed completion", DoneCount, 1);</span>
+
+<span style = "background-color:#dfd">			Harness.DuringOpen = [&amp;Harness, &amp;LoadedWorld]() { Harness.FirePostLoad(LoadedWorld.Get()); };
+			Fixture.Open(RequestedMap, Done, *this);
+			TestEqual("Synchronous load still defers", DoneCount, 1);
+			Harness.FireTicker();
+			TestEqual("Synchronous completion", DoneCount, 2);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Waits for the requested game world without a post-load event", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; OtherWorld(MakeFixtureWorld(OtherMap));
+			TStrongObjectPtr&lt;UWorld&gt; RequestedWorld(MakeFixtureWorld(RequestedMap));
+			OtherWorld-&gt;WorldType = EWorldType::PIE;
+			RequestedWorld-&gt;WorldType = EWorldType::Editor;
+			FHorizonQuestMapOpenHarness Harness;</span>
+			Harness.bCanOpenWithoutGameWorld = true;
+<span style = "background-color:#dfd">			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;
+			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);
+			TFunction&lt;bool(float)&gt; WorldReadyTicker = Harness.TickerCallback;</span>
+
+<span style = "background-color:#dfd">			TestTrue("No game world keeps waiting", WorldReadyTicker(0.0f));</span>
+			Harness.CurrentWorld = OtherWorld.Get();
+<span style = "background-color:#dfd">			TestTrue("An unrelated PIE world keeps waiting", WorldReadyTicker(0.0f));</span>
+			Harness.CurrentWorld = RequestedWorld.Get();
+<span style = "background-color:#dfd">			TestTrue("The requested editor world is not a game world", WorldReadyTicker(0.0f));
+			TestEqual("No premature completion", DoneCount, 0);
+			RequestedWorld-&gt;WorldType = EWorldType::PIE;
+			TestFalse("The requested PIE world completes the wait", WorldReadyTicker(0.0f));
+			TestEqual("Completion without post-load", DoneCount, 1);
+			TestFalse("The completed callback cannot run again", WorldReadyTicker(0.0f));
+			TestEqual("Exactly-once fallback completion", DoneCount, 1);
+			TestEqual("Fallback removes the post-load delegate", Harness.PostLoadRemoveCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Reports preflight failures and defers their completion", [this]()
+		{
+			FHorizonQuestMapOpenHarness Harness;
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;
+			const FDoneDelegate Done = FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; });</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(TEXT("not a package"), Done, *this);
+			TestEqual("Invalid package errors", Harness.Errors.Num(), 1);
+			TestEqual("Invalid package map opens", Harness.OpenCount, 0);
+			Harness.FireTicker();</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, Done, *this);
+			TestEqual("Missing world errors", Harness.Errors.Num(), 2);
+			TestEqual("Missing world map opens", Harness.OpenCount, 0);
+			TestEqual("Failure completion before ticker", DoneCount, 1);
+			Harness.FireTicker();
+			TestEqual("Failure completion after ticker", DoneCount, 2);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Allows the editor route without a pre-existing game world", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; LoadedWorld(MakeFixtureWorld(RequestedMap));
+			FHorizonQuestMapOpenHarness Harness;</span>
+			Harness.bCanOpenWithoutGameWorld = true;
+<span style = "background-color:#dfd">			Harness.DuringOpen = [&amp;Harness, &amp;LoadedWorld]() { Harness.FirePostLoad(LoadedWorld.Get()); };
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);
+			TestEqual("Editor map opens", Harness.OpenCount, 1);
+			TestEqual("Editor route errors", Harness.Errors.Num(), 0);
+			Harness.FireTicker();
+			TestEqual("Editor route completion", DoneCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Reports null, mismatched, and failed map-open results", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; ExistingWorld(MakeFixtureWorld(OtherMap));
+			FHorizonQuestMapOpenHarness Harness;
+			Harness.CurrentWorld = ExistingWorld.Get();
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;
+			const FDoneDelegate Done = FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; });</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, Done, *this);
+			Harness.FirePostLoad(nullptr);
+			TestEqual("Null world errors", Harness.Errors.Num(), 1);
+			Harness.FireTicker();</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, Done, *this);
+			Harness.FirePostLoad(ExistingWorld.Get());
+			TestEqual("Mismatched world errors", Harness.Errors.Num(), 2);
+			Harness.FireTicker();</span>
+
+			Harness.bOpenResult = false;
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, Done, *this);
+			TestEqual("Map-open errors", Harness.Errors.Num(), 3);
+			Harness.FireTicker();
+			TestEqual("Failure completion count", DoneCount, 3);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Executes Done once and tears down owned handles", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; ExistingWorld(MakeFixtureWorld(OtherMap));
+			TStrongObjectPtr&lt;UWorld&gt; LoadedWorld(MakeFixtureWorld(RequestedMap));
+			FHorizonQuestMapOpenHarness Harness;
+			Harness.CurrentWorld = ExistingWorld.Get();
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 DoneCount = 0;</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);
+			Harness.FirePostLoad(LoadedWorld.Get());
+			TFunction&lt;bool(float)&gt; SavedTicker = Harness.TickerCallback;
+			SavedTicker(0.0f);
+			SavedTicker(0.0f);
+			Harness.RemoveActiveTicker();
+			TestEqual("Exactly-once completion", DoneCount, 1);
+			TestEqual("Post-load removals", Harness.PostLoadRemoveCount, 1);</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);
+			Fixture.Cleanup();
+			TestEqual("Pending delegate removals", Harness.PostLoadRemoveCount, 2);</span>
+
+<span style = "background-color:#dfd">			Harness.DuringOpen = [&amp;Harness, &amp;LoadedWorld]() { Harness.FirePostLoad(LoadedWorld.Get()); };
+			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;DoneCount]() { ++DoneCount; }), *this);
+			Fixture.Cleanup();
+			TestEqual("Pending ticker removals", Harness.TickerRemoveCount, 3);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Invalidates callbacks from a repeated invocation", [this]()
+		{
+			TStrongObjectPtr&lt;UWorld&gt; ExistingWorld(MakeFixtureWorld(OtherMap));
+			TStrongObjectPtr&lt;UWorld&gt; LoadedWorld(MakeFixtureWorld(RequestedMap));
+			FHorizonQuestMapOpenHarness Harness;
+			Harness.CurrentWorld = ExistingWorld.Get();
+			FHorizonQuestMapOpenFixture Fixture(Harness.MakeHooks());
+			int32 FirstDoneCount = 0;
+			int32 SecondDoneCount = 0;</span>
+
+<span style = "background-color:#dfd">			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;FirstDoneCount]() { ++FirstDoneCount; }), *this);
+			TFunction&lt;void(UWorld*)&gt; StalePostLoad = Harness.PostLoadCallback;
+			TFunction&lt;bool(float)&gt; StaleWorldReadyTicker = Harness.TickerCallback;
+			Fixture.Open(RequestedMap, FDoneDelegate::CreateLambda([&amp;SecondDoneCount]() { ++SecondDoneCount; }), *this);
+			StalePostLoad(LoadedWorld.Get());
+			TestFalse("The replaced world-ready callback is cancelled", StaleWorldReadyTicker(0.0f));
+			TestEqual("Stale callbacks add no completion ticker", Harness.TickerAddCount, 2);
+			Harness.FirePostLoad(LoadedWorld.Get());
+			Harness.FireTicker();</span>
+
+<span style = "background-color:#dfd">			TestEqual("First invocation completion", FirstDoneCount, 0);
+			TestEqual("Second invocation completion", SecondDoneCount, 1);
+		});
+	});
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

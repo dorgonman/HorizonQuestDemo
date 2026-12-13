@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestDetailWidget.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "Widget/HorizonQuestDetailWidget.h"
+#include "HorizonQuestPrivate.h"
+
+
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestManagerComponent.h"
+#include "HorizonQuestRequirement.h"
+#include "HorizonQuestReward.h"
+#include "Widget/HorizonQuestTreeView.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestDetailWidget)
+
+void UHorizonQuestDetailWidget::NativeConstruct()
+<span style = "background-color:#dfd">{
+	Super::NativeConstruct();
+	RefreshQuestDetail(nullptr);
+}</span>
+
+void UHorizonQuestDetailWidget::SynchronizeProperties()
+<span style = "background-color:#dfd">{
+	Super::SynchronizeProperties();</span>
+
+#if WITH_EDITOR
+	if (IsDesignTime())
+	{
+		UHorizonQuestGraphNode* pQuestGraphNode = nullptr;
+		if (PreviewQuestGraph)
+		{
+			pQuestGraphNode = PreviewQuestGraph-&gt;GetQuestGraphNode(PreviewQuestInfo.QuestRowHandle.RowName);
+		}
+		RefreshQuestDetail(pQuestGraphNode);
+	}
+#endif
+
+
+}
+
+
+
+
+void UHorizonQuestDetailWidget::RefreshQuestDetail(UHorizonQuestGraphNode* InQuestGraphNode)
+<span style = "background-color:#dfd">{
+	if (InQuestGraphNode)</span>
+	{
+<span style = "background-color:#dfd">		if (WidgetSwitcher_QuestDetail)</span>
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestDetail-&gt;SetActiveWidget(PanelWidget_WithQuestData);</span>
+		}
+
+		do
+		{
+<span style = "background-color:#dfd">			auto pQuestTableRow = InQuestGraphNode-&gt;GetQuestTableRow();
+			if (!pQuestTableRow) break;
+			FHorizonQuestInfo QuestInfo;
+			QuestInfo.QuestRowHandle.DataTable = InQuestGraphNode-&gt;GetQuestGraph()-&gt;QuestDataTable;
+			QuestInfo.QuestRowHandle.RowName = InQuestGraphNode-&gt;QuestRowName;
+			AController* pQuestOwner = GetOwningPlayer();
+				if (TextBlock_QuestTitle)</span>
+			{
+<span style = "background-color:#dfd">				TextBlock_QuestTitle-&gt;SetText(pQuestTableRow-&gt;Title);
+				TextBlock_QuestTitle-&gt;SynchronizeProperties();</span>
+		
+			}
+<span style = "background-color:#dfd">			if (TextBlock_QuestDesc)</span>
+			{
+<span style = "background-color:#dfd">				TextBlock_QuestDesc-&gt;SetText(pQuestTableRow-&gt;Description);
+				TextBlock_QuestDesc-&gt;SynchronizeProperties();</span>
+			}
+
+		
+<span style = "background-color:#dfd">			if (pQuestTableRow-&gt;AcceptRequirements.Num() &gt; 0 &amp;&amp; TextBlock_QuestAcceptRequirement)</span>
+			{
+
+<span style = "background-color:#fdd">				if(PanelWidget_QuestAcceptRequirement)</span>
+				{ 
+<span style = "background-color:#fdd">					PanelWidget_QuestAcceptRequirement-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);</span>
+				}
+<span style = "background-color:#fdd">				FText displayText = UHorizonQuestLibrary::GetRequirementsDisplayText(</span>
+					pQuestOwner, QuestInfo, nullptr, pQuestTableRow-&gt;AcceptRequirements);
+<span style = "background-color:#fdd">				TextBlock_QuestAcceptRequirement-&gt;SetText(MoveTemp(displayText));
+				TextBlock_QuestAcceptRequirement-&gt;SynchronizeProperties();
+				if (displayText.IsEmpty())</span>
+				{
+<span style = "background-color:#fdd">					if (PanelWidget_QuestAcceptRequirement)</span>
+					{
+<span style = "background-color:#fdd">						PanelWidget_QuestAcceptRequirement-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+					}
+				}
+<span style = "background-color:#fdd">			}</span>
+			else
+			{
+<span style = "background-color:#dfd">				if (PanelWidget_QuestAcceptRequirement)</span>
+				{
+<span style = "background-color:#dfd">					PanelWidget_QuestAcceptRequirement-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+				}
+			}
+		
+<span style = "background-color:#dfd">			if (pQuestTableRow-&gt;CompleteRequirements.Num() &gt; 0 &amp;&amp; TextBlock_QuestCompleteRequirement)</span>
+			{
+<span style = "background-color:#dfd">				if (PanelWidget_QuestCompleteRequirement)</span>
+				{
+<span style = "background-color:#dfd">					PanelWidget_QuestCompleteRequirement-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);</span>
+				}
+
+<span style = "background-color:#dfd">				FText displayText = UHorizonQuestLibrary::GetRequirementsDisplayText(</span>
+					pQuestOwner, QuestInfo, nullptr, pQuestTableRow-&gt;CompleteRequirements);
+<span style = "background-color:#dfd">				TextBlock_QuestCompleteRequirement-&gt;SetText(MoveTemp(displayText));
+				TextBlock_QuestCompleteRequirement-&gt;SynchronizeProperties();
+				if (displayText.IsEmpty())</span>
+				{
+<span style = "background-color:#dfd">					if (PanelWidget_QuestCompleteRequirement)</span>
+					{
+<span style = "background-color:#dfd">						PanelWidget_QuestCompleteRequirement-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+					}
+				}
+				
+<span style = "background-color:#dfd">			}</span>
+			else
+			{
+<span style = "background-color:#dfd">				if (PanelWidget_QuestCompleteRequirement)</span>
+				{
+<span style = "background-color:#dfd">					PanelWidget_QuestCompleteRequirement-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+				}
+			}
+
+
+<span style = "background-color:#dfd">			if (pQuestTableRow-&gt;SuccessRewards.Num() &gt; 0 &amp;&amp; TextBlock_QuestSuccessReward)</span>
+			{
+<span style = "background-color:#dfd">				if (PanelWidget_QuestSuccessReward)</span>
+				{
+<span style = "background-color:#dfd">					PanelWidget_QuestSuccessReward-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);</span>
+				}
+<span style = "background-color:#dfd">				FText displayText = UHorizonQuestLibrary::GetRewardsDisplayText(</span>
+					pQuestOwner, QuestInfo, nullptr, pQuestTableRow-&gt;SuccessRewards);
+<span style = "background-color:#dfd">				TextBlock_QuestSuccessReward-&gt;SetText(MoveTemp(displayText));
+				TextBlock_QuestSuccessReward-&gt;SynchronizeProperties();
+				if(displayText.IsEmpty())</span>
+				{
+<span style = "background-color:#dfd">					if (PanelWidget_QuestSuccessReward)</span>
+					{
+<span style = "background-color:#dfd">						PanelWidget_QuestSuccessReward-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+					}
+				}
+				
+<span style = "background-color:#dfd">			}</span>
+			else
+			{
+<span style = "background-color:#fdd">				if (PanelWidget_QuestSuccessReward)</span>
+				{
+<span style = "background-color:#fdd">					PanelWidget_QuestSuccessReward-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+				}
+			}
+
+<span style = "background-color:#dfd">			if (pQuestTableRow-&gt;FailRewards.Num() &gt; 0 &amp;&amp; TextBlock_QuestFailReward)</span>
+			{
+<span style = "background-color:#fdd">				if (PanelWidget_QuestFailReward)</span>
+				{
+<span style = "background-color:#fdd">					PanelWidget_QuestFailReward-&gt;SetVisibility(ESlateVisibility::SelfHitTestInvisible);</span>
+				}
+		
+<span style = "background-color:#fdd">				FText displayText = UHorizonQuestLibrary::GetRewardsDisplayText(</span>
+					pQuestOwner, QuestInfo, nullptr, pQuestTableRow-&gt;FailRewards);
+<span style = "background-color:#fdd">				TextBlock_QuestFailReward-&gt;SetText(MoveTemp(displayText));
+				TextBlock_QuestFailReward-&gt;SynchronizeProperties();</span>
+				
+<span style = "background-color:#fdd">				if (displayText.IsEmpty())</span>
+				{
+<span style = "background-color:#fdd">					if (PanelWidget_QuestFailReward)</span>
+					{
+<span style = "background-color:#fdd">						PanelWidget_QuestFailReward-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+					}
+				}
+				
+<span style = "background-color:#fdd">			}</span>
+			else
+			{
+<span style = "background-color:#dfd">				if (PanelWidget_QuestFailReward)</span>
+				{
+<span style = "background-color:#dfd">					PanelWidget_QuestFailReward-&gt;SetVisibility(ESlateVisibility::Collapsed);</span>
+				}
+			}
+		} while (false);
+
+<span style = "background-color:#dfd">	}</span>
+	else
+	{
+<span style = "background-color:#dfd">		if (WidgetSwitcher_QuestDetail)</span>
+		{
+<span style = "background-color:#dfd">			WidgetSwitcher_QuestDetail-&gt;SetActiveWidget(PanelWidget_NoQuestData);</span>
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+FString UHorizonQuestDetailWidget::GetRequirementText(UHorizonQuestGraphNode* InQuestGraphNode, const TMap&lt;TSubclassOf&lt;class UHorizonQuestRequirement&gt;, FHorizonQuestRequirementTableData&gt;&amp; InRequirements)
+<span style = "background-color:#fdd">{
+	FString result;
+	AController* pQuestOwner = GetOwningPlayer();</span>
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; questInterface;
+<span style = "background-color:#fdd">	if (pQuestOwner)</span>
+	{
+<span style = "background-color:#fdd">		questInterface = pQuestOwner-&gt;GetPawn();</span>
+	}
+<span style = "background-color:#fdd">	FHorizonQuestInfo QuestInfo;
+	QuestInfo.QuestRowHandle.DataTable = InQuestGraphNode-&gt;GetQuestGraph()-&gt;QuestDataTable;
+	QuestInfo.QuestRowHandle.RowName = InQuestGraphNode-&gt;QuestRowName;
+	for (auto&amp; it : InRequirements)</span>
+	{
+<span style = "background-color:#fdd">		auto key = it.Key;
+		if (key)</span>
+		{
+<span style = "background-color:#fdd">			auto pCDO = key.GetDefaultObject();
+			auto displayText = pCDO-&gt;GetDisplayText(pQuestOwner, QuestInfo, questInterface, it.Value).ToString();
+			if (displayText.IsEmpty())</span>
+			{
+<span style = "background-color:#fdd">				displayText = pCDO-&gt;Title.ToString();</span>
+			}
+<span style = "background-color:#fdd">			result = FString::Printf(TEXT("%s\n%s"), *result, *displayText);
+		}</span>
+	}
+
+<span style = "background-color:#fdd">	return result;
+}</span>
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestListIItemWidget.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "Widget/HorizonQuestListIItemWidget.h"
+#include "HorizonQuestPrivate.h"
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestManagerComponent.h"
+#include "Widget/HorizonQuestDetailWidget.h"
+#include "Widget/HorizonQuestMenuWidget.h"
+#include "Widget/HorizonQuestTreeView.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestListIItemWidget)
+
+void UHorizonQuestListIItemWidget::SynchronizeProperties()
+<span style = "background-color:#dfd">{
+	Super::SynchronizeProperties();
+	if (GetListItem())</span>
+	{
+<span style = "background-color:#fdd">		NativeOnListItemObjectSet(GetListItem());</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestListIItemWidget::NativeOnAddedToFocusPath(const FFocusEvent&amp; InFocusEvent)
+<span style = "background-color:#fdd">{
+	auto pOuterWidget = GetOuter()-&gt;GetOuter();
+	auto pMainWidget = Cast&lt;UHorizonQuestMenuWidget&gt;(pOuterWidget);</span>
+	if (pMainWidget)
+	{
+<span style = "background-color:#fdd">		auto pItemObject = Cast&lt;UHorizonQuestListIItemObject&gt;(GetListItem());
+		if (pMainWidget-&gt;WBP_QuestDetail)</span>
+		{
+<span style = "background-color:#fdd">			pMainWidget-&gt;WBP_QuestDetail-&gt;RefreshQuestDetail(pItemObject-&gt;QuestGraphNode);</span>
+		}
+	}
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestListIItemWidget::NativeOnListItemObjectSet(UObject* ListItemObject)
+<span style = "background-color:#dfd">{
+	IUserObjectListEntry::NativeOnListItemObjectSet(ListItemObject);</span>
+
+<span style = "background-color:#dfd">	auto pItemObject = Cast&lt;UHorizonQuestListIItemObject&gt;(ListItemObject);</span>
+
+	UHorizonQuestGraphNode* pQuestGraphNode = nullptr;
+	EHorizonQuestState questState = EHorizonQuestState::InValidated;
+	EHorizonQuestGraphNodeType questGraphNodeType = EHorizonQuestGraphNodeType::Quest;
+#if WITH_EDITORONLY_DATA
+	if (IsDesignTime() &amp;&amp; !pItemObject)
+	{
+		if (PreviewQuestGraph)
+		{
+			pQuestGraphNode = PreviewQuestGraph-&gt;GetQuestGraphNode(PreviewQuestInfo.QuestRowHandle.RowName);
+		}	
+	}
+	else
+#endif
+	{
+		if (pItemObject)
+		{
+			questState = pItemObject-&gt;QuestData.QuestState;
+<span style = "background-color:#dfd">			pQuestGraphNode = pItemObject-&gt;QuestGraphNode;</span>
+			questGraphNodeType = pItemObject-&gt;QuestGraphNodeType;
+			
+		}
+	}
+
+
+<span style = "background-color:#dfd">	if (pQuestGraphNode)</span>
+	{
+		UTextBlock* pTextBlock = nullptr;
+<span style = "background-color:#dfd">		if (WidgetSwitcher_QuestGraphNodeType)</span>
+		{
+<span style = "background-color:#dfd">			switch (questGraphNodeType)</span>
+			{
+				case EHorizonQuestGraphNodeType::Quest:
+				{
+					pTextBlock = TextBlock_QuestTitle;
+<span style = "background-color:#dfd">					WidgetSwitcher_QuestGraphNodeType-&gt;SetActiveWidget(PanelWidget_Quest);
+					pTextBlock-&gt;SetText(pQuestGraphNode-&gt;GetQuestTitle());</span>
+				}
+				break;
+				case EHorizonQuestGraphNodeType::QuestStep:
+				{
+					pTextBlock = TextBlock_QuestStepTitle;
+<span style = "background-color:#dfd">					WidgetSwitcher_QuestGraphNodeType-&gt;SetActiveWidget(PanelWidget_QuestStep);
+					FHorizonQuestInfo QuestInfo;
+					QuestInfo.QuestRowHandle.DataTable = pQuestGraphNode-&gt;GetQuestGraph()-&gt;QuestDataTable;
+					QuestInfo.QuestRowHandle.RowName = pQuestGraphNode-&gt;QuestRowName;
+					AController* pQuestOwner = GetOwningPlayer();
+					FText displayText = UHorizonQuestLibrary::GetRequirementsDisplayText(</span>
+						pQuestOwner, QuestInfo, nullptr, pQuestGraphNode-&gt;GetQuestTableRow()-&gt;CompleteRequirements);
+<span style = "background-color:#dfd">					if(displayText.IsEmpty())</span>
+					{
+<span style = "background-color:#dfd">						displayText = pQuestGraphNode-&gt;GetQuestDescription();</span>
+					}
+<span style = "background-color:#dfd">					pTextBlock-&gt;SetText(MoveTemp(displayText));
+				}</span>
+				break;
+			}
+		
+			if (pTextBlock)
+			{
+<span style = "background-color:#dfd">				auto pTreeView = Cast&lt;UHorizonQuestTreeView&gt;(UUserListEntryLibrary::GetOwningListView(this));</span>
+				if (pTreeView)
+				{
+<span style = "background-color:#dfd">					switch (questState)</span>
+					{
+					case EHorizonQuestState::InProgress:
+<span style = "background-color:#dfd">						pTextBlock-&gt;SetColorAndOpacity(pTreeView-&gt;QuestInProgressColor);
+						break;</span>
+					case EHorizonQuestState::Success:
+<span style = "background-color:#fdd">						pTextBlock-&gt;SetColorAndOpacity(pTreeView-&gt;QuestSuccessColor);
+						break;</span>
+					case EHorizonQuestState::Failed:
+<span style = "background-color:#fdd">						pTextBlock-&gt;SetColorAndOpacity(pTreeView-&gt;QuestFailedColor);
+						break;</span>
+					case EHorizonQuestState::Init:
+<span style = "background-color:#fdd">						pTextBlock-&gt;SetColorAndOpacity(pTreeView-&gt;QuestInitColor);</span>
+						break;
+					case EHorizonQuestState::InValidated:
+					default:
+<span style = "background-color:#fdd">						pTextBlock-&gt;SetColorAndOpacity(pTreeView-&gt;QuestUnknownColor);</span>
+						break;
+
+					}
+				}
+
+				
+	
+<span style = "background-color:#dfd">				pTextBlock-&gt;SynchronizeProperties();</span>
+			}
+		}
+	}
+
+<span style = "background-color:#dfd">}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

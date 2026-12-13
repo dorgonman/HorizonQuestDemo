@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>NeutralQuestDiagnosticPanel.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "NeutralQuestDiagnosticPanel.h"
+
+#include "NeutralQuestTeachingSession.h"
+#include "HorizonQuestCharacter.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestRequirement.h"
+#include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
+#include "InputCoreTypes.h"
+#include "Layout/WidgetPath.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SCompoundWidget.h"
+#include "Widgets/SWindow.h"
+#include "Widgets/Text/STextBlock.h"
+
+<span style = "background-color:#dfd">DEFINE_LOG_CATEGORY_STATIC(LogNeutralQuestDiagnosticPanel, Log, All);</span>
+
+namespace
+{
+FString Bounded(const FString&amp; Value, int32 Limit = 256)
+<span style = "background-color:#fdd">{
+    return Value.Len() &lt;= Limit ? Value : Value.Left(Limit) + TEXT("...");
+}</span>
+
+template &lt;typename T&gt;
+FString EnumName(T Value)
+{
+    return StaticEnum&lt;T&gt;()-&gt;GetNameStringByValue(static_cast&lt;int64&gt;(Value));
+}
+
+FString DiagnosticText(const FHorizonQuestEligibilityDiagnostic&amp; Diagnostic)
+<span style = "background-color:#fdd">{
+    FString Text = FString::Printf(TEXT("phase=%s | category=%s | reason=%s (stable ID=%d)\n")</span>
+        TEXT("passed=%d | details_supported=%d\n"),
+        *EnumName(Diagnostic.Phase), *EnumName(Diagnostic.Category), *EnumName(Diagnostic.Reason),
+        static_cast&lt;int32&gt;(Diagnostic.Reason), Diagnostic.Passed, Diagnostic.DetailsSupported);
+<span style = "background-color:#fdd">    if (!Diagnostic.BlockingQuestInfo.QuestRowHandle.RowName.IsNone())</span>
+    {
+<span style = "background-color:#fdd">        Text += TEXT("blocking_quest=") + Bounded(Diagnostic.BlockingQuestInfo.QuestRowHandle.RowName.ToString()) +</span>
+            TEXT("\n");
+    }
+<span style = "background-color:#fdd">    if (Diagnostic.HasCountContext)</span>
+    {
+<span style = "background-color:#fdd">        Text += FString::Printf(TEXT("count: actual=%d | expected=%d\n"),</span>
+            Diagnostic.ActualCount, Diagnostic.ExpectedCount);
+    }
+<span style = "background-color:#fdd">    if (Diagnostic.Reason == EHorizonQuestEligibilityReason::ContextMismatch)</span>
+    {
+<span style = "background-color:#fdd">        Text += TEXT("actual_context=") + Bounded(Diagnostic.ActualContext.ToString()) + TEXT("\n");
+        const int32 Count = FMath::Min(Diagnostic.ExpectedContexts.Num(), 8);
+        for (int32 Index = 0; Index &lt; Count; ++Index)</span>
+        {
+<span style = "background-color:#fdd">            Text += TEXT("expected_context=") + Bounded(Diagnostic.ExpectedContexts[Index].ToString()) + TEXT("\n");</span>
+        }
+<span style = "background-color:#fdd">        if (Count &lt; Diagnostic.ExpectedContexts.Num()) Text += TEXT("Additional expected contexts omitted.\n");</span>
+    }
+<span style = "background-color:#fdd">    if (Diagnostic.FailingRequirement)</span>
+    {
+<span style = "background-color:#fdd">        Text += TEXT("failing_requirement=") + Bounded(Diagnostic.FailingRequirement-&gt;GetPathName()) + TEXT("\n");
+        Text += TEXT("requirement_quest=") +</span>
+            Bounded(Diagnostic.FailingRequirementQuestInfo.QuestRowHandle.RowName.ToString()) + TEXT("\n");
+<span style = "background-color:#fdd">        Text += FString::Printf(TEXT("payload: amount=%g | item_row=%s | item_table=%s\n"),</span>
+            Diagnostic.RequirementData.Amount, *Bounded(Diagnostic.RequirementData.ItemId.RowName.ToString()),
+            *Bounded(GetPathNameSafe(Diagnostic.RequirementData.ItemId.DataTable)));
+<span style = "background-color:#fdd">        Text += TEXT("Payload semantics are Requirement-owned. Use Details for presentation only.\n");</span>
+    }
+    return Text;
+<span style = "background-color:#fdd">}</span>
+
+uint64 NextGeneration()
+{
+    static uint64 Value = 0;
+    return ++Value;
+}
+
+class SNeutralQuestDiagnosticPanel : public SCompoundWidget
+{
+public:
+<span style = "background-color:#fdd">    SLATE_BEGIN_ARGS(SNeutralQuestDiagnosticPanel) {}</span>
+        SLATE_ARGUMENT(TWeakObjectPtr&lt;UWorld&gt;, World)
+    SLATE_END_ARGS()
+
+    void Construct(const FArguments&amp; Args)
+<span style = "background-color:#fdd">    {
+        World = Args._World;
+        Generation = NextGeneration();
+        SelectedRow = FNeutralQuestHostModel::StepId;
+        ChildSlot</span>
+        [
+            SNew(SBorder).Padding(14)
+            [
+                SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+                [SNew(STextBlock).Text(FText::FromString(TEXT("Explain Why: read-only quest diagnostics")))]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+                [SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(
+                    TEXT("Select a quest or explicitly Refresh to query both phases. ")
+                    TEXT("Switching phase renders cached data. Custom Requirement/query/presentation hooks can have ")
+                    TEXT("authored side effects; diagnostics cannot ")
+                    TEXT("enforce hook purity. The inspector never dispatches quest progression APIs.")))]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [QuestButton(TEXT("QuestParent"), TEXT("Parent"), FNeutralQuestHostModel::ParentId)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [QuestButton(TEXT("QuestStep"), TEXT("Step"), FNeutralQuestHostModel::StepId)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [QuestButton(TEXT("QuestPrerequisite"), TEXT("Prerequisite"),
+                        FNeutralQuestHostModel::PrerequisiteId)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [QuestButton(TEXT("QuestOptional"), TEXT("Optional"),
+                        FNeutralQuestHostModel::OptionalId)]
+                ]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [Button(TEXT("PhaseAccept"), TEXT("Inspect Accept"), [this]()
+                    {
+                        Snapshot.SelectedPhase = EHorizonQuestEligibilityPhase::Accept;
+                        Snapshot.RequirementDisplayText.Empty();
+                        Render();
+                    })]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [Button(TEXT("PhaseComplete"), TEXT("Inspect Complete"), [this]()
+                    {
+                        Snapshot.SelectedPhase = EHorizonQuestEligibilityPhase::Complete;
+                        Snapshot.RequirementDisplayText.Empty();
+                        Render();
+                    })]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [Button(TEXT("Refresh"), TEXT("Refresh both phases"), [this]() { Refresh(); })]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [Button(TEXT("Details"), TEXT("Requirement details"), [this]() { ShowDetails(); })]
+                ]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().AutoWidth().Padding(2)
+                    [SNew(STextBlock).Text(FText::FromString(TEXT("Query context (never a progression action):")))]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ContextButton(TEXT("ContextNeutral"), TEXT("Neutral"), ENeutralQuestDiagnosticContext::Neutral)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ContextButton(TEXT("ContextWrong"), TEXT("Wrong package"),
+                        ENeutralQuestDiagnosticContext::Wrong)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ContextButton(TEXT("ContextNone"), TEXT("No context"), ENeutralQuestDiagnosticContext::None)]
+                ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 6)
+                [SAssignNew(SummaryText, STextBlock).AutoWrapText(true)]
+                + SVerticalBox::Slot().FillHeight(1).Padding(0, 0, 0, 6)
+                [
+                    SNew(SScrollBox)
+                    + SScrollBox::Slot()
+                    [SAssignNew(MetadataText, STextBlock).AutoWrapText(true)]
+                ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 6)
+                [SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(
+                    TEXT("Neutral sample actions below MUTATE the example through TeachingSession.Perform ")
+                    TEXT("using its real neutral context, then explicitly refresh. ")
+                    TEXT("These are not force/debug operations.")))]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ExampleButton(TEXT("ExampleRequirement"), TEXT("Reset Requirement example"),
+                        ENeutralQuestTeachingAction::ResetHandIn)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ExampleButton(TEXT("ExampleDependency"), TEXT("Reset dependency example"),
+                        ENeutralQuestTeachingAction::ResetDependencyOptional)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ExampleButton(TEXT("ExampleContext"), TEXT("Reset context example"),
+                        ENeutralQuestTeachingAction::ResetContextInspection)]
+                ]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionAccept"), TEXT("Accept parent"), ENeutralQuestTeachingAction::Accept)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionAcceptStep"), TEXT("Accept dependent step"),
+                        ENeutralQuestTeachingAction::AcceptStep)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionPrerequisite"), TEXT("Complete prerequisite"),
+                        ENeutralQuestTeachingAction::CompletePrerequisite)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionOptional"), TEXT("Complete optional"),
+                        ENeutralQuestTeachingAction::CompleteOptional)]
+                ]
+                + SVerticalBox::Slot().AutoHeight()
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionCollect"), TEXT("Collect one"), ENeutralQuestTeachingAction::Collect)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [ActionButton(TEXT("ActionHandIn"), TEXT("Explicit hand-in"), ENeutralQuestTeachingAction::Submit)]
+                    + SHorizontalBox::Slot().FillWidth(1).Padding(2)
+                    [Button(TEXT("Close"), TEXT("Close inspector (Esc)"), [this]()
+                    {
+                        FNeutralQuestDiagnosticPanel::CloseWorld(World.Get());
+                    })]
+                ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 6)
+                [SAssignNew(ActionText, STextBlock).AutoWrapText(true)]
+            ]
+        ];
+<span style = "background-color:#fdd">        Refresh();
+    }</span>
+
+    virtual FReply OnKeyDown(const FGeometry&amp; Geometry, const FKeyEvent&amp; Event) override
+<span style = "background-color:#fdd">    {
+        if (bOpen &amp;&amp; Event.GetKey() == EKeys::Escape)</span>
+        {
+<span style = "background-color:#fdd">            FNeutralQuestDiagnosticPanel::CloseWorld(World.Get());
+            return FReply::Handled();</span>
+        }
+<span style = "background-color:#fdd">        return SCompoundWidget::OnKeyDown(Geometry, Event);
+    }</span>
+
+    void Deactivate()
+<span style = "background-color:#fdd">    {
+        bOpen = false;
+        for (const TPair&lt;FName, TSharedPtr&lt;SWidget&gt;&gt;&amp; Control : Controls)</span>
+        {
+<span style = "background-color:#fdd">            if (Control.Value) Control.Value-&gt;SetEnabled(false);</span>
+        }
+<span style = "background-color:#fdd">        if (AHorizonQuestCharacter* Actor = WrongContext.Get())</span>
+        {
+<span style = "background-color:#fdd">            if (Actor-&gt;GetWorld() == World.Get()) Actor-&gt;Destroy();</span>
+        }
+<span style = "background-color:#fdd">        WrongContext.Reset();
+        CachedManager.Reset();
+        CachedContext.Reset();
+        Snapshot = FNeutralQuestDiagnosticSnapshot();
+    }</span>
+
+    TSharedPtr&lt;SWidget&gt; GetControl(FName Name) const
+    {
+        const TSharedPtr&lt;SWidget&gt;* Found = Controls.Find(Name);
+        return Found ? *Found : nullptr;
+    }
+
+    const FNeutralQuestDiagnosticSnapshot&amp; GetSnapshot() const { return Snapshot; }
+    uint64 GetGeneration() const { return Generation; }
+    uint32 GetRefreshCount() const { return RefreshCount; }
+    FString GetStatus() const
+    {
+        return SummaryText-&gt;GetText().ToString() + TEXT("\n") + MetadataText-&gt;GetText().ToString();
+    }
+
+private:
+    TSharedRef&lt;SWidget&gt; Button(FName Name, const TCHAR* Label, TFunction&lt;void()&gt; Operation)
+<span style = "background-color:#fdd">    {
+        const TWeakPtr&lt;SNeutralQuestDiagnosticPanel&gt; WeakThis = SharedThis(this);
+        TSharedRef&lt;SButton&gt; Control = SNew(SButton).HAlign(HAlign_Center)</span>
+            .OnClicked_Lambda([WeakThis, Operation = MoveTemp(Operation)]()
+<span style = "background-color:#fdd">            {
+                const TSharedPtr&lt;SNeutralQuestDiagnosticPanel&gt; Panel = WeakThis.Pin();
+                if (Panel &amp;&amp; Panel-&gt;bOpen) Operation();
+                return FReply::Handled();
+            })</span>
+            [SNew(STextBlock).Text(FText::FromString(Label))];
+<span style = "background-color:#fdd">        Controls.Add(Name, Control);
+        return Control;
+    }</span>
+
+    TSharedRef&lt;SWidget&gt; QuestButton(FName Name, const TCHAR* Label, FName Row)
+    {
+        return Button(Name, Label, [this, Row]() { SelectedRow = Row; Refresh(); });
+    }
+
+    TSharedRef&lt;SWidget&gt; ContextButton(FName Name, const TCHAR* Label, ENeutralQuestDiagnosticContext Mode)
+    {
+        return Button(Name, Label, [this, Mode]() { Snapshot.ContextMode = Mode; Refresh(); });
+    }
+
+    TSharedRef&lt;SWidget&gt; ActionButton(FName Name, const TCHAR* Label, ENeutralQuestTeachingAction Action)
+<span style = "background-color:#fdd">    {
+        return Button(Name, Label, [this, Action, Name]() { Execute(Action, Name.ToString()); });
+    }</span>
+
+    TSharedRef&lt;SWidget&gt; ExampleButton(FName Name, const TCHAR* Label, ENeutralQuestTeachingAction Action)
+<span style = "background-color:#fdd">    {
+        return Button(Name, Label, [this, Action, Name]()</span>
+        {
+            SelectedRow = FNeutralQuestHostModel::StepId;
+            Snapshot.ContextMode = ENeutralQuestDiagnosticContext::Neutral;
+            Execute(Action, Name.ToString());
+        });
+<span style = "background-color:#fdd">    }</span>
+
+    void Execute(ENeutralQuestTeachingAction Action, const FString&amp; Label)
+<span style = "background-color:#fdd">    {
+        FNeutralQuestTeachingSession* Session = FNeutralQuestTeachingSession::Find(World.Get());
+        if (!Session) return;
+        const bool bAccepted = Session-&gt;Perform(Action);
+        ActionText-&gt;SetText(FText::FromString(Label + (bAccepted ? TEXT(": accepted") : TEXT(": rejected"))));
+        Refresh();
+    }</span>
+
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; QueryContext(const FNeutralQuestHostModel&amp; Model)
+<span style = "background-color:#fdd">    {
+        if (Snapshot.ContextMode == ENeutralQuestDiagnosticContext::Neutral) return Model.Context-&gt;AsQuestContext();
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; Context;
+        if (Snapshot.ContextMode == ENeutralQuestDiagnosticContext::Wrong)</span>
+        {
+<span style = "background-color:#fdd">            UWorld* CurrentWorld = World.Get();
+            if (!WrongContext.IsValid() &amp;&amp; CurrentWorld)</span>
+            {
+<span style = "background-color:#fdd">                FActorSpawnParameters Parameters;
+                Parameters.ObjectFlags |= RF_Transient;
+                Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+                AHorizonQuestCharacter* Actor = CurrentWorld-&gt;SpawnActor&lt;AHorizonQuestCharacter&gt;(</span>
+                    AHorizonQuestCharacter::StaticClass(), FTransform(FVector(1000000, 1000000, 1000000)),
+                    Parameters);
+                if (Actor)
+                {
+<span style = "background-color:#fdd">                    Actor-&gt;SetActorHiddenInGame(true);
+                    Actor-&gt;SetActorEnableCollision(false);
+                    Actor-&gt;SetActorTickEnabled(false);
+                    WrongContext = Actor;</span>
+                }
+<span style = "background-color:#fdd">            }
+            Context.SetObject(WrongContext.Get());
+            Context.SetInterface(Cast&lt;IHorizonQuestContextInterface&gt;(WrongContext.Get()));</span>
+        }
+<span style = "background-color:#fdd">        return Context;
+    }</span>
+
+    void Refresh()
+<span style = "background-color:#fdd">    {
+        if (!bOpen) return;
+        const FNeutralQuestTeachingSession* Session = FNeutralQuestTeachingSession::Find(World.Get());
+        const FNeutralQuestHostModel* Model = Session ? Session-&gt;GetModel() : nullptr;
+        if (!Model)</span>
+        {
+<span style = "background-color:#fdd">            Snapshot = FNeutralQuestDiagnosticSnapshot();
+            SummaryText-&gt;SetText(FText::FromString(</span>
+                TEXT("Teaching world/session unavailable; reopen in a loaded map.")));
+<span style = "background-color:#fdd">            MetadataText-&gt;SetText(FText::GetEmpty());
+            CachedManager.Reset();
+            CachedContext.Reset();</span>
+            return;
+        }
+        // Enumerate the existing content identities, not a second eligibility evaluator.
+<span style = "background-color:#fdd">        const bool bHasPrerequisite = !Model-&gt;PrerequisiteInfo.QuestRowHandle.IsNull();
+        const bool bHasOptional = !Model-&gt;OptionalInfo.QuestRowHandle.IsNull();
+        Controls[TEXT("QuestPrerequisite")]-&gt;SetEnabled(bHasPrerequisite);
+        Controls[TEXT("QuestOptional")]-&gt;SetEnabled(bHasOptional);
+        if ((!bHasPrerequisite &amp;&amp; SelectedRow == FNeutralQuestHostModel::PrerequisiteId) ||</span>
+            (!bHasOptional &amp;&amp; SelectedRow == FNeutralQuestHostModel::OptionalId))
+        {
+<span style = "background-color:#fdd">            SelectedRow = FNeutralQuestHostModel::StepId;</span>
+        }
+<span style = "background-color:#fdd">        Snapshot.SelectedQuest = FHorizonQuestInfo(SelectedRow);</span>
+        Snapshot.SelectedQuest.QuestRowHandle.DataTable = Model-&gt;Table.Get();
+<span style = "background-color:#fdd">        const TScriptInterface&lt;IHorizonQuestContextInterface&gt; Context = QueryContext(*Model);
+        Snapshot.QuestState = Model-&gt;Manager-&gt;GetQuestState(Snapshot.SelectedQuest);
+        Snapshot.Accept = UHorizonQuestLibrary::DiagnoseQuestAcceptance(</span>
+            Model-&gt;Manager.Get(), Snapshot.SelectedQuest, Context);
+<span style = "background-color:#fdd">        Snapshot.Complete = UHorizonQuestLibrary::DiagnoseQuestCompletion(</span>
+            Model-&gt;Manager.Get(), Snapshot.SelectedQuest, Context);
+<span style = "background-color:#fdd">        Snapshot.RequirementDisplayText.Empty();
+        CachedManager = Model-&gt;Manager.Get();
+        CachedContext = Context.GetObject();
+        AcceptMetadata = DiagnosticText(Snapshot.Accept);
+        CompleteMetadata = DiagnosticText(Snapshot.Complete);
+        ScenarioLabel = Session-&gt;GetScenarioLabel();
+        ++RefreshCount;
+        Render();
+    }</span>
+
+    void Render()
+<span style = "background-color:#fdd">    {
+        const TCHAR* ContextName = Snapshot.ContextMode == ENeutralQuestDiagnosticContext::Neutral ? TEXT("Neutral") :</span>
+            Snapshot.ContextMode == ENeutralQuestDiagnosticContext::Wrong ? TEXT("Wrong") : TEXT("None");
+<span style = "background-color:#fdd">        SummaryText-&gt;SetText(FText::FromString(FString::Printf(</span>
+            TEXT("quest=%s | state=%s | scenario=%s | query_context=%s | refresh=%u\n")
+            TEXT("Accept: passed=%d reason=%s | Complete: passed=%d reason=%s"),
+            *Bounded(Snapshot.SelectedQuest.QuestRowHandle.RowName.ToString()), *EnumName(Snapshot.QuestState),
+            *ScenarioLabel, ContextName, RefreshCount, Snapshot.Accept.Passed, *EnumName(Snapshot.Accept.Reason),
+            Snapshot.Complete.Passed, *EnumName(Snapshot.Complete.Reason))));
+<span style = "background-color:#fdd">        FString Text = Snapshot.SelectedPhase == EHorizonQuestEligibilityPhase::Accept ?</span>
+            AcceptMetadata : CompleteMetadata;
+<span style = "background-color:#fdd">        if (!Snapshot.RequirementDisplayText.IsEmpty())</span>
+        {
+<span style = "background-color:#fdd">            Text += TEXT("\nPresentation only (not the stable reason ID):\n") + Snapshot.RequirementDisplayText;</span>
+        }
+<span style = "background-color:#fdd">        MetadataText-&gt;SetText(FText::FromString(Text));
+    }</span>
+
+    void ShowDetails()
+<span style = "background-color:#fdd">    {
+        const FNeutralQuestTeachingSession* Session = FNeutralQuestTeachingSession::Find(World.Get());
+        const FNeutralQuestHostModel* Model = Session ? Session-&gt;GetModel() : nullptr;</span>
+        // A reset replaces the session model: never pass an old table/context into a presentation hook.
+<span style = "background-color:#fdd">        if (!Model || !CachedManager.IsValid() || CachedManager.Get() != Model-&gt;Manager.Get())</span>
+        {
+<span style = "background-color:#fdd">            Snapshot.RequirementDisplayText = TEXT("Snapshot no longer matches the session. Explicitly Refresh first.");
+            Render();</span>
+            return;
+        }
+        const FHorizonQuestEligibilityDiagnostic&amp; Diagnostic =
+            Snapshot.SelectedPhase == EHorizonQuestEligibilityPhase::Accept ? Snapshot.Accept : Snapshot.Complete;
+<span style = "background-color:#fdd">        if (!Diagnostic.FailingRequirement)</span>
+        {
+<span style = "background-color:#fdd">            Snapshot.RequirementDisplayText = TEXT("No failing Requirement in the selected cached phase.");
+            Render();</span>
+            return;
+        }
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; Context;
+<span style = "background-color:#fdd">        Context.SetObject(CachedContext.Get());
+        Context.SetInterface(Cast&lt;IHorizonQuestContextInterface&gt;(CachedContext.Get()));
+        UHorizonQuestRequirement* Requirement =</span>
+            Diagnostic.FailingRequirement-&gt;GetDefaultObject&lt;UHorizonQuestRequirement&gt;();
+<span style = "background-color:#fdd">        const FText Presentation = Requirement-&gt;GetDisplayText(Model-&gt;Manager-&gt;GetOwner(),</span>
+            Diagnostic.FailingRequirementQuestInfo, Context, Diagnostic.RequirementData);
+<span style = "background-color:#fdd">        Snapshot.RequirementDisplayText = Presentation.IsEmpty() ?</span>
+            TEXT("The failing Requirement returned no presentation text; its type and stable reason remain above.") :
+            Bounded(Presentation.ToString(), 1024);
+<span style = "background-color:#fdd">        Render();
+    }</span>
+
+    TWeakObjectPtr&lt;UWorld&gt; World;
+    TWeakObjectPtr&lt;AHorizonQuestCharacter&gt; WrongContext;
+    TWeakObjectPtr&lt;UHorizonQuestManagerComponent&gt; CachedManager;
+    TWeakObjectPtr&lt;UObject&gt; CachedContext;
+    TMap&lt;FName, TSharedPtr&lt;SWidget&gt;&gt; Controls;
+    TSharedPtr&lt;STextBlock&gt; SummaryText;
+    TSharedPtr&lt;STextBlock&gt; MetadataText;
+    TSharedPtr&lt;STextBlock&gt; ActionText;
+    FNeutralQuestDiagnosticSnapshot Snapshot;
+    FName SelectedRow;
+    FString AcceptMetadata;
+    FString CompleteMetadata;
+    FString ScenarioLabel;
+    uint64 Generation = 0;
+    uint32 RefreshCount = 0;
+    bool bOpen = true;
+};
+
+struct FDiagnosticPanelEntry
+{
+    TSharedPtr&lt;SWindow&gt; Window;
+    TSharedPtr&lt;SNeutralQuestDiagnosticPanel&gt; Content;
+    TWeakPtr&lt;SWidget&gt; PreviousFocus;
+};
+
+TMap&lt;TWeakObjectPtr&lt;UWorld&gt;, FDiagnosticPanelEntry&gt;&amp; Panels()
+<span style = "background-color:#dfd">{
+    static TMap&lt;TWeakObjectPtr&lt;UWorld&gt;, FDiagnosticPanelEntry&gt; Value;</span>
+    return Value;
+<span style = "background-color:#dfd">}</span>
+
+void ClosePanel(TWeakObjectPtr&lt;UWorld&gt; World, bool bRequestDestroy = true, uint64 ExpectedGeneration = 0)
+<span style = "background-color:#dfd">{
+    const FDiagnosticPanelEntry* Existing = Panels().Find(World);
+    if (ExpectedGeneration &amp;&amp; (!Existing || !Existing-&gt;Content ||</span>
+        Existing-&gt;Content-&gt;GetGeneration() != ExpectedGeneration)) return;
+<span style = "background-color:#dfd">    FDiagnosticPanelEntry Entry;
+    if (!Panels().RemoveAndCopyValue(World, Entry)) return;</span>
+<span style = "background-color:#fdd">    if (Entry.Content) Entry.Content-&gt;Deactivate();
+    if (!FSlateApplication::IsInitialized()) return;
+    FSlateApplication&amp; App = FSlateApplication::Get();
+    if (bRequestDestroy &amp;&amp; Entry.Window) App.RequestDestroyWindow(Entry.Window.ToSharedRef());
+    const TSharedPtr&lt;SWidget&gt; PreviousFocus = Entry.PreviousFocus.Pin();
+    FWidgetPath Path;
+    if (PreviousFocus &amp;&amp; App.GeneratePathToWidgetUnchecked(PreviousFocus.ToSharedRef(), Path))</span>
+    {
+<span style = "background-color:#fdd">        App.SetKeyboardFocus(PreviousFocus, EFocusCause::SetDirectly);
+    }
+    else App.ClearKeyboardFocus(EFocusCause::Cleared);
+}</span>
+}
+
+bool FNeutralQuestDiagnosticPanel::Show(UWorld* World)
+<span style = "background-color:#fdd">{
+    if (!FSlateApplication::IsInitialized()) return false;
+    if (Panels().Contains(TWeakObjectPtr&lt;UWorld&gt;(World))) return true;
+    FNeutralQuestTeachingSession* Session = FNeutralQuestTeachingSession::FindOrCreate(World);
+    if (!Session) return false;
+    if (!Session-&gt;GetModel() &amp;&amp; !Session-&gt;Perform(ENeutralQuestTeachingAction::ResetHandIn)) return false;
+    FSlateApplication&amp; App = FSlateApplication::Get();
+    FDiagnosticPanelEntry Entry;
+    Entry.PreviousFocus = App.GetKeyboardFocusedWidget();
+    Entry.Content = SNew(SNeutralQuestDiagnosticPanel).World(World);
+    Entry.Window = SNew(SWindow).Title(FText::FromString(TEXT("Horizon Quest: Explain Why")))</span>
+        .ClientSize(FVector2D(1000, 720)).SupportsMinimize(false).SupportsMaximize(false)
+        [Entry.Content.ToSharedRef()];
+<span style = "background-color:#fdd">    const TWeakObjectPtr&lt;UWorld&gt; WeakWorld(World);
+    const uint64 Generation = Entry.Content-&gt;GetGeneration();
+    Entry.Window-&gt;SetOnWindowClosed(FOnWindowClosed::CreateLambda(</span>
+        [WeakWorld, Generation](const TSharedRef&lt;SWindow&gt;&amp;) { ClosePanel(WeakWorld, false, Generation); }));
+<span style = "background-color:#fdd">    const TSharedRef&lt;SWindow&gt; Window = Entry.Window.ToSharedRef();
+    Panels().Add(WeakWorld, MoveTemp(Entry));
+    App.AddWindow(Window, true);
+    if (!Window-&gt;GetNativeWindow())</span>
+    {
+<span style = "background-color:#fdd">        ClosePanel(WeakWorld);</span>
+        return false;
+    }
+<span style = "background-color:#fdd">    return true;
+}</span>
+
+void FNeutralQuestDiagnosticPanel::CloseWorld(UWorld* World)
+<span style = "background-color:#dfd">{
+    ClosePanel(TWeakObjectPtr&lt;UWorld&gt;(World));
+}</span>
+
+void FNeutralQuestDiagnosticPanel::Shutdown()
+<span style = "background-color:#fdd">{
+    TArray&lt;TWeakObjectPtr&lt;UWorld&gt;&gt; Worlds;
+    Panels().GetKeys(Worlds);
+    for (TWeakObjectPtr&lt;UWorld&gt; World : Worlds) ClosePanel(World);
+}</span>
+
+void FNeutralQuestDiagnosticPanel::RunConsole(const TArray&lt;FString&gt;&amp; Args, UWorld* World)
+<span style = "background-color:#fdd">{
+    if (Args.Num() == 1 &amp;&amp; Args[0].Equals(TEXT("show"), ESearchCase::IgnoreCase))</span>
+    {
+<span style = "background-color:#fdd">        if (!Show(World))</span>
+        {
+<span style = "background-color:#fdd">            UE_LOG(LogNeutralQuestDiagnosticPanel, Warning, TEXT("Load the Demo map in game/PIE with Slate first."));</span>
+        }
+<span style = "background-color:#fdd">        return;</span>
+    }
+<span style = "background-color:#fdd">    if (Args.Num() == 1 &amp;&amp; Args[0].Equals(TEXT("close"), ESearchCase::IgnoreCase))</span>
+    {
+<span style = "background-color:#fdd">        CloseWorld(World);</span>
+        return;
+    }
+<span style = "background-color:#fdd">    UE_LOG(LogNeutralQuestDiagnosticPanel, Warning, TEXT("Use HorizonQuestDemo.ExplainWhy &lt;show|close&gt;."));
+}</span>
+
+#if WITH_DEV_AUTOMATION_TESTS
+bool FNeutralQuestDiagnosticPanel::HasPanel(TWeakObjectPtr&lt;UWorld&gt; World)
+<span style = "background-color:#fdd">{
+    return Panels().Contains(World);
+}</span>
+
+TSharedPtr&lt;SWindow&gt; FNeutralQuestDiagnosticPanel::GetWindow(UWorld* World)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Entry ? Entry-&gt;Window : nullptr;
+}</span>
+
+TSharedPtr&lt;SWidget&gt; FNeutralQuestDiagnosticPanel::GetControl(UWorld* World, FName Name)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Entry &amp;&amp; Entry-&gt;Content ? Entry-&gt;Content-&gt;GetControl(Name) : nullptr;
+}</span>
+
+bool FNeutralQuestDiagnosticPanel::GetSnapshot(UWorld* World, FNeutralQuestDiagnosticSnapshot&amp; OutSnapshot)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    if (!Entry || !Entry-&gt;Content) return false;</span>
+    OutSnapshot = Entry-&gt;Content-&gt;GetSnapshot();
+<span style = "background-color:#fdd">    return true;
+}</span>
+
+uint64 FNeutralQuestDiagnosticPanel::GetGeneration(UWorld* World)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Entry &amp;&amp; Entry-&gt;Content ? Entry-&gt;Content-&gt;GetGeneration() : 0;
+}</span>
+
+uint32 FNeutralQuestDiagnosticPanel::GetRefreshCount(UWorld* World)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Entry &amp;&amp; Entry-&gt;Content ? Entry-&gt;Content-&gt;GetRefreshCount() : 0;
+}</span>
+
+FString FNeutralQuestDiagnosticPanel::GetStatus(UWorld* World)
+<span style = "background-color:#fdd">{
+    const FDiagnosticPanelEntry* Entry = Panels().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Entry &amp;&amp; Entry-&gt;Content ? Entry-&gt;Content-&gt;GetStatus() : FString();
+}</span>
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

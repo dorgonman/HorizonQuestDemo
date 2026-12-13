@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestTreeView.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "Widget/HorizonQuestTreeView.h"
+#include "HorizonQuestPrivate.h"
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestManagerComponent.h"
+#include "Widget/HorizonQuestListIItemWidget.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestTreeView)
+
+
+void UHorizonQuestTreeView::OnWidgetRebuilt()
+<span style = "background-color:#dfd">{
+	Super::OnWidgetRebuilt();</span>
+#if WITH_EDITOR
+	if (!IsDesignTime())
+	{
+		RefreshQuest();
+	}
+#else
+<span style = "background-color:#dfd">	RefreshQuest();</span>
+#endif
+
+<span style = "background-color:#dfd">	auto pQuestManager = UHorizonQuestLibrary::GetQuestManager(GetOwningPlayer());
+	if (pQuestManager)</span>
+	{
+<span style = "background-color:#dfd">		pQuestManager-&gt;OnQuestStateChangedEventNative.AddWeakLambda(this, [this](const FHorizonQuestGraphNodeData&amp; InGraphNodeData,</span>
+			EHorizonQuestState InPreviousState, EHorizonQuestState InCurrentState) 
+		{
+			SynchronizeProperties();
+		});
+
+<span style = "background-color:#dfd">		pQuestManager-&gt;OnNetworkReplicatedEventNative.AddWeakLambda(this,</span>
+			[this]()
+		{
+			SynchronizeProperties();
+		});
+	}
+
+<span style = "background-color:#dfd">	if (!OnItemClicked().IsBoundToObject(this))</span>
+	{
+<span style = "background-color:#dfd">		OnItemClicked().AddWeakLambda(this, [this](UObject* InItem)</span>
+		{
+			UE_HORIZONQUEST_DISPLAY("UHorizonQuestTreeView::OnItemClicked");
+		});
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonQuestTreeView::BeginDestroy()
+<span style = "background-color:#fdd">{</span>
+
+<span style = "background-color:#fdd">	auto pOwninerPlayer = GetOwningPlayer();
+	auto pQuestManager = UHorizonQuestLibrary::GetQuestManager(pOwninerPlayer);
+	if (pQuestManager)</span>
+	{
+<span style = "background-color:#fdd">		pQuestManager-&gt;OnQuestStateChangedEventNative.RemoveAll(this);
+		pQuestManager-&gt;OnNetworkReplicatedEventNative.RemoveAll(this);</span>
+	}
+<span style = "background-color:#fdd">	Super::BeginDestroy();
+}</span>
+
+
+
+
+void UHorizonQuestTreeView::SynchronizeProperties()
+<span style = "background-color:#dfd">{
+	Super::SynchronizeProperties();
+	RefreshQuest();
+}</span>
+
+void UHorizonQuestTreeView::RefreshQuest()
+<span style = "background-color:#dfd">{
+	const auto pOwningPlayer = GetOwningPlayer();
+	if (pOwningPlayer)</span>
+	{
+<span style = "background-color:#dfd">		ListItems.Empty();
+		if(!QuestTypeTagFilter.IsEmpty())</span>
+		{ 
+<span style = "background-color:#dfd">			UHorizonQuestLibrary::RefreshQuestListViewByTag(this, QuestStateFilter, QuestTypeTagFilter, NumEntry);
+		}</span>
+		else
+		{
+<span style = "background-color:#fdd">			UHorizonQuestLibrary::RefreshQuestListView(this, QuestStateFilter, QuestTypeFilter, NumEntry);</span>
+		}
+	}
+
+<span style = "background-color:#dfd">	ExpandAll();
+}</span>
+
+void UHorizonQuestTreeView::NavigateToAndSelectIndex(int32 InIndex)
+<span style = "background-color:#fdd">{
+	ScrollIndexIntoView(InIndex);
+	NavigateToIndex(InIndex);
+	SetSelectedIndex(InIndex);
+}</span>
+
+
+
+void UHorizonQuestTreeView::OnGetChildrenInternal(UObject* Item, TArray&lt;UObject*&gt;&amp; OutChildren) const
+<span style = "background-color:#dfd">{</span>
+
+	{
+
+		do 
+		{
+<span style = "background-color:#dfd">			const auto pPlayer = GetOwningPlayer();
+			auto pQuestManager = UHorizonQuestLibrary::GetQuestManager(pPlayer);
+			UHorizonQuestListIItemObject* pCurrentItemObject = Cast&lt;UHorizonQuestListIItemObject&gt;(Item);</span>
+
+			if (!pCurrentItemObject) break;
+
+
+<span style = "background-color:#dfd">			auto pQuestGraphNode = pCurrentItemObject-&gt;QuestGraphNode;
+			if (!pQuestGraphNode) break;</span>
+
+<span style = "background-color:#dfd">			auto pQuestGraph_NodeStep = pQuestGraphNode-&gt;QuestGraph_NodeStep;</span>
+		
+			UHorizonQuestGraph* pQuestGraph = nullptr;
+<span style = "background-color:#dfd">			if (pQuestManager)</span>
+			{
+				pQuestGraph = pQuestManager-&gt;QuestGraph;
+			}
+#if WITH_EDITORONLY_DATA
+			if (!pQuestGraph)
+			{
+				pQuestGraph = PreviewQuestGraph;
+			}		
+#endif
+<span style = "background-color:#dfd">			if (!pQuestGraph) break;</span>
+
+
+<span style = "background-color:#dfd">			if (pQuestGraph_NodeStep)</span>
+			{
+<span style = "background-color:#dfd">				for (auto&amp; it : pQuestGraph_NodeStep-&gt;QuestGraphNodeMap)</span>
+				{
+					bool bShouldAddQuest = true;
+				
+					if(pQuestManager)
+					{ 
+<span style = "background-color:#fdd">						bool bAddToList = UHorizonQuestLibrary::HasEnumFlag(QuestStateFilter, pQuestManager-&gt;GetQuestState(it.Key));</span>
+
+<span style = "background-color:#fdd">						if( bAddToList &amp;&amp; !QuestTypeTagFilter.IsEmpty())</span>
+						{
+<span style = "background-color:#fdd">							bAddToList &amp;= QuestTypeTagFilter.HasAny(pQuestGraphNode-&gt;GetQuestTypeContainer());</span>
+						}
+							
+<span style = "background-color:#fdd">						if (!bAddToList)</span>
+						{
+							bShouldAddQuest = false;
+						}
+					}
+
+					if (bShouldAddQuest)
+					{
+<span style = "background-color:#fdd">						auto pQuestGraphNode_Step = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);</span>
+						EHorizonQuestState questState = EHorizonQuestState::InValidated;
+						if (pQuestManager)
+						{
+							questState = pQuestManager-&gt;GetQuestState(it.Key);
+						}
+
+						if (pQuestGraphNode_Step)
+						{
+<span style = "background-color:#fdd">							UHorizonQuestListIItemObject* pChildItemObject = NewObject&lt;UHorizonQuestListIItemObject&gt;(Item);
+							pChildItemObject-&gt;QuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+							pChildItemObject-&gt;QuestGraphNodeType = EHorizonQuestGraphNodeType::QuestStep;
+							pChildItemObject-&gt;QuestData.QuestState = questState;
+							OutChildren.Add(pChildItemObject);</span>
+						}
+					}
+				}
+			}
+			else
+			{
+<span style = "background-color:#dfd">				if (bUseSelfIfNoStep)</span>
+				{
+<span style = "background-color:#dfd">					UHorizonQuestListIItemObject* pChildItemObject = NewObject&lt;UHorizonQuestListIItemObject&gt;(Item);</span>
+					pChildItemObject-&gt;QuestGraphNode = pQuestGraphNode;
+					pChildItemObject-&gt;QuestGraphNodeType = EHorizonQuestGraphNodeType::QuestStep;
+					EHorizonQuestState questState = EHorizonQuestState::InValidated;
+					if (pQuestManager)
+					{
+<span style = "background-color:#dfd">						questState = pQuestManager-&gt;GetQuestState(pQuestGraphNode-&gt;QuestRowName);</span>
+					}
+					if (pQuestManager)
+					{
+<span style = "background-color:#dfd">						pChildItemObject-&gt;QuestData.QuestState = questState;</span>
+					}
+					else
+					{
+						pChildItemObject-&gt;QuestData.QuestState = EHorizonQuestState::InValidated;
+					}
+<span style = "background-color:#dfd">					OutChildren.Add(pChildItemObject);</span>
+				}
+			}
+			
+		} while (0);
+	}
+<span style = "background-color:#dfd">	Super::OnGetChildrenInternal(Item, OutChildren);
+}</span>
+
+UUserWidget&amp; UHorizonQuestTreeView::OnGenerateEntryWidgetInternal(UObject* Item, TSubclassOf&lt;UUserWidget&gt; DesiredEntryClass, const TSharedRef&lt;STableViewBase&gt;&amp; OwnerTable)
+<span style = "background-color:#dfd">{
+	auto&amp; entryWidget = Super::OnGenerateEntryWidgetInternal(Item, DesiredEntryClass, OwnerTable);</span>
+	
+#if WITH_EDITOR
+	if (IsDesignTime())
+	{
+		UHorizonQuestListIItemWidget* pItemWidget = Cast&lt;UHorizonQuestListIItemWidget&gt;(&amp;entryWidget);
+		if (pItemWidget)
+		{
+			pItemWidget-&gt;NativeOnListItemObjectSet(Item);
+		}
+	}
+#endif
+	return entryWidget;
+}
+
+#if WITH_EDITORONLY_DATA
+void UHorizonQuestTreeView::OnRefreshDesignerItems()
+{
+	int32 i = 0;
+	RefreshDesignerItems&lt;TObjectPtr&lt;UObject&gt;&gt;(ListItems, [this, &amp;i]()
+	{
+		return nullptr;
+	});
+
+	ListItems.Empty();
+
+	if (PreviewQuestGraph)
+	{
+		for (auto&amp; it : PreviewQuestGraph-&gt;QuestGraphNodeMap)
+		{
+			auto pQuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+			EHorizonQuestState questState = (EHorizonQuestState)FMath::RandRange((int32)EHorizonQuestState::Init,
+				(int32)EHorizonQuestState::InValidated - 1);
+			//bool bIsCheckQuestFilterSuccess = UHorizonQuestLibrary::CheckQuestFilter(pQuestGraphNode-&gt;GetQuestType(),
+			//	QuestTypeFilter, questState, QuestStateFilter);
+			bool bIsCheckQuestFilterSuccess =
+				UHorizonQuestLibrary::HasEnumFlag(QuestStateFilter, questState);
+
+			if (bIsCheckQuestFilterSuccess &amp;&amp; !QuestTypeTagFilter.IsEmpty())
+			{
+				if(pQuestGraphNode)
+				{ 
+					bIsCheckQuestFilterSuccess &amp;= QuestTypeTagFilter.HasAny(pQuestGraphNode-&gt;GetQuestTypeContainer());
+				}
+			}
+
+			if (pQuestGraphNode &amp;&amp; bIsCheckQuestFilterSuccess)
+			{
+				UHorizonQuestListIItemObject* pObj = NewObject&lt;UHorizonQuestListIItemObject&gt;(this);
+				pObj-&gt;QuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+				pObj-&gt;QuestData.QuestState = questState;
+				ListItems.Add(pObj);
+
+				if (NumEntry &gt; 0 &amp;&amp; ListItems.Num() &gt;= NumEntry)
+				{
+					break;
+				}
+			}
+	
+		}
+	}
+	
+}
+#endif	</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

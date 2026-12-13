@@ -15,26 +15,113 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.06.17-14.38.09",
-	"succeeded": 11,
-	"succeededWithWarnings": 0,
+	"reportCreatedOn": "2026.11.23-19.28.03",
+	"succeeded": 122,
+	"succeededWithWarnings": 2,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 0.7871770262718201,
+	"totalDuration": 4.4139404296875,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "[redacted-path]",
 	"tests": [
+		{
+			"testDisplayName": "ArchiveRestore",
+			"fullTestPath": "Game.HorizonQuestDemo.Teaching.ArchiveRestore",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.3958841860294342,
+			"dateTime": "2026.11.23-19.27.57",
+			"entries": [
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAudioMixer: FMixerNullCallback: Large time delta between simulated audio clock and realtime [-327ms], ThreadID=33732",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.27.57"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CheckedDependencyAndOptionalStep",
+			"fullTestPath": "Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.10530820488929749,
+			"dateTime": "2026.11.23-19.27.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EarlyInteraction",
+			"fullTestPath": "Game.HorizonQuestDemo.Teaching.EarlyInteraction",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.029565703123807907,
+			"dateTime": "2026.11.23-19.27.58",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ExplicitHandIn",
+			"fullTestPath": "Game.HorizonQuestDemo.Teaching.ExplicitHandIn",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.06299339979887009,
+			"dateTime": "2026.11.23-19.27.58",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FiniteRepeat",
+			"fullTestPath": "Game.HorizonQuestDemo.Teaching.FiniteRepeat",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.08001609891653061,
+			"dateTime": "2026.11.23-19.27.58",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
 		{
 			"testDisplayName": "Failed",
 			"fullTestPath": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed",
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.15334469079971313,
-			"dateTime": "2026.06.17-14.38.04",
+			"duration": 0.08553279936313629,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -46,10 +133,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.06977540254592896,
-			"dateTime": "2026.06.17-14.38.04",
+			"duration": 0.07166449725627899,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -61,10 +148,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.020466402173042297,
-			"dateTime": "2026.06.17-14.38.05",
+			"duration": 0.02221740037202835,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -76,10 +163,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.03840170055627823,
-			"dateTime": "2026.06.17-14.38.05",
+			"duration": 0.038079798221588135,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -91,10 +178,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.012062299996614456,
-			"dateTime": "2026.06.17-14.38.05",
+			"duration": 0.014480900019407272,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -106,10 +193,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.15418079495429993,
-			"dateTime": "2026.06.17-14.38.05",
+			"duration": 0.17206919193267822,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -121,10 +208,25 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.11440140008926392,
-			"dateTime": "2026.06.17-14.38.05",
+			"duration": 0.12612059712409973,
+			"dateTime": "2026.11.23-19.27.58",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Dispatches accurate native quest events",
+			"fullTestPath": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.03505599871277809,
+			"dateTime": "2026.11.23-19.27.58",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -136,10 +238,55 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.025712698698043823,
-			"dateTime": "2026.06.17-14.38.06",
+			"duration": 0.033297497779130936,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Honors the debug tile force setting",
+			"fullTestPath": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.05848639830946922,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Library Force Complete All Quest preserves failed outcome",
+			"fullTestPath": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.04063619673252106,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Propagates the quest trigger volume force setting",
+			"fullTestPath": "Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.025366801768541336,
+			"dateTime": "2026.11.23-19.27.59",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -151,10 +298,1935 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.11287589371204376,
-			"dateTime": "2026.06.17-14.38.06",
+			"duration": 0.14240999519824982,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FindOrAddCreatesDefaultIdentity",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.12480929493904114,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FindOrAddExistingPreservesIdentityAndData",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.1428585946559906,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "IndependentContainersIsolateSameKey",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.04800709709525108,
+			"dateTime": "2026.11.23-19.27.59",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MissingLookupsAndRemovePreserveExistingData",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.5756880044937134,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RemoveAndReinsertStartsFresh",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.07058499753475189,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatedClearCachePreservesIdentityAndData",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.08279579877853394,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatedEmptyThenRebuildDropsOldKeys",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.028462298214435577,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveFirstRemoval",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.014665696769952774,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveLastRemoval",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006229199469089508,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveMiddleRemoval",
+			"fullTestPath": "Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.004566200077533722,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CheckedParentStepWaitsForOptionalQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.07278849929571152,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EmptyUnstartedBeforeImpossibleQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.03831229731440544,
+			"dateTime": "2026.11.23-19.28.00",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.00"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MixedRequiredProgressWithOptionalSuccess",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.03239839896559715,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NullInputsPreserveFreshDefaultAndSuppliedOutput",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.020038500428199768,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalFailedAfterPriorSuccessCannotContribute",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.009504899382591248,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalFailureExhaustsQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006641998887062073,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalFailureStillHasInitCapacity",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.009881202131509781,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalFailureStillHasInProgressCapacity",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006024997681379318,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyFailedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.004862599074840546,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyFailedQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.09867320209741592,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyPendingQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.007035300135612488,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyStartedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008409500122070312,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlySuccessQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008985299617052078,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyUnstartedBeforeImpossibleQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.0075531005859375,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalOnlyUnstartedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.011129997670650482,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalQuota2UnmetButReachable",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008778799325227737,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OptionalQuotaCountsDistinctCurrentSuccessNodes",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010335497558116913,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PendingRequiredWithImpossibleQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008756998926401138,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PositiveQuotaAboveCapacityIsNotClamped",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.013823900371789932,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RejectedCheckedOperationsDoNotChangeAggregateOrEffects",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.054367803037166595,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredFailedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.018065698444843292,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredFailureOverridesOptionalSurplus",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.013945598155260086,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredInitOptionalSuccessQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008497200906276703,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredInProgressDefaultQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.009801499545574188,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredPendingOptionalSuccessQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.013887997716665268,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessDefaultQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.014051098376512527,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalFailedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012109998613595963,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalInitCapacityQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.007343500852584839,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalOmittedQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006710100919008255,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalPendingQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.008633799850940704,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalPendingQuota1",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.0074102021753787994,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalQuota1Met",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006552096456289291,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessOptionalSuccessQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.007828500121831894,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredSuccessQuota0",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.007811300456523895,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredUnstartedBeforeImpossibleQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.005907800048589706,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RequiredUnstartedDefaultQuota",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.006065100431442261,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Forward insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				},
+				{
+					"event": {
+						"type": "Info",
+						"message": "Reverse insertion order",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ReusedOutputReplacesCurrentGraphCounts",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.02718469873070717,
+			"dateTime": "2026.11.23-19.28.01",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "UnrelatedQuestRecordDoesNotStartGraph",
+			"fullTestPath": "Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.035918302834033966,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Allows the editor route without a pre-existing game world",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.0538283996284008,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Defers completion when the requested map is already open",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.015379700809717178,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Executes Done once and tears down owned handles",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.029922902584075928,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Handles delayed and synchronous map loads",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.018892399966716766,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Invalidates callbacks from a repeated invocation",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.023196198046207428,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Reports null, mismatched, and failed map-open results",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.028459202498197556,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Reports preflight failures and defers their completion",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.018699299544095993,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Waits for the requested game world without a post-load event",
+			"fullTestPath": "Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.02327600121498108,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Rejects missing quest manager or quest graph inputs",
+			"fullTestPath": "Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01308479905128479,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Rejects missing quest graph nodes without side effects",
+			"fullTestPath": "Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.0426940992474556,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogOutputDevice: \n\nScript Stack (0 frames) :\n",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.02"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogHorizonQuest: AcceptQuest: Can't Find QuestNode HQSTMissingQuestNode",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.02"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogHorizonQuest: AcceptQuest: Can't Find QuestNode HQSTMissingQuestNode",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.02"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.02"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-19.28.02"
+				}
+			],
+			"warnings": 5,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ManagerIsolationAndRefresh",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.036109499633312225,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MixedRowsHistoryAndTimes",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.048782799392938614,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RestoredRepeatableHandIn",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.030988000333309174,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ContinuousAndReadiness",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.02217089757323265,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ManagerContextIsolation",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01577860116958618,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PreActivationLatched",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.016177698969841003,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RestoreAndTeardown",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.02055560052394867,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RestoreInProgressEligibility",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.017118997871875763,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ArchiveRestore",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.02586739882826805,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CancelExpiryDropReaccept",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.037787798792123795,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CheckedCompletionAndRetry",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.020947400480508804,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EligibilityNoEffects",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.014007002115249634,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ReacceptDuringCompletionCallback",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.024527698755264282,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ReentrantAndDuplicate",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.015856299549341202,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatableNewOperation",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.017948899418115616,
+			"dateTime": "2026.11.23-19.28.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SkipAndManagerIsolation",
+			"fullTestPath": "Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.031653400510549545,
+			"dateTime": "2026.11.23-19.28.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -166,10 +2238,25 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.039282601326704025,
-			"dateTime": "2026.06.17-14.38.09",
+			"duration": 0.032469503581523895,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Invalidates cached flag lookups after archive load",
+			"fullTestPath": "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.030836399644613266,
+			"dateTime": "2026.11.23-19.28.03",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -181,10 +2268,445 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"F87A592442FE840BDADC118A5A9AD450"
+				"BE3892C34AAF90FA823E31B77DA3433A"
 			],
-			"duration": 0.04667310044169426,
-			"dateTime": "2026.06.17-14.38.09",
+			"duration": 0.01773890107870102,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Triggers a valid QuestFlag on pawn overlap",
+			"fullTestPath": "Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.016818400472402573,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FindOrAddCreatesDefaultIdentity",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.013207998126745224,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FindOrAddExistingPreservesIdentityAndData",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01008879765868187,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "IndependentContainersIsolateSameKey",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.018474198877811432,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MissingLookupsAndRemovePreserveExistingData",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01624009758234024,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RemoveAndReinsertStartsFresh",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012312300503253937,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatedClearCachePreservesIdentityAndData",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010344598442316055,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatedEmptyThenRebuildDropsOldKeys",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.020881298929452896,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveFirstRemoval",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012255098670721054,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveLastRemoval",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.005913298577070236,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WarmLookupsSurviveMiddleRemoval",
+			"fullTestPath": "Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.005264200270175934,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AddChangedCountEmitsOnePair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.031658101826906204,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AddMissingCountEmitsOnePair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.00925150141119957,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AddZeroExistingIsSilent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01207439973950386,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AddZeroMissingCreatesSilentPresence",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010257299989461899,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ArchiveRestoreIsSilentAndCacheCoherent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.018616199493408203,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CharacterizesNegativeAddWithoutClamping",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010003700852394104,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CharacterizesNegativeSetWithoutClamping",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010340001434087753,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ClearAndRepeatedClearAreSilent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.013232197612524033,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DifferentTagsRemainIsolated",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012818299233913422,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RemoveMissingIsSilent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012446001172065735,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RemoveNonzeroEmitsOneRemovalPair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.009992901235818863,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RemoveZeroEmitsOneRemovalPair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.012120600789785385,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RepeatedArchiveRestoreIsSilent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01908870041370392,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SetChangedCountEmitsOnePair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.00921110063791275,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SetMissingCountEmitsOnePair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010884102433919907,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SetSameCountIsSilent",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.01015690341591835,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SetZeroMissingCreatesSilentPresence",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.010278299450874329,
+			"dateTime": "2026.11.23-19.28.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SetZeroRetainsPresenceAndEmitsOnePair",
+			"fullTestPath": "Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE3892C34AAF90FA823E31B77DA3433A"
+			],
+			"duration": 0.011072501540184021,
+			"dateTime": "2026.11.23-19.28.03",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,

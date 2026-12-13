@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "contractId": "kano-report-site-v1",
   "title": "Win64-Standalone Development Standalone Report",
-  "generatedAt": "2026-06-17T14:53:26Z",
+  "generatedAt": "2026-11-23T19:31:39Z",
   "reportRoot": "StandaloneTestReport",
   "cards": [
     {
@@ -122,7 +122,7 @@
       "kind": "parsed-report",
       "status": "present",
       "required": false,
-      "sourcePath": "ResultStatic/f/index.html",
+      "sourcePath": "ResultStatic/HorizonQuestDemoTest/index.html",
       "sourceFormat": "fallback-html",
       "evidenceRole": "fallback-human-report",
       "linkPolicy": {
@@ -130,7 +130,7 @@
         "targetExists": true,
         "publishWhenMissing": false
       },
-      "href": "ResultStatic/f/index.html"
+      "href": "ResultStatic/HorizonQuestDemoTest/index.html"
     }
   ],
   "exitCodeMatrix": [

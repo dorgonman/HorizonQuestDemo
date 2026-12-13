@@ -1,0 +1,400 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestManagerComponent.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#pragma once
+
+// Core
+#include "Components/ActorComponent.h"
+#include "CoreMinimal.h"
+
+// Engine 
+#include "Engine/DataTable.h"
+
+// HorizonQuest
+#include "Data/HorizonQuestGraphDataContainer.h"
+#include "DataTable/HorizonQuestTableRow.h"
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "Serialization/HorizonQuestArchive.h"
+#include "Serialization/HorizonQuestSelectedSnapshot.h"
+#include "HorizonQuestManagerComponent.generated.h"
+
+
+// HorizonQuest
+class IHorizonQuestContextInterface;
+struct FHorizonQuestEligibilityDiagnostic;
+
+UCLASS(BlueprintType, Blueprintable, ClassGroup=(HorizonQuest), meta=(BlueprintSpawnableComponent) )
+class HORIZONQUEST_API UHorizonQuestManagerComponent : public UActorComponent
+{
+<span style = "background-color:#fdd">	GENERATED_BODY()</span>
+	friend class UHorizonQuestLibrary;
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext);
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEventNative, const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;);
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEvent, 
+		const FHorizonQuestInfo&amp;, InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext, bool, bIsSuccess);
+	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEventNative,
+		const FHorizonQuestInfo&amp;, 
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool);
+
+	using THorizonQuestRewardData = TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;;
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FOnReceiveQuestRewardEvent,
+		const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext,
+		TArray&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;&gt;, InRewardClasses,
+		TArray&lt;FHorizonQuestRewardTableData&gt;, InRewardDatas);
+	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnReceiveQuestRewardEventNative,
+		const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, 
+			const THorizonQuestRewardData&amp;);
+
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEvent, 
+		const FHorizonQuestGraphNodeData&amp;, InGraphNodeData, EHorizonQuestState, InPreviousState, EHorizonQuestState, InCurrentState);
+	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEventNative, 
+		const FHorizonQuestGraphNodeData&amp;, EHorizonQuestState, EHorizonQuestState);
+
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDropQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo);
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnDropQuestEventNative, const FHorizonQuestInfo&amp;);
+
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNetworkReplicatedEvent);
+	DECLARE_MULTICAST_DELEGATE(FOnNetworkReplicatedEventNative);
+public:	
+	// Sets default values for this component's properties
+	UHorizonQuestManagerComponent();
+
+	
+
+
+#if 1 // ArchiveData
+public:
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetArchiveData(UPARAM(ref) FHorizonQuestArchiveData&amp; OutArchiveData);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void SetArchiveData(const FHorizonQuestArchiveData&amp; InArchiveData);
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void ClearArchiveData();
+
+    /** Capture explicit IDs; step groups must be selected in full. Failure leaves output unchanged. */
+    UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager|Snapshot")
+    bool CaptureSelectedSnapshot(const TArray&lt;FName&gt;&amp; QuestIDs,
+        FHorizonQuestSelectedSnapshot&amp; OutSnapshot, FString&amp; OutError) const;
+
+    /** Authority/game-thread only. Validate all inputs before silently restoring stored state. */
+    UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager|Snapshot")
+    bool RestoreSelectedSnapshot(const FHorizonQuestSelectedSnapshot&amp; Snapshot, FString&amp; OutError);
+#endif // ArchiveData
+
+
+#if 1 // Quest 
+public:
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestAcceptable(const FHorizonQuestInfo&amp; InQuestInfo,
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestCompletable(const FHorizonQuestInfo&amp; InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool AcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+		bool bShouldSkipAcceptableCheck = false);
+	//UFUNCTION(Reliable, Server, WithValidation)
+	//void ServerAcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);
+	//void ServerAcceptQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);
+	//bool ServerAcceptQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool CompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo, 
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);
+
+	//UFUNCTION(Reliable, Server, WithValidation)
+	//void ServerCompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo,
+	//		UObject* InQuestContext,
+	//		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);
+	//void ServerCompleteQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo,
+	//	UObject* InQuestContext,
+	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);
+	//bool ServerCompleteQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo,
+	//	UObject* InQuestContext,
+	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);
+
+
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void ForceAcceptCompleteQuestAndDependence(const FHorizonQuestInfo&amp; InQuestInfo, bool bIsSuccess = true);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void ForceAcceptCompleteAllQuest(bool bIsSuccess = true);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager")
+	virtual void DropQuest(const FHorizonQuestInfo&amp; InQuestInfo);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool HasAnyQuestAcceptable(
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+			bool bIncludeStep) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllAcceptableQuest(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		bool bIncludeStep,
+		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+		virtual bool HasAnyQuestCompletable(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+		virtual void GetAllCompletableQuest(
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+			bool bIncludeStep,
+			TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllCompletedQuestWithContext(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllNotCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllNotCompletedQuestWithContext(
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+			bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllSuccessQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllSuccessQuestWithContext(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		bool bIncludeStep, 
+		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllFailedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllFailedQuestWithContext(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllInprogressQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllInprogressQuestWithContext_CompleteBy(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetAllInprogressQuestWithContext_AcceptedFrom(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;
+
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool HasAnyQuestInprogressQuest(bool bIncludeStep) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool HasAnyQuestInprogressQuestWithContext_AcceptedFrom(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool HasAnyQuestInprogressQuestWithContext_CompleteBy(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;
+
+
+
+	
+private:
+	void SetQuestState(FHorizonQuestGraphNodeData&amp; InGraphNodeData, EHorizonQuestState InState);
+
+#endif // Quest
+
+#if 1 // Quest State Query
+public:
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FName&amp; InRowName) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager", meta = (DisplayName = "GetQuestData"))
+	virtual FHorizonQuestGraphNodeData BP_GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo, bool&amp; bOutDataExist) const;
+	virtual FHorizonQuestGraphNodeData* GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual FHorizonQuestGraphNodeData* GetQuestData(const FName&amp; InRowName) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual EHorizonQuestState GetQuestState(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual EHorizonQuestState GetQuestState(const FName&amp; InRowName) const;
+
+	// check if QuestState equal to EHorizonQuestState::Success
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestSuccess(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual bool IsQuestSuccess(const FName&amp; InRowName) const;
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestInProgress(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual bool IsQuestInProgress(const FName&amp; InRowName) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestFailed(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual bool IsQuestFailed(const FName&amp; InRowName) const;
+
+	// check if QuestState equal to EHorizonQuestState::Success or HorizonQuestState::Failed
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestCompleted(const FHorizonQuestInfo&amp; InQuestInfo) const;
+	virtual bool IsQuestCompleted(const FName&amp; InRowName) const;
+
+
+	// bRetriveCompleteData: if true, will use more time check all graph node to get complete GraphDataInfo
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual void GetQuestGraphDataInfo(FHorizonQuestGraphDataInfo&amp; OutGraphDataInfo, bool bRetriveCompleteData = true) const;
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual EHorizonQuestState GetQuestGraphState() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestGraphSuccess() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestGraphInProgress() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestGraphFailed() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual bool IsQuestGraphCompleted() const;
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Manager")
+	virtual int32 GetQuestContextAvaliableState(
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;
+#endif // Quest State Query
+
+
+
+
+private:
+    bool EvaluateAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo,
+        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;
+    bool EvaluateCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo,
+        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;
+    bool EvaluatePrerequisite(UHorizonQuestGraphNode* InQuestGraphNode,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+        EHorizonQuestNodeDependencyType InNodeDependencyType,
+        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;
+
+protected:
+	// Check if current quest progress is ok to Accept 
+	virtual bool CheckQuestAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;
+
+	// Check if current quest progress is ok to Complete 
+	virtual bool CheckQuestCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;
+
+	// Check if 1. all required dependency node completed 2. all requirement pass. 3. Is right quest context 4. all flag pass(TODO)
+	virtual bool CheckQuestPrerequisite(UHorizonQuestGraphNode* InQuestGraphNode, 
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+			EHorizonQuestNodeDependencyType InNodeDependencyType) const;
+
+
+	virtual void OnReceiveReward(const FHorizonQuestInfo&amp; InQuestInfo,
+		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, 
+		const THorizonQuestRewardData&amp; InRewards);
+public:
+	virtual void SetQuestGraph(UHorizonQuestGraph* InQuestGraph);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Manager", meta = (DeprecatedFunction, DeprecationMessage = "ClearQuestGraphSaveGameData is deprecated, use ClearArchiveData."))
+	virtual void ClearQuestGraphSaveGameData();
+
+
+protected:
+	virtual void GetLifetimeReplicatedProps(TArray&lt; class FLifetimeProperty &gt;&amp; OutLifetimeProps) const override;
+	UFUNCTION()
+	virtual void OnRep_QuestGraphSaveGameDataContainer();
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Quest")
+<span style = "background-color:#dfd">	TObjectPtr&lt;UHorizonQuestGraph&gt; QuestGraph = nullptr;</span>
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, SaveGame, Category = "Quest", ReplicatedUsing = OnRep_QuestGraphSaveGameDataContainer)
+	FHorizonQuestGraphDataContainer QuestGraphDataContainer;
+
+	//UPROPERTY(EditAnywhere, Category = "Network")
+	//bool bUseNetworkLocalPredition = true;
+public:
+
+	
+	UPROPERTY(BlueprintAssignable)
+	FOnAcceptQuestEvent OnAcceptQuestEvent;
+	FOnAcceptQuestEventNative OnAcceptQuestEventNative;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnCompleteQuestEvent OnCompleteQuestEvent;
+	FOnCompleteQuestEventNative OnCompleteQuestEventNative;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnReceiveQuestRewardEvent OnReceiveQuestRewardEvent;
+	FOnReceiveQuestRewardEventNative OnReceiveQuestRewardEventNative;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnQuestStateChangedEvent OnQuestStateChangedEvent;
+	FOnQuestStateChangedEventNative OnQuestStateChangedEventNative;
+
+	
+	UPROPERTY(BlueprintAssignable)
+	FOnDropQuestEvent OnDropQuestEvent;
+	FOnDropQuestEventNative OnDropQuestEventNative;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnNetworkReplicatedEvent OnNetworkReplicatedEvent;
+	FOnNetworkReplicatedEventNative OnNetworkReplicatedEventNative;
+	
+	
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

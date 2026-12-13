@@ -1,0 +1,817 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuest.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "HorizonQuestPrivate.h"
+#include "HorizonQuestMapOpenFixture.h"
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestManagerComponent.h"
+#include "HorizonQuestTriggerVolume.h"
+#include "Interface/HorizonQuestContextInterface.h"
+#include "Widget/HorizonQuestDebugListIItemWidget.h"
+#include "Widget/HorizonQuestDebugTileView.h"
+
+// Core
+#include "Misc/AutomationTest.h"
+
+// CoreUObject
+#include "UObject/StrongObjectPtr.h"
+
+// Engine
+#include "GameFramework/GameStateBase.h"
+#include "Tests/AutomationCommon.h"
+
+// UMG
+#include "Blueprint/UserWidget.h"
+#include "Blueprint/WidgetTree.h"
+
+
+ 
+static UWorld* GetAnyGameWorld()
+<span style = "background-color:#dfd">{</span>
+	UWorld* TestWorld = nullptr;
+<span style = "background-color:#dfd">	const TIndirectArray&lt;FWorldContext&gt;&amp; WorldContexts = GEngine-&gt;GetWorldContexts();
+	for (const FWorldContext&amp; Context : WorldContexts)</span>
+	{
+<span style = "background-color:#dfd">		if (((Context.WorldType == EWorldType::PIE) || (Context.WorldType == EWorldType::Game)) &amp;&amp; (Context.World() != NULL))</span>
+		{
+			TestWorld = Context.World();
+			break;
+		}
+	}
+
+<span style = "background-color:#fdd">	return TestWorld;</span>
+<span style = "background-color:#dfd">}</span>
+
+
+#if UE_VERSION_OLDER_THAN(5,5,0)
+BEGIN_DEFINE_SPEC(FHorizonQuestSpec,
+	"Plugin.HorizonQuest",
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)
+#else
+
+<span style = "background-color:#dfd">BEGIN_DEFINE_SPEC(FHorizonQuestSpec,</span>
+	"Plugin.HorizonQuest",
+<span style = "background-color:#dfd">	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</span>
+#endif
+
+<span style = "background-color:#dfd">	FSoftObjectPath HorizonQuestDemoMapPath {"World'/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.HorizonQuestDemoMap'"};
+	FSoftObjectPath QuestGraph_Main {"HorizonQuestGraph'/Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.QuestGraph_Main'"};
+	FSoftClassPath	CharacterClassPath_NPC_Demo1{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo1.BP_NPC_Demo1''") };
+	FSoftClassPath	CharacterClassPath_NPC_Demo2{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo2.BP_NPC_Demo2'") };
+	FSoftClassPath	CharacterClassPath_NPC_Demo3{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo3.BP_NPC_Demo3'") };
+	FSoftClassPath	CharacterClassPath_NPC_Demo4{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo4.BP_NPC_Demo4'") };
+	FSoftClassPath	CharacterClassPath_NPC_Demo5{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo5.BP_NPC_Demo5'") };
+	FSoftClassPath	CharacterClassPath_NPC_Demo6{ TEXT("Blueprint'/Game/_HorizonQuestDemo/Character/NPC/BP_NPC_Demo6.BP_NPC_Demo6'") };</span>
+
+<span style = "background-color:#dfd">	FSoftClassPath	TriggerButtonClassPath_NPC_Demo5{ TEXT("Blueprint'/Game/_HorizonQuestDemo/_Subsystem/Interact/Blueprint/BP_QuestTriggerButton.BP_QuestTriggerButton'") };</span>
+
+	//
+
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo1;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo2;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo3;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo4;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo5;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; NPC_Demo6;
+
+	TWeakObjectPtr&lt;UHorizonQuestManagerComponent&gt; QuestManagerWeakPtr;
+
+
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; BP_QuestTriggerButton_SQ002_Step1_1;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; BP_QuestTriggerButton_SQ002_Step1_2;
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; BP_QuestTriggerButton_MQ002_Success;
+	
+	//TWeakObjectPtr&lt;AHorizonQuestTriggerVolume&gt; TriggerVolume_QuestAll;
+
+	FHorizonQuestMapOpenFixture MapOpenFixture;
+<span style = "background-color:#dfd">	FHorizonQuestInfo QuestInfo_MQ001 = { "MQ001" };
+	FHorizonQuestInfo QuestInfo_MQ002 = { "MQ002" };
+	FHorizonQuestInfo QuestInfo_SQ001 = { "SQ001" };
+	FHorizonQuestInfo QuestInfo_SQ002 = { "SQ002" };
+	FHorizonQuestInfo QuestInfo_SQ002_Step1_1 = { "SQ002_Step1_1" };
+	FHorizonQuestInfo QuestInfo_SQ002_Step1_2 = { "SQ002_Step1_2" };
+	FHorizonQuestInfo QuestInfo_SQ002_Step2 = { "SQ002_Step2" };
+END_DEFINE_SPEC(FHorizonQuestSpec)</span>
+
+void FHorizonQuestSpec::Define()
+<span style = "background-color:#dfd">{
+	Describe("UHorizonQuestLibrary::IsQuestAcceptable", [this]()
+	{
+		It("Rejects missing quest manager or quest graph inputs", [this]()
+		{
+			auto pQuestGraph = NewObject&lt;UHorizonQuestGraph&gt;();
+			auto pQuestManager = NewObject&lt;UHorizonQuestManagerComponent&gt;();
+			const FHorizonQuestInfo QuestInfo;</span>
+			const TScriptInterface&lt;IHorizonQuestContextInterface&gt; QuestContext;
+
+<span style = "background-color:#dfd">			TestNotNull("QuestGraph", pQuestGraph);
+			TestNotNull("QuestManager", pQuestManager);
+			TestFalse("Null QuestManager is not acceptable",</span>
+				UHorizonQuestLibrary::IsQuestAcceptable(nullptr, pQuestGraph, QuestInfo, QuestContext));
+<span style = "background-color:#dfd">			TestFalse("Null QuestGraph is not acceptable",</span>
+				UHorizonQuestLibrary::IsQuestAcceptable(pQuestManager, nullptr, QuestInfo, QuestContext));
+<span style = "background-color:#dfd">		});
+	});</span>
+
+<span style = "background-color:#dfd">	Describe("UHorizonQuestManagerComponent", [this]()
+	{
+		It("Rejects missing quest graph nodes without side effects", [this]()
+		{
+			auto pQuestGraph = NewObject&lt;UHorizonQuestGraph&gt;();
+			auto pQuestManager = NewObject&lt;UHorizonQuestManagerComponent&gt;();
+			pQuestManager-&gt;SetQuestGraph(pQuestGraph);
+			const FHorizonQuestInfo QuestInfo = { "HQSTMissingQuestNode" };
+			int32 AcceptEvents = 0;
+			int32 CompleteEvents = 0;
+			int32 RewardEvents = 0;
+			int32 StateEvents = 0;
+			pQuestManager-&gt;OnAcceptQuestEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;) { ++AcceptEvents; });
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool) { ++CompleteEvents; });
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnReceiveQuestRewardEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;,
+					const UHorizonQuestManagerComponent::THorizonQuestRewardData&amp;) { ++RewardEvents; });
+<span style = "background-color:#dfd">			pQuestManager-&gt;OnQuestStateChangedEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestGraphNodeData&amp;, EHorizonQuestState, EHorizonQuestState) { ++StateEvents; });
+			// Another suite may have already consumed this source location's once-per-process ensure.
+<span style = "background-color:#dfd">			AddExpectedErrorPlain(TEXT("Can't find HQSTMissingQuestNode"), EAutomationExpectedErrorFlags::Contains, -1);</span>
+
+<span style = "background-color:#dfd">			TestFalse("Missing node cannot be accepted", pQuestManager-&gt;AcceptQuest(QuestInfo, nullptr, true));
+			TestNull("Rejected acceptance creates no quest data", pQuestManager-&gt;GetQuestData(QuestInfo));
+			TestEqual("Rejected acceptance emits no accept events", AcceptEvents, 0);
+			TestEqual("Rejected acceptance emits no state events", StateEvents, 0);
+			if (pQuestManager-&gt;GetQuestData(QuestInfo))</span>
+			{
+				return; // Avoid the known null-node crash until the safe assertions pass.
+			}
+
+<span style = "background-color:#dfd">			for (bool bIsSuccess : { true, false })</span>
+			{
+<span style = "background-color:#dfd">				pQuestManager-&gt;ForceAcceptCompleteQuestAndDependence(QuestInfo, bIsSuccess);
+				TestNull("Forced missing node creates no quest data", pQuestManager-&gt;GetQuestData(QuestInfo));</span>
+			}
+
+<span style = "background-color:#dfd">			auto&amp; QuestData = pQuestManager-&gt;QuestGraphDataContainer.FindOrAdd(QuestInfo.QuestRowHandle.RowName);</span>
+			QuestData.QuestState = EHorizonQuestState::InProgress;
+			QuestData.SuccessCount = 2;
+			QuestData.FailedCount = 3;
+<span style = "background-color:#dfd">			QuestData.AcceptedTime = FDateTime(2026, 1, 2);
+			QuestData.CompletedTime = FDateTime(2026, 1, 3);
+			const FHorizonQuestGraphNodeData OriginalData = QuestData;</span>
+			auto CheckStaleData = [&amp;]()
+<span style = "background-color:#dfd">			{
+				const auto pData = pQuestManager-&gt;GetQuestData(QuestInfo);
+				TestNotNull("Rejected transition preserves stale data", pData);
+				if (pData)</span>
+				{
+<span style = "background-color:#dfd">					TestEqual("Stale state is unchanged", pData-&gt;QuestState, OriginalData.QuestState);
+					TestEqual("Success count is unchanged", pData-&gt;SuccessCount, OriginalData.SuccessCount);
+					TestEqual("Failed count is unchanged", pData-&gt;FailedCount, OriginalData.FailedCount);
+					TestEqual("Accepted time is unchanged", pData-&gt;AcceptedTime, OriginalData.AcceptedTime);
+					TestEqual("Completed time is unchanged", pData-&gt;CompletedTime, OriginalData.CompletedTime);</span>
+				}
+<span style = "background-color:#dfd">			};
+			TestFalse("Missing node cannot reset stale data", pQuestManager-&gt;AcceptQuest(QuestInfo, nullptr, true));
+			CheckStaleData();
+			for (bool bIsSuccess : { true, false })</span>
+			{
+<span style = "background-color:#dfd">				TestFalse("Missing node cannot be completed",</span>
+					pQuestManager-&gt;CompleteQuest(QuestInfo, nullptr, bIsSuccess, true));
+<span style = "background-color:#dfd">				CheckStaleData();
+				pQuestManager-&gt;ForceAcceptCompleteQuestAndDependence(QuestInfo, bIsSuccess);
+				CheckStaleData();</span>
+			}
+<span style = "background-color:#dfd">			TestEqual("Missing node emits no accept events", AcceptEvents, 0);
+			TestEqual("Missing node emits no complete events", CompleteEvents, 0);
+			TestEqual("Missing node emits no reward events", RewardEvents, 0);
+			TestEqual("Missing node emits no state events", StateEvents, 0);
+		});
+	});</span>
+
+<span style = "background-color:#dfd">	Describe(HorizonQuestDemoMapPath.GetLongPackageName(), [&amp;]()
+	{
+		LatentBeforeEach([this](const FDoneDelegate&amp; Done)</span>
+		{
+			MapOpenFixture.Open(HorizonQuestDemoMapPath.GetLongPackageName(), Done, *this);
+		});
+
+<span style = "background-color:#dfd">		BeforeEach([&amp;]()
+		{</span>
+
+<span style = "background-color:#dfd">			auto pWorld = GetAnyGameWorld();</span>
+
+<span style = "background-color:#dfd">			TArray&lt;AActor*&gt; actors;
+			UGameplayStatics::GetAllActorsWithInterface(pWorld, UHorizonQuestContextInterface::StaticClass(), actors);</span>
+
+<span style = "background-color:#dfd">			for (auto&amp; it : actors)</span>
+			{
+<span style = "background-color:#dfd">				FSoftClassPath currentClassPath{ it-&gt;GetClass() };
+				auto currentClassPathPackageName = currentClassPath.GetLongPackageName();
+				auto actorName = it-&gt;GetName();
+				if (currentClassPathPackageName == CharacterClassPath_NPC_Demo1.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo1 = it;
+				}
+				else if (currentClassPathPackageName == CharacterClassPath_NPC_Demo2.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo2 = it;
+				}
+				else if (currentClassPathPackageName == CharacterClassPath_NPC_Demo3.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo3 = it;
+				}
+				else if (currentClassPathPackageName == CharacterClassPath_NPC_Demo4.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo4 = it;
+				}
+				else if (currentClassPathPackageName == CharacterClassPath_NPC_Demo5.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo5 = it;
+				}
+				else if (currentClassPathPackageName == CharacterClassPath_NPC_Demo6.GetLongPackageName())</span>
+				{
+<span style = "background-color:#dfd">					NPC_Demo6 = it;
+				}
+				else if (actorName == "BP_QuestTriggerButton_SQ002_Step1_1")</span>
+				{
+<span style = "background-color:#dfd">					BP_QuestTriggerButton_SQ002_Step1_1 = it;
+				}
+				else if (actorName == "BP_QuestTriggerButton_SQ002_Step1_2")</span>
+				{
+<span style = "background-color:#dfd">					BP_QuestTriggerButton_SQ002_Step1_2 = it;
+				}
+				else if(actorName == "BP_QuestTriggerButton_MQ002_Success")</span>
+				{
+<span style = "background-color:#dfd">					BP_QuestTriggerButton_MQ002_Success = it;</span>
+				}
+	
+
+<span style = "background-color:#dfd">			}
+			auto pPlayerController = UGameplayStatics::GetPlayerControllerFromID(pWorld, 0);
+			QuestManagerWeakPtr = UHorizonQuestLibrary::GetQuestManager(pPlayerController);</span>
+
+<span style = "background-color:#dfd">			TestNotNull("NPC_Demo1", NPC_Demo1.GetObject());
+			TestNotNull("NPC_Demo2", NPC_Demo2.GetObject());
+			TestNotNull("NPC_Demo3", NPC_Demo3.GetObject());
+			TestNotNull("NPC_Demo4", NPC_Demo4.GetObject());
+			TestNotNull("NPC_Demo5", NPC_Demo5.GetObject());
+			TestNotNull("NPC_Demo6", NPC_Demo6.GetObject());</span>
+			//TestTrue("TriggerVolume_QuestAll", TriggerVolume_QuestAll.IsValid());
+<span style = "background-color:#dfd">			TestNotNull("QuestManager", QuestManagerWeakPtr.Get());
+			if (QuestManagerWeakPtr.IsValid())</span>
+			{
+<span style = "background-color:#dfd">				QuestManagerWeakPtr-&gt;ClearArchiveData();</span>
+
+			}
+<span style = "background-color:#dfd">		});</span>
+
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Check if we can accept and finish a quest", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);
+			TestTrue("Quest QuestInfo_MQ001 is a valid Quest", QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001) == EHorizonQuestState::Init);
+			TestTrue("Quest QuestInfo_MQ001 Should be acceptable", QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo1));
+			TestTrue("Quest QuestInfo_MQ001 is in progress", QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_MQ001));
+			TestTrue("Quest QuestInfo_MQ001 is completed", QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo2));
+			TestTrue("Quest QuestInfo_MQ001 is success", QuestManagerWeakPtr-&gt;IsQuestSuccess(QuestInfo_MQ001));</span>
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Dispatches accurate native quest events", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestNotNull("QuestGraph", pQuestGraph);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			TArray&lt;EHorizonQuestState&gt; PreviousStates;
+			TArray&lt;EHorizonQuestState&gt; CurrentStates;
+			TArray&lt;EHorizonQuestState&gt; DataStates;
+			int32 CompletionCount = 0;
+			FName CompletedQuestID;
+			UObject* CompletionContext = nullptr;
+			bool bCompletionSucceeded = false;</span>
+
+<span style = "background-color:#dfd">			const FDelegateHandle StateChangedHandle = QuestManagerWeakPtr-&gt;OnQuestStateChangedEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestGraphNodeData&amp; InGraphNodeData,
+					EHorizonQuestState InPreviousState, EHorizonQuestState InCurrentState)
+<span style = "background-color:#dfd">				{
+					if (InGraphNodeData.QuestID == QuestInfo_MQ001.QuestRowHandle.RowName)</span>
+					{
+<span style = "background-color:#dfd">						PreviousStates.Add(InPreviousState);
+						CurrentStates.Add(InCurrentState);
+						DataStates.Add(InGraphNodeData.QuestState);</span>
+					}
+<span style = "background-color:#dfd">				});</span>
+
+<span style = "background-color:#dfd">			const FDelegateHandle CompletedHandle = QuestManagerWeakPtr-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+				[&amp;](const FHorizonQuestInfo&amp; InQuestInfo,
+					TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIsSuccess)
+				{
+					if (InQuestInfo.QuestRowHandle.RowName == QuestInfo_MQ001.QuestRowHandle.RowName)
+					{
+						++CompletionCount;
+						CompletedQuestID = InQuestInfo.QuestRowHandle.RowName;
+						CompletionContext = InQuestContext.GetObject();
+						bCompletionSucceeded = bIsSuccess;
+					}
+				});
+
+<span style = "background-color:#dfd">			const bool bAccepted = QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo1);
+			const bool bCompleted = QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo2);</span>
+
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;OnQuestStateChangedEventNative.Remove(StateChangedHandle);
+			QuestManagerWeakPtr-&gt;OnCompleteQuestEventNative.Remove(CompletedHandle);</span>
+
+<span style = "background-color:#dfd">			TestTrue("MQ001 is accepted", bAccepted);
+			TestTrue("MQ001 is completed", bCompleted);
+			TestEqual("MQ001 state transition count", PreviousStates.Num(), 2);
+			TestEqual("MQ001 completion event count", CompletionCount, 1);</span>
+
+<span style = "background-color:#dfd">			if (PreviousStates.Num() == 2 &amp;&amp; CurrentStates.Num() == 2 &amp;&amp; DataStates.Num() == 2)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual("Accept previous state", PreviousStates[0], EHorizonQuestState::Init);
+				TestEqual("Accept current state", CurrentStates[0], EHorizonQuestState::InProgress);
+				TestEqual("Accept callback data state", DataStates[0], CurrentStates[0]);
+				TestEqual("Complete previous state", PreviousStates[1], EHorizonQuestState::InProgress);
+				TestEqual("Complete current state", CurrentStates[1], EHorizonQuestState::Success);
+				TestEqual("Complete callback data state", DataStates[1], CurrentStates[1]);</span>
+			}
+
+<span style = "background-color:#dfd">			TestEqual("Completed quest ID", CompletedQuestID, QuestInfo_MQ001.QuestRowHandle.RowName);
+			TestEqual("Completion context", CompletionContext, NPC_Demo2.GetObject());
+			TestTrue("Completion outcome", bCompletionSucceeded);
+		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Propagates the quest trigger volume force setting", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestNotNull("QuestGraph", pQuestGraph);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			UWorld* pWorld = GetAnyGameWorld();
+			TestNotNull("GameWorld", pWorld);
+			AHorizonQuestTriggerVolume* pTriggerVolume = pWorld</span>
+				? pWorld-&gt;SpawnActor&lt;AHorizonQuestTriggerVolume&gt;()
+				: nullptr;
+<span style = "background-color:#dfd">			TestNotNull("QuestTriggerVolume", pTriggerVolume);
+			if (!pTriggerVolume)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			pTriggerVolume-&gt;QuestInfo = QuestInfo_MQ001;</span>
+			pTriggerVolume-&gt;QuestTriggerType = EHorizonQuestTriggerType::Accept;
+			pTriggerVolume-&gt;bForce = false;
+
+<span style = "background-color:#dfd">			TestFalse("Checked trigger rejects the wrong quest context",</span>
+				pTriggerVolume-&gt;TriggerQuest(QuestManagerWeakPtr.Get()));
+<span style = "background-color:#dfd">			TestEqual("Checked trigger leaves MQ001 unaccepted",</span>
+				QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001), EHorizonQuestState::Init);
+
+			pTriggerVolume-&gt;bForce = true;
+<span style = "background-color:#dfd">			TestTrue("Forced trigger bypasses the quest context check",</span>
+				pTriggerVolume-&gt;TriggerQuest(QuestManagerWeakPtr.Get()));
+<span style = "background-color:#dfd">			TestEqual("Forced trigger accepts MQ001",</span>
+				QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001), EHorizonQuestState::InProgress);
+
+<span style = "background-color:#dfd">			pTriggerVolume-&gt;Destroy();
+		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Honors the debug tile force setting", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestNotNull("QuestGraph", pQuestGraph);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			auto pPlayerController = UGameplayStatics::GetPlayerControllerFromID(GetAnyGameWorld(), 0);
+			TestNotNull("PlayerController", pPlayerController);
+			TStrongObjectPtr&lt;UHorizonQuestDebugListIItemWidget&gt; HostWidget(</span>
+				pPlayerController
+					? CreateWidget&lt;UHorizonQuestDebugListIItemWidget&gt;(
+						pPlayerController, UHorizonQuestDebugListIItemWidget::StaticClass())
+					: nullptr);
+			UHorizonQuestDebugListIItemWidget* pHostWidget = HostWidget.Get();
+<span style = "background-color:#dfd">			TestNotNull("DebugTileHostWidget", pHostWidget);
+			if (!pHostWidget || !pHostWidget-&gt;WidgetTree)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonQuestDebugTileView* pDebugTileView =</span>
+				pHostWidget-&gt;WidgetTree-&gt;ConstructWidget&lt;UHorizonQuestDebugTileView&gt;();
+<span style = "background-color:#dfd">			TestNotNull("DebugTileView", pDebugTileView);
+			if (!pDebugTileView)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			pHostWidget-&gt;WidgetTree-&gt;RootWidget = pDebugTileView;
+			pDebugTileView-&gt;QuestTriggerType = EHorizonQuestTriggerType::Accept;
+			pDebugTileView-&gt;TakeWidget();
+			TestTrue("Debug tile click handler is bound",</span>
+				pDebugTileView-&gt;OnItemClicked().IsBoundToObject(pDebugTileView));
+
+<span style = "background-color:#dfd">			UHorizonQuestDebugListIItemObject* pItem = nullptr;
+			for (UObject* pListItem : pDebugTileView-&gt;GetListItems())</span>
+			{
+<span style = "background-color:#dfd">				auto pCandidate = Cast&lt;UHorizonQuestDebugListIItemObject&gt;(pListItem);
+				if (pCandidate &amp;&amp; pCandidate-&gt;QuestInfo.QuestRowHandle.RowName ==</span>
+					QuestInfo_MQ001.QuestRowHandle.RowName)
+				{
+<span style = "background-color:#dfd">					pItem = pCandidate;</span>
+					break;
+				}
+			}
+<span style = "background-color:#dfd">			TestNotNull("MQ001DebugTileItem", pItem);
+			if (!pItem)</span>
+			{
+<span style = "background-color:#fdd">				pDebugTileView-&gt;OnItemClicked().RemoveAll(pDebugTileView);</span>
+				pHostWidget-&gt;ReleaseSlateResources(true);
+<span style = "background-color:#fdd">				pHostWidget-&gt;WidgetTree-&gt;RootWidget = nullptr;</span>
+				return;
+			}
+
+			pDebugTileView-&gt;bForce = false;
+<span style = "background-color:#dfd">			pDebugTileView-&gt;OnItemClicked().Broadcast(pItem);
+			TestEqual("Checked debug tile leaves MQ001 unaccepted",</span>
+				QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001), EHorizonQuestState::Init);
+
+			pDebugTileView-&gt;bForce = true;
+<span style = "background-color:#dfd">			pDebugTileView-&gt;OnItemClicked().Broadcast(pItem);
+			TestEqual("Forced debug tile accepts MQ001",</span>
+				QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001), EHorizonQuestState::InProgress);
+
+<span style = "background-color:#dfd">			pDebugTileView-&gt;OnItemClicked().RemoveAll(pDebugTileView);
+			pHostWidget-&gt;ReleaseSlateResources(true);
+			pHostWidget-&gt;WidgetTree-&gt;RootWidget = nullptr;
+		});</span>
+
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Check Accept/Complete Context", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+	
+			// Because we provide wrong context, the quest should failed to be accepted, so it should not be in progress state.	
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, nullptr);
+			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo2);
+			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo3);
+			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo4);
+			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo5);
+			TestFalse("WrongContext Test: Quest QuestInfo_MQ001 IsQuestInProgress", </span>
+					QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_MQ001));
+			
+
+			// Now we accept Quest with correct Quest Context, so the quest should be change it state to InProgress
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo1);
+			TestTrue("CorrectContext Test: Quest QuestInfo_MQ001 IsQuestInProgress",</span>
+				QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_MQ001));
+
+			// Because we provide wrong context, the quest should failed to be completed
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, nullptr, true);
+			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo1, true);
+			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo3, true);
+			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo4, true);
+			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo5, true);
+			TestFalse("WrongContext Test: Quest QuestInfo_MQ001 IsQuestCompleted", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));</span>
+
+			// Now we Complete Quest with correct Quest Context, so the quest should be change it state to Success
+			{
+<span style = "background-color:#dfd">				QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo2, true);
+				TestTrue("CorrectContext Test: Quest QuestInfo_MQ001 IsQuestCompleted", QuestManagerWeakPtr-&gt;IsQuestSuccess(QuestInfo_MQ001));</span>
+			}
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Check if save load quest works", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+			// Save Current Quest State
+<span style = "background-color:#dfd">			FHorizonQuestArchiveData data;
+			QuestManagerWeakPtr-&gt;GetArchiveData(data);</span>
+
+			// Before Quest Completed, all quest should not be completed
+<span style = "background-color:#dfd">			TestFalse("Quest QuestInfo_MQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+			TestFalse("Quest QuestInfo_SQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ001));
+			TestFalse("Quest QuestInfo_MQ002 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ002));</span>
+
+			// Force Complete all Quests and it's dependence
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;ForceAcceptCompleteQuestAndDependence(QuestInfo_SQ002, true);</span>
+
+			// Now all quest are completed
+<span style = "background-color:#dfd">			TestTrue("Quest QuestInfo_MQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+			TestTrue("Quest QuestInfo_SQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ001));
+			TestTrue("Quest QuestInfo_MQ002 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ002));</span>
+
+			// Load Previous saved Quest State
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;SetArchiveData(data);</span>
+
+			// After Load, all quest should not be completed
+<span style = "background-color:#dfd">			TestFalse("Quest QuestInfo_MQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+			TestFalse("Quest QuestInfo_SQ001 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ001));
+			TestFalse("Quest QuestInfo_MQ002 IsQuestSuccess", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ002));</span>
+
+<span style = "background-color:#dfd">		});</span>
+
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Check SQ002 steps Auto Accept/Complete ", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+			// Complete all SQ002's dependency
+			{
+<span style = "background-color:#dfd">				QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, nullptr, true);
+				QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, nullptr, true, true);
+				QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_SQ001, nullptr, true);
+				QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_SQ001, nullptr, true, true);</span>
+			}
+			// Check if bAutoAcceptQuestStepOnQuestAccepted works
+			{
+<span style = "background-color:#dfd">				QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_SQ002, NPC_Demo4);
+				TestTrue("Quest QuestInfo_SQ002_Step1_1 is in progress",</span>
+					QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_SQ002_Step1_1));
+<span style = "background-color:#dfd">				TestTrue("Quest QuestInfo_SQ002_Step1_2 is in progress",</span>
+					QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_SQ002_Step1_2));
+			}
+
+			// Trigger Quest Flag 5 time will complete Step1_1, the logic are implemented in 
+			// /Game/_HorizonQuestDemo/_Subsystem/Interact/Blueprint/BP_QuestTriggerButton
+<span style = "background-color:#dfd">			auto pPlayerController = UGameplayStatics::GetPlayerControllerFromID(GetAnyGameWorld(), 0);</span>
+			for (int32 i = 0; i &lt; 5; ++i)
+			{
+<span style = "background-color:#dfd">				IHorizonQuestContextInterface::Execute_TriggerQuest(BP_QuestTriggerButton_SQ002_Step1_1.GetObject(), pPlayerController);</span>
+			}
+			//QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_SQ002_Step1_1, BP_QuestTriggerButton_SQ002_Step1_1, true, false);
+
+			// Check if bAutoAcceptNextQuestOnQuestCompleted works
+<span style = "background-color:#dfd">			TestTrue("Quest QuestInfo_SQ002_Step2 is in progress",</span>
+				QuestManagerWeakPtr-&gt;IsQuestInProgress(QuestInfo_SQ002_Step2));
+
+
+			// Try complete SQ002's Step
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_SQ002_Step2, NPC_Demo4, true);</span>
+
+			// If all Quest Step are completed, SuperQuest should also in completed state
+<span style = "background-color:#dfd">			TestTrue("Quest QuestInfo_SQ002 is Completed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_SQ002));
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Force Complete All Quest.Success", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;ForceAcceptCompleteAllQuest(true);</span>
+
+<span style = "background-color:#dfd">			TestTrue("QuestGraphis Completed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphCompleted());
+<span style = "background-color:#dfd">			TestTrue("QuestGraphis Success",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphSuccess());
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Force Complete All Quest.Failed", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;ForceAcceptCompleteAllQuest(false);</span>
+
+<span style = "background-color:#dfd">			TestTrue("QuestGraphis Completed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphCompleted());
+
+<span style = "background-color:#dfd">			TestTrue("QuestGraphis failed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphFailed());
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Library Force Complete All Quest preserves failed outcome", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestNotNull("QuestGraph", pQuestGraph);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			UHorizonQuestLibrary::ForceCompleteAllQuest(QuestManagerWeakPtr.Get(), pQuestGraph, nullptr, false);</span>
+
+<span style = "background-color:#dfd">			TestTrue("Failed library force-complete finishes the graph",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphCompleted());
+<span style = "background-color:#dfd">			TestTrue("Failed library force-complete preserves the requested outcome",</span>
+				QuestManagerWeakPtr-&gt;IsQuestGraphFailed());
+<span style = "background-color:#dfd">		});</span>
+
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".DropQuest", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;ForceAcceptCompleteAllQuest(true);
+			TestTrue("QuestGraphis Completed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+<span style = "background-color:#dfd">			QuestManagerWeakPtr-&gt;DropQuest(QuestInfo_MQ001);
+			TestFalse("QuestGraphis Completed",</span>
+				QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+
+<span style = "background-color:#dfd">			TestEqual("GetQuestState(QuestInfo_MQ001)", QuestManagerWeakPtr-&gt;GetQuestState(QuestInfo_MQ001), EHorizonQuestState::Init);</span>
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Check Quest progress", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);</span>
+
+
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allAcceptableQuest;
+				QuestManagerWeakPtr-&gt;GetAllAcceptableQuest(NPC_Demo1, true, allAcceptableQuest);
+				TestEqual("GetAllAcceptableQuest(NPC_Demo1)", allAcceptableQuest.Num(), 1);
+			}</span>
+
+
+			// Test After Accept QuestInfo_MQ001
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allAcceptableQuest;
+				QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ001, NPC_Demo1);
+				QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_SQ001, NPC_Demo3);
+				QuestManagerWeakPtr-&gt;GetAllAcceptableQuest(NPC_Demo1, true, allAcceptableQuest);
+				TestEqual("GetAllAcceptableQuest(NPC_Demo1)", allAcceptableQuest.Num(), 0);</span>
+
+
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allInprogressQuest_AcceptFrom;
+				QuestManagerWeakPtr-&gt;GetAllInprogressQuestWithContext_AcceptedFrom(NPC_Demo1, true, allInprogressQuest_AcceptFrom);
+				TestEqual("GetAllInprogressQuestWithContext_AcceptedFrom(NPC_Demo1)", allInprogressQuest_AcceptFrom.Num(), 1);
+				TArray&lt;FHorizonQuestInfo&gt;  allInprogressQuest_CompletedBy;
+				QuestManagerWeakPtr-&gt;GetAllInprogressQuestWithContext_CompleteBy(NPC_Demo2, true, allInprogressQuest_CompletedBy);
+				TestEqual("GetAllInprogressQuestWithContext_CompleteBy(NPC_Demo2)", allInprogressQuest_CompletedBy.Num(), 1);
+				TestEqual("GetAllInprogressQuestWithContext_CompleteBy(NPC_Demo2)", allInprogressQuest_CompletedBy.Num(), 1);
+				TArray&lt;FHorizonQuestInfo&gt; allInprogressQuest;
+				QuestManagerWeakPtr-&gt;GetAllInprogressQuest(true, allInprogressQuest);
+				TestEqual("GetAllInprogressQuest", allInprogressQuest.Num(), 2);
+			}</span>
+
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allCompletableQuest;
+				QuestManagerWeakPtr-&gt;GetAllCompletableQuest(NPC_Demo2, true, allCompletableQuest);
+				TestEqual("GetAllCompletableQuest(NPC_Demo2)", allCompletableQuest.Num(), 1);
+				TArray&lt;FHorizonQuestInfo&gt; allCompletedQuest;
+				QuestManagerWeakPtr-&gt;GetAllCompletedQuestWithContext(NPC_Demo2, true, allCompletedQuest);
+				TestEqual("GetAllCompletableQuest(NPC_Demo2)", allCompletedQuest.Num(), 0);
+			}</span>
+
+			// Test After Complete QuestInfo_MQ001
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allCompletableQuest;
+				QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ001, NPC_Demo2);
+				QuestManagerWeakPtr-&gt;GetAllCompletableQuest(NPC_Demo2, true, allCompletableQuest);
+				TestEqual("GetAllCompletableQuest(NPC_Demo1)", allCompletableQuest.Num(), 0);
+				TArray&lt;FHorizonQuestInfo&gt; allCompletedQuest;
+				QuestManagerWeakPtr-&gt;GetAllCompletedQuestWithContext(NPC_Demo2, true, allCompletedQuest);
+				TestEqual("GetAllCompletableQuest(NPC_Demo2)", allCompletedQuest.Num(), 1);</span>
+
+<span style = "background-color:#dfd">				TestTrue("IsQuestSuccess(QuestInfo_MQ001)", QuestManagerWeakPtr-&gt;IsQuestSuccess(QuestInfo_MQ001));
+				TestFalse("IsQuestFailed(QuestInfo_MQ001)", QuestManagerWeakPtr-&gt;IsQuestFailed(QuestInfo_MQ001));
+				TestTrue("IsQuestCompleted(QuestInfo_MQ001)", QuestManagerWeakPtr-&gt;IsQuestCompleted(QuestInfo_MQ001));
+			}</span>
+
+			// Check all not completed quests
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allNotCompletedQuest_includeStep;
+				QuestManagerWeakPtr-&gt;GetAllNotCompletedQuest(true, allNotCompletedQuest_includeStep);
+				TestEqual("allNotCompletedQuest_includeStep", allNotCompletedQuest_includeStep.Num(), 6);</span>
+
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allNotCompletedQuest;
+				QuestManagerWeakPtr-&gt;GetAllNotCompletedQuest(false, allNotCompletedQuest);
+				TestEqual("GetAllNotCompletedQuest", allNotCompletedQuest.Num(), 3);</span>
+
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allNotCompletedQuest_NPC_Demo4;
+				QuestManagerWeakPtr-&gt;GetAllNotCompletedQuestWithContext(NPC_Demo4, true, allNotCompletedQuest_NPC_Demo4);</span>
+
+<span style = "background-color:#dfd">				TestEqual("GetAllNotCompletedQuestWithContext(NPC_Demo2)", allNotCompletedQuest_NPC_Demo4.Num(), 2);
+			}</span>
+
+			// Check all success quests
+			{
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allSuccessQuest;</span>
+	
+<span style = "background-color:#dfd">				QuestManagerWeakPtr-&gt;GetAllSuccessQuest(true, allSuccessQuest);
+				TestEqual("GetAllSuccessQuest", allSuccessQuest.Num(), 1);</span>
+
+<span style = "background-color:#dfd">				TArray&lt;FHorizonQuestInfo&gt; allSuccessQuest_Demo3;
+				QuestManagerWeakPtr-&gt;GetAllSuccessQuestWithContext(NPC_Demo3, true, allSuccessQuest_Demo3);
+				TestEqual("GetAllSuccessQuest(NPC_Demo3)", allSuccessQuest_Demo3.Num(), 0);
+			}</span>
+			
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It(QuestGraph_Main.GetLongPackageName() + ".Test Repeat Quest", [&amp;]()
+		{
+			auto pQuestGraph = Cast&lt;UHorizonQuestGraph&gt;(QuestGraph_Main.TryLoad());
+			TestTrue("pQuestGraph", pQuestGraph != nullptr);
+			QuestManagerWeakPtr-&gt;SetQuestGraph(pQuestGraph);
+			auto pPlayerState = Cast&lt;APlayerState&gt;(QuestManagerWeakPtr-&gt;GetOwner());</span>
+			if(!pPlayerState)
+			{ 
+<span style = "background-color:#dfd">				auto pGameState = Cast&lt;AGameState&gt;(QuestManagerWeakPtr-&gt;GetOwner());</span>
+				if(pGameState)
+				{
+<span style = "background-color:#dfd">					if(pGameState-&gt;PlayerArray.Num() &gt; 0)</span>
+					{
+<span style = "background-color:#dfd">						pPlayerState = pGameState-&gt;PlayerArray[0];</span>
+					}
+				}
+			}
+<span style = "background-color:#dfd">			if(pPlayerState)</span>
+			{ 
+<span style = "background-color:#dfd">				pPlayerState-&gt;SetScore(0);</span>
+			}
+<span style = "background-color:#dfd">			TestNotNull("pPlayerState", pPlayerState);</span>
+
+			{
+<span style = "background-color:#dfd">				TestTrue("UHorizonQuestLibrary::IsQuestInfoValid(QuestInfo_MQ001)", UHorizonQuestLibrary::IsQuestInfoValid(QuestInfo_MQ001));
+				TestTrue("UHorizonQuestLibrary::IsQuestInfoValid(QuestInfo_MQ002)", UHorizonQuestLibrary::IsQuestInfoValid(QuestInfo_MQ002));
+				QuestManagerWeakPtr-&gt;ForceAcceptCompleteQuestAndDependence(QuestInfo_MQ001);</span>
+				int32 numRepeat =  100;
+				for(int32 i = 0; i &lt; numRepeat; ++i)
+				{ 
+<span style = "background-color:#dfd">					UE_HORIZONQUEST_LOG("numRepeat: %d", i);
+					QuestManagerWeakPtr-&gt;AcceptQuest(QuestInfo_MQ002, NPC_Demo6);
+					QuestManagerWeakPtr-&gt;CompleteQuest(QuestInfo_MQ002, BP_QuestTriggerButton_MQ002_Success);</span>
+				}
+
+				bool bIsDataExists_MQ002 = false;
+<span style = "background-color:#dfd">				FHorizonQuestGraphNodeData graphNodeData_MQ002 = QuestManagerWeakPtr-&gt;BP_GetQuestData(QuestInfo_MQ002, bIsDataExists_MQ002);
+				auto pGraphNode = QuestManagerWeakPtr-&gt;GetQuestGraphNode(QuestInfo_MQ002);
+				TestNotNull("GetQuestGraphNode(QuestInfo_MQ002)", pGraphNode);
+				TestTrue("BP_GetQuestData(QuestInfo_MQ002)", bIsDataExists_MQ002);</span>
+
+<span style = "background-color:#dfd">				TestEqual("graphNodeData_MQ002.SuccessCount", graphNodeData_MQ002.SuccessCount, numRepeat);</span>
+				
+				{
+<span style = "background-color:#dfd">					if(pPlayerState)</span>
+					{ 
+<span style = "background-color:#dfd">						int32 currentScore = pPlayerState-&gt;GetScore();</span>
+					// currentScore = AcceptReward + CompleteReward
+<span style = "background-color:#dfd">						TestEqual("currentScore", currentScore, 1 * numRepeat + 100 * numRepeat);</span>
+					}
+				}
+			}
+<span style = "background-color:#dfd">		});
+		AfterEach([this]()</span>
+		{
+			MapOpenFixture.Cleanup();
+		});
+
+
+<span style = "background-color:#dfd">	});
+}</span>
+
+
+
+#endif //WITH_DEV_AUTOMATION_TESTS</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

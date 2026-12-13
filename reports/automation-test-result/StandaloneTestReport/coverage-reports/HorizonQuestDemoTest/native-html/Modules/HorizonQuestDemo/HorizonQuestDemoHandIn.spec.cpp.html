@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestDemoHandIn.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "NeutralQuestHostFixture.h"
+#include "NeutralQuestHandIn.h"
+
+#include "Misc/AutomationTest.h"
+
+namespace
+{
+constexpr EAutomationTestFlags HandInTestFlags =
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask;
+
+void MakeFactsReady(FNeutralQuestHostFixture&amp; Fixture)
+{
+    Fixture.Context-&gt;RecordInteraction();
+    Fixture.Context-&gt;SetProviderState(true, true);
+}
+}
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInEligibilityTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInEligibilityTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    TestTrue(TEXT("Parent activates the step"), Fixture.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; HandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Host binds the active step"),</span>
+        HandIn-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+<span style = "background-color:#dfd">    const FGuid Token = HandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("Accepted step has a host operation token"), Token.IsValid());
+    MakeFactsReady(Fixture);</span>
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("First eligibility query succeeds"), HandIn-&gt;CanSubmit(Token));
+    TestTrue(TEXT("Repeated eligibility query remains true"), HandIn-&gt;CanSubmit(Token));
+    TestTrue(TEXT("Query leaves the quest in progress"), Fixture.Manager-&gt;IsQuestInProgress(Fixture.StepInfo));
+    TestEqual(TEXT("Query does not issue a reward"), Fixture.Context-&gt;GetRewardCount(), 0);
+    HandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInCheckedRetryTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInCheckedRetryTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    TestTrue(TEXT("Parent activates the step"), Fixture.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; HandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Hand-in binds"), HandIn-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+    const FGuid Token = HandIn-&gt;GetOperationToken();
+    MakeFactsReady(Fixture);
+    TestTrue(TEXT("Query is initially eligible"), HandIn-&gt;CanSubmit(Token));</span>
+
+<span style = "background-color:#dfd">    Fixture.Context-&gt;SetProviderState(true, false);
+    TestFalse(TEXT("Checked completion rejects changed facts"), HandIn-&gt;Submit(Token));
+    TestTrue(TEXT("Rejected hand-in remains in progress"), Fixture.Manager-&gt;IsQuestInProgress(Fixture.StepInfo));
+    TestEqual(TEXT("Rejected hand-in issues no reward"), Fixture.Context-&gt;GetRewardCount(), 0);
+    TestFalse(TEXT("Current false fact is not eligible"), HandIn-&gt;CanSubmit(Token));</span>
+
+<span style = "background-color:#dfd">    Fixture.Context-&gt;SetProviderState(true, true);
+    TestTrue(TEXT("Same active operation may retry after checked rejection"), HandIn-&gt;CanSubmit(Token));
+    TestTrue(TEXT("Checked completion succeeds after facts recover"), HandIn-&gt;Submit(Token));
+    TestTrue(TEXT("Quest completed successfully"), Fixture.Manager-&gt;IsQuestSuccess(Fixture.StepInfo));
+    TestEqual(TEXT("Successful hand-in grants one reward"), Fixture.Context-&gt;GetRewardCount(), 1);
+    TestFalse(TEXT("Consumed token cannot submit again"), HandIn-&gt;Submit(Token));
+    HandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInReentrantTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInReentrantTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    TestTrue(TEXT("Parent activates the step"), Fixture.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; HandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());</span>
+<span style = "background-color:#fdd">    TestTrue(TEXT("Hand-in binds"), HandIn-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));</span>
+<span style = "background-color:#dfd">    MakeFactsReady(Fixture);
+    const FGuid Token = HandIn-&gt;GetOperationToken();
+    int32 CompletionCallbacks = 0;
+    int32 SuccessfulReentries = 0;
+    Fixture.Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+        [&amp;HandIn, &amp;Token, &amp;CompletionCallbacks, &amp;SuccessfulReentries](const FHorizonQuestInfo&amp; InInfo,
+            TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+        {
+            if (InInfo.QuestRowHandle.RowName == FNeutralQuestHostFixture::StepId)
+            {
+                ++CompletionCallbacks;
+                SuccessfulReentries += HandIn-&gt;Submit(Token) ? 1 : 0;
+            }
+        });
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("Initial hand-in succeeds"), HandIn-&gt;Submit(Token));
+    TestFalse(TEXT("Duplicate callback cannot submit"), HandIn-&gt;Submit(Token));
+    TestEqual(TEXT("Step completion callback fires once"), CompletionCallbacks, 1);
+    TestEqual(TEXT("Completion callback cannot reenter submission"), SuccessfulReentries, 0);
+    TestEqual(TEXT("Only one reward is granted"), Fixture.Context-&gt;GetRewardCount(), 1);
+    HandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInCancellationTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInCancellationTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Cancelled;
+    TestTrue(TEXT("Cancelled case activates"), Cancelled.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; CancelledHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Cancelled case binds"),</span>
+        CancelledHandIn-&gt;Bind(Cancelled.Manager.Get(), Cancelled.Context.Get(), Cancelled.StepInfo));
+<span style = "background-color:#dfd">    MakeFactsReady(Cancelled);
+    const FGuid CancelledToken = CancelledHandIn-&gt;GetOperationToken();
+    CancelledHandIn-&gt;CancelPendingHandIn();
+    TestFalse(TEXT("Cancelled callback is ignored"), CancelledHandIn-&gt;Submit(CancelledToken));
+    TestTrue(TEXT("Cancellation does not mutate quest state"), Cancelled.Manager-&gt;IsQuestInProgress(Cancelled.StepInfo));
+    TestEqual(TEXT("Cancellation issues no reward"), Cancelled.Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">    FNeutralQuestHostFixture Expired;
+    TestTrue(TEXT("Expiry case activates"), Expired.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; ExpiredHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Expiry case binds"),</span>
+        ExpiredHandIn-&gt;Bind(Expired.Manager.Get(), Expired.Context.Get(), Expired.StepInfo));
+<span style = "background-color:#dfd">    MakeFactsReady(Expired);
+    const FGuid ExpiredToken = ExpiredHandIn-&gt;GetOperationToken();
+    ExpiredHandIn-&gt;ExpirePendingHandIn();
+    TestFalse(TEXT("Expired callback is ignored"), ExpiredHandIn-&gt;Submit(ExpiredToken));
+    TestEqual(TEXT("Expiry issues no reward"), Expired.Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">    FNeutralQuestHostFixture Reaccepted;
+    TestTrue(TEXT("Reaccept case activates"), Reaccepted.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; ReacceptedHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Reaccept case binds"),</span>
+        ReacceptedHandIn-&gt;Bind(Reaccepted.Manager.Get(), Reaccepted.Context.Get(), Reaccepted.StepInfo));
+<span style = "background-color:#dfd">    MakeFactsReady(Reaccepted);
+    const FGuid OldToken = ReacceptedHandIn-&gt;GetOperationToken();
+    const FHorizonQuestInfo RowOnlyStep(FNeutralQuestHostFixture::StepId);
+    Reaccepted.Manager-&gt;DropQuest(RowOnlyStep);
+    TestFalse(TEXT("Row-only drop invalidates the old callback"), ReacceptedHandIn-&gt;Submit(OldToken));
+    TestTrue(TEXT("Same row may be accepted again with row-only info"),</span>
+        Reaccepted.Manager-&gt;AcceptQuest(RowOnlyStep, Reaccepted.QuestContext(), false));
+<span style = "background-color:#dfd">    const FGuid NewToken = ReacceptedHandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("Reaccept creates a distinct operation"), NewToken.IsValid() &amp;&amp; NewToken != OldToken);
+    TestFalse(TEXT("Old callback cannot complete the new operation"), ReacceptedHandIn-&gt;Submit(OldToken));
+    TestTrue(TEXT("New operation can complete"), ReacceptedHandIn-&gt;Submit(NewToken));
+    TestEqual(TEXT("New operation grants one reward"), Reaccepted.Context-&gt;GetRewardCount(), 1);
+    CancelledHandIn-&gt;Unbind();
+    ExpiredHandIn-&gt;Unbind();
+    ReacceptedHandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInRestoreTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInRestoreTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Source;
+    TestTrue(TEXT("Source activates"), Source.Activate());
+    FHorizonQuestArchiveData InProgressArchive;
+    Source.Manager-&gt;GetArchiveData(InProgressArchive);
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; SourceHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Source hand-in binds"), SourceHandIn-&gt;Bind(Source.Manager.Get(), Source.Context.Get(), Source.StepInfo));
+    MakeFactsReady(Source);
+    TestTrue(TEXT("Source completes"), SourceHandIn-&gt;Submit(SourceHandIn-&gt;GetOperationToken()));
+    FHorizonQuestArchiveData CompletedArchive;
+    Source.Manager-&gt;GetArchiveData(CompletedArchive);</span>
+
+<span style = "background-color:#dfd">    FNeutralQuestHostFixture Restored;
+    TestTrue(TEXT("Target activates before restore"), Restored.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; RestoredHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Target hand-in binds"),</span>
+        RestoredHandIn-&gt;Bind(Restored.Manager.Get(), Restored.Context.Get(), Restored.StepInfo));
+<span style = "background-color:#dfd">    const FGuid PreRestoreToken = RestoredHandIn-&gt;GetOperationToken();
+    int32 CompletionCallbacks = 0;
+    Restored.Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+        [&amp;CompletionCallbacks](const FHorizonQuestInfo&amp; InInfo,
+            TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+        {
+            if (InInfo.QuestRowHandle.RowName == FNeutralQuestHostFixture::StepId)
+            {
+                ++CompletionCallbacks;
+            }
+        });
+
+<span style = "background-color:#dfd">    RestoredHandIn-&gt;RestoreArchive(CompletedArchive);
+    TestTrue(TEXT("Completed whole-manager archive restores state"), Restored.Manager-&gt;IsQuestSuccess(Restored.StepInfo));
+    TestFalse(TEXT("Pre-restore operation is stale"), RestoredHandIn-&gt;Submit(PreRestoreToken));
+    TestFalse(TEXT("Completed restore has no pending hand-in"), RestoredHandIn-&gt;GetOperationToken().IsValid());
+    TestEqual(TEXT("Restore does not replay completion"), CompletionCallbacks, 0);
+    TestEqual(TEXT("Restore does not replay reward"), Restored.Context-&gt;GetRewardCount(), 0);</span>
+
+<span style = "background-color:#dfd">    RestoredHandIn-&gt;RestoreArchive(InProgressArchive);
+    const FGuid ResumedToken = RestoredHandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("Restored in-progress step receives a new operation"),</span>
+        ResumedToken.IsValid() &amp;&amp; ResumedToken != PreRestoreToken);
+<span style = "background-color:#dfd">    TestFalse(TEXT("Old operation cannot complete restored step"), RestoredHandIn-&gt;Submit(PreRestoreToken));
+    TestEqual(TEXT("Second restore still replays no reward"), Restored.Context-&gt;GetRewardCount(), 0);
+    MakeFactsReady(Restored);
+    TestTrue(TEXT("Fresh host action after restore can complete"), RestoredHandIn-&gt;Submit(ResumedToken));
+    TestEqual(TEXT("Only new action grants a reward"), Restored.Context-&gt;GetRewardCount(), 1);
+    TestEqual(TEXT("Only new action broadcasts completion"), CompletionCallbacks, 1);
+    SourceHandIn-&gt;Unbind();
+    RestoredHandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInIsolationTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInIsolationTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture First;
+    FNeutralQuestHostFixture Second;
+    TestTrue(TEXT("First parent activates"), First.Activate());
+    TestTrue(TEXT("Second parent activates"), Second.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; FirstHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; SecondHandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("First hand-in binds"), FirstHandIn-&gt;Bind(First.Manager.Get(), First.Context.Get(), First.StepInfo));
+    TestTrue(TEXT("Second hand-in binds"), SecondHandIn-&gt;Bind(Second.Manager.Get(), Second.Context.Get(), Second.StepInfo));
+    MakeFactsReady(First);
+    MakeFactsReady(Second);
+    const FGuid FirstToken = FirstHandIn-&gt;GetOperationToken();
+    const FGuid SecondToken = SecondHandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("Managers have distinct operation tokens"), FirstToken != SecondToken);</span>
+
+<span style = "background-color:#dfd">    int32 PresentationSkips = 0;
+    FGuid SkippedToken;
+    FirstHandIn-&gt;OnPresentationSkipped().AddLambda(</span>
+        [&amp;PresentationSkips, &amp;SkippedToken](const FGuid&amp; InToken)
+        {
+            ++PresentationSkips;
+            SkippedToken = InToken;
+        });
+<span style = "background-color:#dfd">    TestTrue(TEXT("Presentation may be skipped"), FirstHandIn-&gt;SkipPresentation(FirstToken));
+    TestEqual(TEXT("Host presentation callback fires once"), PresentationSkips, 1);
+    TestTrue(TEXT("Presentation callback receives current token"), SkippedToken == FirstToken);
+    TestTrue(TEXT("Skip does not complete the quest"), First.Manager-&gt;IsQuestInProgress(First.StepInfo));
+    TestEqual(TEXT("Skip grants no reward"), First.Context-&gt;GetRewardCount(), 0);
+    TestFalse(TEXT("First token cannot submit to second manager"), SecondHandIn-&gt;Submit(FirstToken));
+    TestFalse(TEXT("Second token cannot submit to first manager"), FirstHandIn-&gt;Submit(SecondToken));
+    TestTrue(TEXT("First manager completes independently"), FirstHandIn-&gt;Submit(FirstToken));
+    TestTrue(TEXT("Second manager remains in progress"), Second.Manager-&gt;IsQuestInProgress(Second.StepInfo));
+    TestEqual(TEXT("Second context has no reward yet"), Second.Context-&gt;GetRewardCount(), 0);
+    TestTrue(TEXT("Second manager completes with its token"), SecondHandIn-&gt;Submit(SecondToken));
+    TestEqual(TEXT("First context receives one reward"), First.Context-&gt;GetRewardCount(), 1);
+    TestEqual(TEXT("Second context receives one reward"), Second.Context-&gt;GetRewardCount(), 1);
+    FirstHandIn-&gt;Unbind();
+    SecondHandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInRepeatTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInRepeatTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;</span>
+    // Keep the parent active so the repeatable nested step may be accepted again.
+<span style = "background-color:#dfd">    Fixture.StepGraph-&gt;SuperQuestRowName = NAME_None;
+    TestTrue(TEXT("Parent activates the repeatable step"), Fixture.Activate());
+    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; HandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Hand-in binds"), HandIn-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+    MakeFactsReady(Fixture);
+    const FGuid FirstToken = HandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("First operation completes"), HandIn-&gt;Submit(FirstToken));
+    TestEqual(TEXT("First operation grants one reward"), Fixture.Context-&gt;GetRewardCount(), 1);</span>
+
+<span style = "background-color:#dfd">    TestTrue(TEXT("Completed repeatable step accepts a new round"),</span>
+        Fixture.Manager-&gt;AcceptQuest(Fixture.StepInfo, Fixture.QuestContext(), false));
+<span style = "background-color:#dfd">    const FGuid SecondToken = HandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("New round has a distinct operation"), SecondToken.IsValid() &amp;&amp; SecondToken != FirstToken);
+    TestFalse(TEXT("First callback cannot complete second round"), HandIn-&gt;Submit(FirstToken));
+    TestTrue(TEXT("Second round completes"), HandIn-&gt;Submit(SecondToken));
+    TestEqual(TEXT("Each legitimate round grants one reward"), Fixture.Context-&gt;GetRewardCount(), 2);
+    HandIn-&gt;Unbind();
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonQuestDemoHandInCallbackOrderTest,
+    "Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback", HandInTestFlags)</span>
+
+bool FHorizonQuestDemoHandInCallbackOrderTest::RunTest(const FString&amp;)
+<span style = "background-color:#dfd">{
+    FNeutralQuestHostFixture Fixture;
+    Fixture.StepGraph-&gt;SuperQuestRowName = NAME_None;
+    TestTrue(TEXT("Parent activates the repeatable step"), Fixture.Activate());</span>
+
+    // This listener intentionally registers before the hand-in observer.
+<span style = "background-color:#dfd">    int32 ReacceptCount = 0;
+    Fixture.Manager-&gt;OnCompleteQuestEventNative.AddLambda(</span>
+        [&amp;Fixture, &amp;ReacceptCount](const FHorizonQuestInfo&amp; InInfo,
+            TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool)
+<span style = "background-color:#dfd">        {
+            if (InInfo.QuestRowHandle.RowName == FNeutralQuestHostFixture::StepId &amp;&amp; ReacceptCount == 0)</span>
+            {
+<span style = "background-color:#dfd">                ReacceptCount += Fixture.Manager-&gt;AcceptQuest(Fixture.StepInfo, Fixture.QuestContext(), false) ? 1 : 0;</span>
+            }
+<span style = "background-color:#dfd">        });</span>
+
+<span style = "background-color:#dfd">    TStrongObjectPtr&lt;UHorizonQuestDemoHandIn&gt; HandIn(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    TestTrue(TEXT("Hand-in binds after the earlier completion listener"),</span>
+        HandIn-&gt;Bind(Fixture.Manager.Get(), Fixture.Context.Get(), Fixture.StepInfo));
+<span style = "background-color:#dfd">    MakeFactsReady(Fixture);
+    const FGuid FirstToken = HandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("First hand-in completes"), HandIn-&gt;Submit(FirstToken));
+    TestEqual(TEXT("Earlier completion listener reaccepts once"), ReacceptCount, 1);
+    TestTrue(TEXT("Reaccepted step is in progress"), Fixture.Manager-&gt;IsQuestInProgress(Fixture.StepInfo));
+    const FGuid SecondToken = HandIn-&gt;GetOperationToken();
+    TestTrue(TEXT("Later old-completion observer preserves new token"),</span>
+        SecondToken.IsValid() &amp;&amp; SecondToken != FirstToken);
+<span style = "background-color:#dfd">    TestFalse(TEXT("Old token cannot complete new round"), HandIn-&gt;Submit(FirstToken));
+    TestTrue(TEXT("New token completes new round"), HandIn-&gt;Submit(SecondToken));
+    TestEqual(TEXT("Each round rewards once"), Fixture.Context-&gt;GetRewardCount(), 2);
+    HandIn-&gt;Unbind();
+    return true;
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

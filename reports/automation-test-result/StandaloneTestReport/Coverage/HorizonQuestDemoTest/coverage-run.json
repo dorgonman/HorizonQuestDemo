@@ -1,0 +1,15 @@
+{
+  "outputs": {
+    "cobertura.xml": "85795d73385fde5379be3a661effc18cc31b49180563e4b6c6752efb1bd61ede",
+    "coverage-usability.txt": "0489c4b243116d3e8dd397c6ac152df496b40b9612b9eb0c8d33b85e4238c5b2",
+    "report-html/index.html": "53f824e5ec02c68c092ec3b906dbcbd2e8784ac456aa453abbb88b6f6b90ca92",
+    "summary.txt": "2cc18c8d34d460879d2a5f95a7db4a9f4005b320b9e1510dc15b9215d5e9e76d"
+  },
+  "product": "HorizonQuestDemo",
+  "reason": "expected-coverage-present",
+  "revision": "267:9887de3",
+  "run_id": "fe5b2fbff31549acad805186b8e230c1",
+  "schema": "kanobuild.coverage-run.v1",
+  "started_ns": 1795462057476463400,
+  "status": "usable"
+}

@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestFlagDataContainer.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "Data/HorizonQuestFlagDataContainer.h"
+#include "HorizonQuestFlagPrivate.h"
+#include "HorizonQuestFlagLibrary.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestFlagDataContainer)
+
+void FHorizonQuestFlagData::PreReplicatedRemove(const struct FHorizonQuestFlagDataContainer&amp; InArraySerializer)
+<span style = "background-color:#fdd">{
+	UE_HORIZONQUESTFLAG_VERBOSE("FHorizonQuestFlagData::PreReplicatedRemove: %s: %d",</span>
+			*QuestFlagID.ToString(), Count);
+<span style = "background-color:#fdd">}</span>
+
+
+
+void FHorizonQuestFlagData::PostReplicatedAdd(const struct FHorizonQuestFlagDataContainer&amp; InArraySerializer)
+<span style = "background-color:#fdd">{
+	UE_HORIZONQUESTFLAG_VERBOSE("FHorizonQuestFlagData::PostReplicatedAdd: %s: %d", </span>
+			*QuestFlagID.ToString(), Count);
+
+<span style = "background-color:#fdd">}</span>
+
+void FHorizonQuestFlagData::PostReplicatedChange(const struct FHorizonQuestFlagDataContainer&amp; InArraySerializer)
+<span style = "background-color:#fdd">{
+	UE_HORIZONQUESTFLAG_VERBOSE("FHorizonQuestFlagData::PostReplicatedChange: %s: %d",</span>
+		*QuestFlagID.ToString(), Count);
+<span style = "background-color:#fdd">}</span>
+
+FString FHorizonQuestFlagData::GetDebugString()
+<span style = "background-color:#fdd">{
+	return FString::Printf(TEXT("QuestFlagID: %s, Count: %d"), </span>
+		*QuestFlagID.ToString(), Count);
+<span style = "background-color:#fdd">}</span>
+
+FHorizonQuestFlagData* FHorizonQuestFlagDataContainer::Find(FGameplayTag InKey) const
+<span style = "background-color:#dfd">{
+	const FHorizonQuestFlagData* pResult = nullptr;
+	auto pCachedItemIndex = ItemCacheMap.Find(InKey);
+	if (pCachedItemIndex)</span>
+	{
+<span style = "background-color:#dfd">		if(*pCachedItemIndex &lt; Items.Num())</span>
+		{ 
+<span style = "background-color:#dfd">			pResult = &amp;Items[*pCachedItemIndex];</span>
+		}
+		else
+		{
+<span style = "background-color:#fdd">			ensureMsgf(false, TEXT("%d &lt; %d"), *pCachedItemIndex, Items.Num());</span>
+		}
+	}
+
+<span style = "background-color:#dfd">	if (!pResult)</span>
+	{
+
+<span style = "background-color:#dfd">		int32 itemIndex = Items.IndexOfByPredicate([InKey](const FHorizonQuestFlagData&amp; InData)</span>
+		{
+			return InData.QuestFlagID == InKey;
+		});
+
+<span style = "background-color:#dfd">		if(INDEX_NONE != itemIndex)</span>
+		{ 
+<span style = "background-color:#dfd">			pResult = &amp;Items[itemIndex];</span>
+			auto mutableThis = const_cast&lt;FHorizonQuestFlagDataContainer*&gt;(this);
+<span style = "background-color:#dfd">			mutableThis-&gt;AddCache(InKey, itemIndex);</span>
+		}
+	}
+	return const_cast&lt;FHorizonQuestFlagData*&gt;(pResult);
+<span style = "background-color:#dfd">}</span>
+
+FHorizonQuestFlagData&amp; FHorizonQuestFlagDataContainer::FindOrAdd(FGameplayTag InKey)
+<span style = "background-color:#dfd">{
+	FHorizonQuestFlagData* pResult = Find(InKey);
+	if (pResult)</span>
+	{
+		return *pResult;
+	}
+	else
+	{
+<span style = "background-color:#dfd">		FHorizonQuestFlagData newItem;
+		newItem.QuestFlagID = InKey;
+		FHorizonQuestFlagData&amp; result = Items.Add_GetRef(MoveTemp(newItem));
+		MarkArrayDirty();
+		AddCache(InKey, Items.Num() - 1);
+		return result;</span>
+	}
+
+
+<span style = "background-color:#dfd">}</span>
+
+bool FHorizonQuestFlagDataContainer::Contains(FGameplayTag InKey) const
+<span style = "background-color:#fdd">{
+	return Find(InKey) != nullptr;
+}</span>
+
+void FHorizonQuestFlagDataContainer::Remove(FGameplayTag InKey)
+<span style = "background-color:#dfd">{
+	int32 itemIndex = Items.IndexOfByPredicate([InKey](const FHorizonQuestFlagData&amp; InData)</span>
+	{
+		return InData.QuestFlagID == InKey;
+	});
+
+<span style = "background-color:#dfd">	if (itemIndex != INDEX_NONE)</span>
+	{
+<span style = "background-color:#dfd">		Items.RemoveAt(itemIndex);
+		ClearCache();
+		MarkArrayDirty();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void FHorizonQuestFlagDataContainer::Empty()
+<span style = "background-color:#dfd">{
+	Items.Empty();
+	ClearCache();
+	MarkArrayDirty();
+}</span>
+
+void FHorizonQuestFlagDataContainer::ClearCache()
+<span style = "background-color:#dfd">{
+	ItemCacheMap.Empty();
+}</span>
+
+void FHorizonQuestFlagDataContainer::AddCache(FGameplayTag InKey, int32 InItemIndex)
+<span style = "background-color:#dfd">{</span>
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	// check if InItemIndex actually in the index we expected
+<span style = "background-color:#dfd">	int32 debugItemIndex = Items.IndexOfByPredicate([InKey](const FHorizonQuestFlagData&amp; InData)</span>
+	{
+		return InData.QuestFlagID == InKey;
+	});
+<span style = "background-color:#dfd">	ensure(InItemIndex == debugItemIndex);</span>
+#endif
+<span style = "background-color:#dfd">	ItemCacheMap.Add(InKey, InItemIndex);
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

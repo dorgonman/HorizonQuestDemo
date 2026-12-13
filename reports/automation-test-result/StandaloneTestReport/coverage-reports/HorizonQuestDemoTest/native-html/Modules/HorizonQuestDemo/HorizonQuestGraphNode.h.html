@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestGraphNode.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#pragma once
+
+// Core
+#include "CoreMinimal.h"
+
+// CoreUObject
+#include "Templates/SubclassOf.h"
+
+// Engine
+#include "EdGraph/EdGraphNode.h"
+#include "Engine/DataTable.h"
+
+// GameplayTags
+#include "GameplayTagContainer.h"
+
+// HorizonQuest
+#include "DataTable/HorizonQuestTableRow.h"
+#include "HorizonQuestType.h"
+#include "Interface/HorizonQuestContextInterface.h"
+#include "HorizonQuestGraphNode.generated.h"
+
+
+class UHorizonQuestGraph;
+class UHorizonQuestGraphNode;
+class UHorizonQuestGraphEdge;
+/**
+ * 
+ */
+UCLASS(Blueprintable, BlueprintType)
+class HORIZONQUEST_API UHorizonQuestGraphNode : public UObject
+{
+	GENERATED_BODY()
+	friend class UEdGraphSchema_HorizonQuestGraph;
+public:
+	UHorizonQuestGraphNode();
+
+
+#if 1 // Graph
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Graph")
+	virtual UHorizonQuestGraphEdge* GetIncomingEdge(UHorizonQuestGraphNode* InParentNode);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Graph")
+	virtual UHorizonQuestGraphEdge* GetOutcomingEdge(UHorizonQuestGraphNode* InChildNode);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Graph")
+	virtual bool IsLeafNode() const;
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Quest|Graph")
+	virtual UHorizonQuestGraph* GetGraph() const;
+
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "HorizonPlugin|Quest|Graph")
+	FText GetDescription() const;
+	virtual FText GetDescription_Implementation() const;
+
+
+	virtual bool HasError() const;
+
+public:
+#if WITH_EDITOR
+	virtual FLinearColor GetBackgroundColor() const;
+
+	virtual FText GetNodeTitle(ENodeTitleType::Type TitleType) const;
+	virtual bool CanCreateConnection(UHorizonQuestGraphNode* Other, FText&amp; ErrorMessage);
+#endif
+
+
+
+
+	//////////////////////////////////////////////////////////////////////////
+#if WITH_EDITORONLY_DATA
+public:
+	UPROPERTY(VisibleDefaultsOnly, Category = "HorizonQuestGraphNode_Editor")
+	TSubclassOf&lt;UHorizonQuestGraph&gt; CompatibleGraphType;
+
+	UPROPERTY(EditDefaultsOnly, Category = "HorizonQuestGraphNode_Editor")
+	FLinearColor BackgroundColor;
+#endif
+
+public:
+
+	UPROPERTY(VisibleDefaultsOnly, Category = "HorizonQuestGraphNode")
+	TObjectPtr&lt;UHorizonQuestGraph&gt; Graph;
+
+	UPROPERTY(BlueprintReadOnly, Category = "HorizonQuestGraphNode")
+	TArray&lt; TObjectPtr&lt;UHorizonQuestGraphNode&gt;&gt; ParentNodes;
+
+	UPROPERTY(BlueprintReadOnly, Category = "HorizonQuestGraphNode")
+	TArray&lt; TObjectPtr&lt;UHorizonQuestGraphNode&gt;&gt; ChildrenNodes;
+
+	UPROPERTY(BlueprintReadOnly, Category = "HorizonQuestGraphNode")
+	TMap&lt; TObjectPtr&lt;UHorizonQuestGraphNode&gt;, TObjectPtr&lt;UHorizonQuestGraphEdge&gt;&gt; OutcomingEdges;
+
+
+	UPROPERTY(BlueprintReadOnly, Category = "HorizonQuestGraphNode")
+	TMap&lt; TObjectPtr&lt;UHorizonQuestGraphNode&gt;, TObjectPtr&lt;UHorizonQuestGraphEdge&gt;&gt; IncomingEdges;
+
+#endif //Graph
+
+
+
+#if 1 // Quest
+
+public:
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual FText GetQuestRowName();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual FText GetQuestTitle();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual FText GetQuestDescription();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual FText GetQuestLongDescription();
+
+	virtual FHorizonQuestTableRow* GetQuestTableRow() const;
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph", meta = (DisplayName = "GetQuestTableRow"))
+	virtual FHorizonQuestTableRow BP_GetQuestTableRow(bool&amp; OutExist) const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual bool IsQuestRepeatable() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual int32 GetQuestMaxRepeatableNum() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	virtual bool IsQuestOptional() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	EHorizonQuestType GetQuestType() const;
+
+
+	FGameplayTagContainer GetQuestTypeContainer() const;
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Quest|Graph")
+	UHorizonQuestGraph* GetQuestGraph() const;
+
+#if WITH_EDITOR
+	virtual void PreEditChange(FProperty* PropertyAboutToChange) override;
+	virtual void PostEditChangeProperty(struct FPropertyChangedEvent&amp; PropertyChangedEvent) override;
+#endif
+public:
+
+#if WITH_EDITORONLY_DATA
+	UPROPERTY(EditDefaultsOnly, Category = "HorizonQuestGraphNode_Editor")
+	FLinearColor BackgroundColor_OptionalQuest = FLinearColor::Yellow;
+#endif
+
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Prerequisite")
+<span style = "background-color:#fdd">	TObjectPtr&lt;UHorizonQuestGraph&gt; QuestGraph_NodeStep = nullptr;</span>
+
+	UPROPERTY(VisibleAnywhere, Category = "UI")
+	FName QuestRowName;
+
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Behavior")
+	bool bAutoAcceptQuestStepOnQuestAccepted = true;
+
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Behavior")
+	bool bAutoAcceptNextQuestOnQuestCompleted = false;
+
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Condition")
+<span style = "background-color:#fdd">	bool bOptional = false;</span>
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Condition")
+	int32 RequiredOptionalCompleteCountForAccept = 1;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Condition")
+	int32 RequiredOptionalCompleteCountForComplete = 1;
+#endif // Quest
+
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

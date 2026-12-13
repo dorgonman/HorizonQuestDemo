@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestFlagManagerComponent.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "HorizonQuestFlagManagerComponent.h"
+#include "HorizonQuestFlagPrivate.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestFlagManagerComponent)
+
+// Sets default values for this component's properties
+UHorizonQuestFlagManagerComponent::UHorizonQuestFlagManagerComponent()
+<span style = "background-color:#fdd">{</span>
+	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
+	// off to improve performance if you don't need them.
+<span style = "background-color:#fdd">	PrimaryComponentTick.bCanEverTick = false;
+	SetIsReplicatedByDefault(true);
+}</span>
+
+
+
+#if 1 // ArchiveData
+void UHorizonQuestFlagManagerComponent::GetArchiveData(UPARAM(ref) FHorizonQuestFlagArchiveData&amp; OutArchiveData)
+<span style = "background-color:#dfd">{
+	FMemoryWriter writer(OutArchiveData.Data, true);
+	FHorizonQuestFlagArchive ar(writer);
+	Serialize(ar);
+}</span>
+
+void UHorizonQuestFlagManagerComponent::SetArchiveData(const FHorizonQuestFlagArchiveData&amp; InQuestGraphData)
+<span style = "background-color:#dfd">{
+	FMemoryReader reader(InQuestGraphData.Data, true);
+	FHorizonQuestFlagArchive ar(reader);
+	Serialize(ar);
+	QuestFlagDataContainer.ClearCache();
+	QuestFlagDataContainer.MarkArrayDirty();
+}</span>
+
+
+
+
+#endif // ArchiveData
+
+
+
+#if 1 // QuestFlag
+
+
+void UHorizonQuestFlagManagerComponent::AddQuestFlag(FGameplayTag InGameplayTag, int32 InAddCount /*= 1*/)
+<span style = "background-color:#dfd">{
+	auto&amp; flagData = QuestFlagDataContainer.FindOrAdd(InGameplayTag);</span>
+	int32 currentCount = flagData.Count + InAddCount;
+<span style = "background-color:#dfd">	SetQuestFlagCount(InGameplayTag, currentCount);
+}</span>
+
+
+void UHorizonQuestFlagManagerComponent::SetQuestFlagCount(FGameplayTag InGameplayTag, int32 InCount)
+<span style = "background-color:#dfd">{
+	auto&amp; flagData = QuestFlagDataContainer.FindOrAdd(InGameplayTag);
+	if (flagData.Count != InCount)</span>
+	{
+		int32 previousCount = flagData.Count;
+<span style = "background-color:#dfd">		flagData.Count = InCount;
+		QuestFlagDataContainer.MarkItemDirty(flagData);
+		OnQuestFlagCountChangedEvent.Broadcast(InGameplayTag, previousCount, InCount);
+		OnQuestFlagCountChangedEventNative.Broadcast(InGameplayTag, previousCount, InCount);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+int32 UHorizonQuestFlagManagerComponent::GetQuestFlagCount(FGameplayTag InGameplayTag) const
+<span style = "background-color:#dfd">{</span>
+	int32 result = 0;
+<span style = "background-color:#dfd">	auto pQuestFlag = QuestFlagDataContainer.Find(InGameplayTag);
+	if (pQuestFlag)</span>
+	{
+		result = pQuestFlag-&gt;Count;
+	}
+
+<span style = "background-color:#dfd">	return result;
+}</span>
+
+void UHorizonQuestFlagManagerComponent::RemoveQuestFlag(FGameplayTag InGameplayTag)
+<span style = "background-color:#dfd">{
+	if (HasQuestFlag(InGameplayTag))</span>
+	{
+<span style = "background-color:#dfd">		QuestFlagDataContainer.Remove(InGameplayTag);
+		OnQuestFlagRemovedEvent.Broadcast(InGameplayTag);
+		OnQuestFlagRemovedEventNative.Broadcast(InGameplayTag);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+bool UHorizonQuestFlagManagerComponent::HasQuestFlag(FGameplayTag InGameplayTag) const
+<span style = "background-color:#dfd">{
+	return QuestFlagDataContainer.Find(InGameplayTag) != nullptr;
+}</span>
+
+
+void UHorizonQuestFlagManagerComponent::ClearQuestFlagData()
+<span style = "background-color:#dfd">{
+	QuestFlagDataContainer.Empty();</span>
+}
+
+
+
+#endif // QuestFlag
+
+
+void UHorizonQuestFlagManagerComponent::GetLifetimeReplicatedProps(TArray&lt; class FLifetimeProperty &gt;&amp; OutLifetimeProps) const
+<span style = "background-color:#fdd">{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);</span>
+
+<span style = "background-color:#fdd">	DOREPLIFETIME(UHorizonQuestFlagManagerComponent, QuestFlagDataContainer);
+}</span>
+
+void UHorizonQuestFlagManagerComponent::OnRep_QuestFlagMap()
+<span style = "background-color:#fdd">{
+	QuestFlagDataContainer.ClearCache();
+	OnNetworkReplicatedEvent.Broadcast();
+	OnNetworkReplicatedEventNative.Broadcast();
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

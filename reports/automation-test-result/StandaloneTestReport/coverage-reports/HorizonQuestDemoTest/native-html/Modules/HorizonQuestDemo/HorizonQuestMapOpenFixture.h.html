@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestMapOpenFixture.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#pragma once
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "Containers/Ticker.h"
+#include "Delegates/IDelegateInstance.h"
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "Misc/AutomationTest.h"
+#include "Misc/PackageName.h"
+#include "Templates/Function.h"
+#include "Tests/AutomationCommon.h"
+#include "UObject/Package.h"
+#include "UObject/UObjectGlobals.h"
+
+class FHorizonQuestMapOpenFixture
+{
+public:
+	struct FHooks
+	{
+		TFunction&lt;bool()&gt; IsEngineAvailable;
+		TFunction&lt;bool()&gt; CanOpenWithoutGameWorld;
+		TFunction&lt;UWorld*()&gt; FindGameWorld;
+		TFunction&lt;bool(const FString&amp;)&gt; OpenMap;
+		TFunction&lt;FDelegateHandle(TFunction&lt;void(UWorld*)&gt;)&gt; AddPostLoad;
+		TFunction&lt;void(FDelegateHandle)&gt; RemovePostLoad;
+		TFunction&lt;FTSTicker::FDelegateHandle(TFunction&lt;bool(float)&gt;)&gt; AddTicker;
+		TFunction&lt;void(FTSTicker::FDelegateHandle)&gt; RemoveTicker;
+		TFunction&lt;void(FAutomationTestBase&amp;, const FString&amp;)&gt; ReportError;
+	};
+
+	FHorizonQuestMapOpenFixture()
+		: FHorizonQuestMapOpenFixture(MakeDefaultHooks())
+	{
+	}
+
+	explicit FHorizonQuestMapOpenFixture(FHooks InHooks)
+		: Hooks(MoveTemp(InHooks))
+	{
+	}
+
+	~FHorizonQuestMapOpenFixture()
+	{
+		Cleanup();
+	}
+
+	FHorizonQuestMapOpenFixture(const FHorizonQuestMapOpenFixture&amp;) = delete;
+	FHorizonQuestMapOpenFixture&amp; operator=(const FHorizonQuestMapOpenFixture&amp;) = delete;
+
+	void Open(const FString&amp; LongPackageName, const FDoneDelegate&amp; Done, FAutomationTestBase&amp; Test)
+<span style = "background-color:#dfd">	{
+		Cleanup();
+		const uint64 OpenGeneration = Generation;</span>
+
+<span style = "background-color:#dfd">		if (!FPackageName::IsValidLongPackageName(LongPackageName))</span>
+		{
+<span style = "background-color:#dfd">			FailAndQueue(FString::Printf(TEXT("Invalid map package name: %s"), *LongPackageName), Done, Test, OpenGeneration);</span>
+			return;
+		}
+
+<span style = "background-color:#dfd">		if (!Hooks.IsEngineAvailable())</span>
+		{
+<span style = "background-color:#fdd">			FailAndQueue(TEXT("GEngine is unavailable before opening the automation map."), Done, Test, OpenGeneration);
+			return;</span>
+		}
+
+<span style = "background-color:#dfd">		UWorld* const CurrentWorld = Hooks.FindGameWorld();
+		if (CurrentWorld &amp;&amp; IsRequestedWorld(CurrentWorld, LongPackageName))</span>
+		{
+<span style = "background-color:#dfd">			QueueDone(Done, OpenGeneration);
+			return;</span>
+		}
+
+<span style = "background-color:#dfd">		if (!CurrentWorld &amp;&amp; !Hooks.CanOpenWithoutGameWorld())</span>
+		{
+<span style = "background-color:#dfd">			FailAndQueue(TEXT("No game world is available before opening the automation map."), Done, Test, OpenGeneration);
+			return;</span>
+		}
+
+<span style = "background-color:#dfd">		RequestedPackageName = LongPackageName;
+		PostLoadHandle = Hooks.AddPostLoad(</span>
+			[this, OpenGeneration, Done, &amp;Test](UWorld* LoadedWorld)
+<span style = "background-color:#dfd">			{
+				if (Generation != OpenGeneration || bDoneQueued)</span>
+				{
+					return;
+				}
+
+<span style = "background-color:#dfd">				if (!LoadedWorld)</span>
+				{
+<span style = "background-color:#dfd">					FailAndQueue(TEXT("Map load completed without a world."), Done, Test, OpenGeneration);
+					return;</span>
+				}
+
+<span style = "background-color:#dfd">				if (!IsRequestedWorld(LoadedWorld, RequestedPackageName))</span>
+				{
+<span style = "background-color:#dfd">					FailAndQueue(</span>
+						FString::Printf(
+							TEXT("Loaded world package '%s' does not match requested map '%s'."),
+							*GetWorldPackageName(LoadedWorld),
+							*RequestedPackageName),
+						Done,
+						Test,
+						OpenGeneration);
+<span style = "background-color:#dfd">					return;</span>
+				}
+
+<span style = "background-color:#dfd">				QueueDone(Done, OpenGeneration);
+			});</span>
+
+<span style = "background-color:#dfd">		if (!Hooks.OpenMap(LongPackageName) &amp;&amp; Generation == OpenGeneration &amp;&amp; !bDoneQueued)</span>
+		{
+<span style = "background-color:#dfd">			FailAndQueue(</span>
+				FString::Printf(TEXT("AutomationOpenMap failed for '%s'."), *LongPackageName),
+				Done,
+				Test,
+				OpenGeneration);
+		}
+
+<span style = "background-color:#dfd">		if (Generation == OpenGeneration &amp;&amp; !bDoneQueued)</span>
+		{
+			// Editor PIE can initialize the requested world without a PostLoadMapWithWorld event.
+<span style = "background-color:#dfd">			TickerHandle = Hooks.AddTicker([this, OpenGeneration, Done](float)
+			{
+				if (Generation != OpenGeneration || bDoneQueued)</span>
+				{
+					return false;
+				}
+<span style = "background-color:#dfd">				UWorld* const ReadyWorld = Hooks.FindGameWorld();
+				if (!ReadyWorld || (ReadyWorld-&gt;WorldType != EWorldType::Game &amp;&amp; ReadyWorld-&gt;WorldType != EWorldType::PIE) ||</span>
+					!IsRequestedWorld(ReadyWorld, RequestedPackageName))
+				{
+					return true;
+				}
+<span style = "background-color:#dfd">				TickerHandle.Reset();
+				RemovePostLoad();
+				++Generation;
+				Done.ExecuteIfBound();</span>
+				return false;
+<span style = "background-color:#dfd">			});</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+
+	void Cleanup()
+<span style = "background-color:#dfd">	{
+		++Generation;
+		RemovePostLoad();
+		if (TickerHandle.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			Hooks.RemoveTicker(TickerHandle);
+			TickerHandle.Reset();</span>
+		}
+<span style = "background-color:#dfd">		RequestedPackageName.Reset();</span>
+		bDoneQueued = false;
+<span style = "background-color:#dfd">	}</span>
+
+private:
+	static FHooks MakeDefaultHooks()
+<span style = "background-color:#dfd">	{
+		FHooks Result;
+		Result.IsEngineAvailable = []() { return GEngine != nullptr; };
+		Result.CanOpenWithoutGameWorld = []()</span>
+		{
+#if WITH_EDITOR
+			return GIsEditor &amp;&amp; AutomationCommon::OnEditorAutomationMapLoad.IsBound();
+#else
+			return false;
+#endif
+<span style = "background-color:#fdd">		};</span>
+<span style = "background-color:#dfd">		Result.FindGameWorld = []()</span>
+		{
+			if (!GEngine)
+			{
+				return static_cast&lt;UWorld*&gt;(nullptr);
+			}
+			for (const FWorldContext&amp; Context : GEngine-&gt;GetWorldContexts())
+			{
+				if ((Context.WorldType == EWorldType::PIE || Context.WorldType == EWorldType::Game) &amp;&amp; Context.World())
+				{
+					return Context.World();
+				}
+			}
+			return static_cast&lt;UWorld*&gt;(nullptr);
+<span style = "background-color:#dfd">		};
+		Result.OpenMap = [](const FString&amp; MapName) { return AutomationOpenMap(MapName); };
+		Result.AddPostLoad = [](TFunction&lt;void(UWorld*)&gt; Callback)</span>
+		{
+<span style = "background-color:#fdd">			return FCoreUObjectDelegates::PostLoadMapWithWorld.AddLambda(</span>
+				[Callback = MoveTemp(Callback)](UWorld* World) mutable { Callback(World); });
+<span style = "background-color:#fdd">		};</span>
+<span style = "background-color:#dfd">		Result.RemovePostLoad = [](FDelegateHandle Handle)</span>
+		{
+			FCoreUObjectDelegates::PostLoadMapWithWorld.Remove(Handle);
+<span style = "background-color:#fdd">		};</span>
+<span style = "background-color:#dfd">		Result.AddTicker = [](TFunction&lt;bool(float)&gt; Callback)</span>
+		{
+<span style = "background-color:#dfd">			return FTSTicker::GetCoreTicker().AddTicker(</span>
+				FTickerDelegate::CreateLambda(
+					[Callback = MoveTemp(Callback)](float DeltaTime) mutable { return Callback(DeltaTime); }));
+<span style = "background-color:#dfd">		};
+		Result.RemoveTicker = [](FTSTicker::FDelegateHandle Handle)</span>
+		{
+<span style = "background-color:#fdd">			FTSTicker::GetCoreTicker().RemoveTicker(Handle);
+		};</span>
+<span style = "background-color:#dfd">		Result.ReportError = [](FAutomationTestBase&amp; Test, const FString&amp; Message) { Test.AddError(Message); };</span>
+		return Result;
+<span style = "background-color:#dfd">	}</span>
+
+	static FString GetWorldPackageName(const UWorld* World)
+<span style = "background-color:#dfd">	{
+		const UPackage* const Package = World ? World-&gt;GetOutermost() : nullptr;
+		return Package ? UWorld::RemovePIEPrefix(Package-&gt;GetName()) : FString();
+	}</span>
+
+	static bool IsRequestedWorld(const UWorld* World, const FString&amp; LongPackageName)
+<span style = "background-color:#dfd">	{
+		return GetWorldPackageName(World).Equals(LongPackageName, ESearchCase::CaseSensitive);
+	}</span>
+
+	void FailAndQueue(
+		const FString&amp; Message,
+		const FDoneDelegate&amp; Done,
+		FAutomationTestBase&amp; Test,
+		uint64 OpenGeneration)
+<span style = "background-color:#dfd">	{
+		Hooks.ReportError(Test, Message);
+		QueueDone(Done, OpenGeneration);
+	}</span>
+
+	void QueueDone(const FDoneDelegate&amp; Done, uint64 OpenGeneration)
+<span style = "background-color:#dfd">	{
+		if (Generation != OpenGeneration || bDoneQueued)</span>
+		{
+			return;
+		}
+
+<span style = "background-color:#dfd">		bDoneQueued = true;
+		RemovePostLoad();
+		if (TickerHandle.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			Hooks.RemoveTicker(TickerHandle);
+			TickerHandle.Reset();</span>
+		}
+<span style = "background-color:#dfd">		TickerHandle = Hooks.AddTicker(</span>
+			[this, OpenGeneration, Done](float)
+<span style = "background-color:#dfd">			{
+				if (Generation != OpenGeneration || !bDoneQueued)</span>
+				{
+					return false;
+				}
+<span style = "background-color:#dfd">				TickerHandle.Reset();
+				bDoneQueued = false;</span>
+				++Generation;
+<span style = "background-color:#dfd">				Done.ExecuteIfBound();</span>
+				return false;
+<span style = "background-color:#dfd">			});
+	}</span>
+
+	void RemovePostLoad()
+<span style = "background-color:#dfd">	{
+		if (PostLoadHandle.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			Hooks.RemovePostLoad(PostLoadHandle);
+			PostLoadHandle.Reset();</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+
+	FHooks Hooks;
+	FString RequestedPackageName;
+	FDelegateHandle PostLoadHandle;
+	FTSTicker::FDelegateHandle TickerHandle;
+	uint64 Generation = 0;
+	bool bDoneQueued = false;
+};
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

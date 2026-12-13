@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>NeutralQuestHost.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#pragma once
+
+#include "CoreMinimal.h"
+#include "HorizonQuestRequirement.h"
+#include "HorizonQuestReward.h"
+#include "Interface/HorizonQuestContextInterface.h"
+#include "NeutralQuestHost.generated.h"
+
+class UHorizonQuestManagerComponent;
+
+DECLARE_MULTICAST_DELEGATE(FHorizonQuestDemoFactsChanged);
+
+// Demo-owned facts. Requirement and reward CDOs must never store mutable host state.
+UCLASS(BlueprintType)
+class HORIZONQUESTDEMO_API UHorizonQuestDemoNeutralContext : public UObject, public IHorizonQuestContextInterface
+{
+<span style = "background-color:#fdd">    GENERATED_BODY()</span>
+
+public:
+    virtual void TriggerQuest_Implementation(APlayerController* InPlayerController) override;
+
+    UFUNCTION(BlueprintCallable, Category = "HorizonQuestDemo|Neutral Quest")
+    void RecordInteraction();
+
+    UFUNCTION(BlueprintCallable, Category = "HorizonQuestDemo|Neutral Quest")
+    void SetProviderState(bool bInReady, bool bInSatisfied);
+
+    UFUNCTION(BlueprintPure, Category = "HorizonQuestDemo|Neutral Quest")
+    bool HasRecordedInteraction() const { return bInteractionRecorded; }
+
+    UFUNCTION(BlueprintPure, Category = "HorizonQuestDemo|Neutral Quest")
+    bool IsCurrentConditionSatisfied() const { return bProviderReady &amp;&amp; bConditionSatisfied; }
+
+    // Demo-only read projection for the teaching panel; not a plugin or Blueprint API.
+    bool IsProviderAvailable() const { return bProviderReady; }
+
+    UFUNCTION(BlueprintPure, Category = "HorizonQuestDemo|Neutral Quest")
+    int32 GetRewardCount() const { return RewardCount; }
+
+    void RecordReward() { ++RewardCount; }
+    FHorizonQuestDemoFactsChanged&amp; OnFactsChanged() { return FactsChanged; }
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; AsQuestContext();
+
+private:
+    UPROPERTY(Transient)
+<span style = "background-color:#fdd">    bool bInteractionRecorded = false;</span>
+
+    UPROPERTY(Transient)
+    bool bProviderReady = false;
+
+    UPROPERTY(Transient)
+    bool bConditionSatisfied = false;
+
+    UPROPERTY(Transient)
+<span style = "background-color:#fdd">    int32 RewardCount = 0;</span>
+
+    FHorizonQuestDemoFactsChanged FactsChanged;
+};
+
+UCLASS()
+class HORIZONQUESTDEMO_API UHorizonQuestDemoLatchedRequirement : public UHorizonQuestRequirement
+{
+    GENERATED_BODY()
+
+public:
+    virtual bool CheckRequirement(AActor* InOwner, const FHorizonQuestInfo&amp; InQuestInfo,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+        const FHorizonQuestRequirementTableData&amp; InRequirementData) override;
+};
+
+UCLASS()
+class HORIZONQUESTDEMO_API UHorizonQuestDemoContinuousRequirement : public UHorizonQuestRequirement
+{
+    GENERATED_BODY()
+
+public:
+    virtual bool CheckRequirement(AActor* InOwner, const FHorizonQuestInfo&amp; InQuestInfo,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+        const FHorizonQuestRequirementTableData&amp; InRequirementData) override;
+};
+
+UCLASS()
+class HORIZONQUESTDEMO_API UHorizonQuestDemoCountingReward : public UHorizonQuestReward
+{
+    GENERATED_BODY()
+
+public:
+    virtual bool ReceiveReward(AActor* InOwner, const FHorizonQuestInfo&amp; InQuestInfo,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+        const FHorizonQuestRewardTableData&amp; InRewardData) override;
+};
+
+// A small host subscription: fact changes trigger a read, never a quest transition.
+UCLASS()
+class HORIZONQUESTDEMO_API UHorizonQuestDemoConditionObserver : public UObject
+{
+    GENERATED_BODY()
+
+public:
+    bool Bind(UHorizonQuestManagerComponent* InManager, UHorizonQuestDemoNeutralContext* InContext,
+        const FHorizonQuestInfo&amp; InQuestInfo);
+    void Unbind();
+    bool Reevaluate();
+    // The host calls this after SetArchiveData, which has no notification hook.
+    bool RefreshAfterRestore() { return Reevaluate(); }
+    bool WasLastEligible() const { return bLastEligible; }
+    int32 GetReevaluationCount() const { return ReevaluationCount; }
+
+    virtual void BeginDestroy() override;
+
+private:
+    void HandleFactsChanged();
+    void HandleQuestAccepted(const FHorizonQuestInfo&amp; InQuestInfo,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext);
+    void HandleQuestCompleted(const FHorizonQuestInfo&amp; InQuestInfo,
+        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIsSuccess);
+    void HandleQuestDropped(const FHorizonQuestInfo&amp; InQuestInfo);
+    bool IsObservedQuest(const FHorizonQuestInfo&amp; InQuestInfo) const;
+
+    UPROPERTY(Transient)
+<span style = "background-color:#fdd">    TObjectPtr&lt;UHorizonQuestManagerComponent&gt; Manager = nullptr;</span>
+
+    UPROPERTY(Transient)
+<span style = "background-color:#fdd">    TObjectPtr&lt;UHorizonQuestDemoNeutralContext&gt; Context = nullptr;</span>
+
+    UPROPERTY(Transient)
+    FHorizonQuestInfo QuestInfo;
+
+    FDelegateHandle FactsChangedHandle;
+    FDelegateHandle AcceptedHandle;
+    FDelegateHandle CompletedHandle;
+    FDelegateHandle DroppedHandle;
+<span style = "background-color:#fdd">    bool bLastEligible = false;
+    int32 ReevaluationCount = 0;</span>
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

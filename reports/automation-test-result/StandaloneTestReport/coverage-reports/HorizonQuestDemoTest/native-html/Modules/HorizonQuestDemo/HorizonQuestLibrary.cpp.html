@@ -1,0 +1,744 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonQuestLibrary.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+#include "HorizonQuestLibrary.h"
+#include "HorizonQuestPrivate.h"
+
+// HorizonQuest
+#include "Graph/HorizonQuestGraph.h"
+#include "Graph/HorizonQuestGraphNode.h"
+#include "HorizonQuestManagerComponent.h"
+#include "Widget/HorizonQuestListIItemWidget.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonQuestLibrary)
+
+FHorizonQuestEligibilityDiagnostic UHorizonQuestLibrary::DiagnoseQuestAcceptance(
+    const UHorizonQuestManagerComponent* InQuestManagerComponent, const FHorizonQuestInfo&amp; InParam,
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#fdd">{
+    return DiagnoseQuest(InQuestManagerComponent, InParam, InQuestContext, EHorizonQuestEligibilityPhase::Accept);
+}</span>
+
+FHorizonQuestEligibilityDiagnostic UHorizonQuestLibrary::DiagnoseQuestCompletion(
+    const UHorizonQuestManagerComponent* InQuestManagerComponent, const FHorizonQuestInfo&amp; InParam,
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#fdd">{
+    return DiagnoseQuest(InQuestManagerComponent, InParam, InQuestContext, EHorizonQuestEligibilityPhase::Complete);
+}</span>
+
+FHorizonQuestEligibilityDiagnostic UHorizonQuestLibrary::DiagnoseQuest(
+    const UHorizonQuestManagerComponent* Manager, const FHorizonQuestInfo&amp; InParam,
+    TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, EHorizonQuestEligibilityPhase Phase)
+<span style = "background-color:#fdd">{
+    FHorizonQuestEligibilityDiagnostic Result;
+    Result.Phase = Phase;
+    Result.QuestInfo = InParam;
+    if (!Manager)</span>
+    {
+<span style = "background-color:#fdd">        Result.Reason = EHorizonQuestEligibilityReason::InvalidManager;</span>
+        Result.Category = EHorizonQuestEligibilityCategory::InvalidInput;
+<span style = "background-color:#fdd">        return Result;</span>
+    }
+
+    // Ordinary Blueprint descendants cannot override these native virtual predicates.
+    // Custom native managers may replace the entire public checked query. Never bypass or replay them.
+<span style = "background-color:#fdd">    const UClass* NativeClass = Manager-&gt;GetClass();
+    while (NativeClass &amp;&amp; !NativeClass-&gt;HasAnyClassFlags(CLASS_Native))</span>
+    {
+<span style = "background-color:#fdd">        NativeClass = NativeClass-&gt;GetSuperClass();</span>
+    }
+<span style = "background-color:#fdd">    if (NativeClass != UHorizonQuestManagerComponent::StaticClass())</span>
+    {
+<span style = "background-color:#fdd">        Result.DetailsSupported = false;
+        Result.Passed = Phase == EHorizonQuestEligibilityPhase::Accept</span>
+            ? Manager-&gt;IsQuestAcceptable(InParam, InQuestContext)
+            : Manager-&gt;IsQuestCompletable(InParam, InQuestContext);
+<span style = "background-color:#fdd">        if (!Result.Passed)</span>
+        {
+<span style = "background-color:#fdd">            Result.Reason = EHorizonQuestEligibilityReason::CustomQueryRejected;</span>
+            Result.Category = EHorizonQuestEligibilityCategory::Custom;
+        }
+        return Result;
+    }
+<span style = "background-color:#fdd">    if (!Manager-&gt;QuestGraph)</span>
+    {
+<span style = "background-color:#fdd">        Result.Reason = EHorizonQuestEligibilityReason::InvalidGraph;</span>
+        Result.Category = EHorizonQuestEligibilityCategory::InvalidInput;
+<span style = "background-color:#fdd">        return Result;</span>
+    }
+
+    // Preserve the Library's lookup-before-precondition order and the precondition's own lookup.
+<span style = "background-color:#fdd">    auto* Node = Manager-&gt;QuestGraph-&gt;GetQuestGraphNode(InParam.QuestRowHandle.RowName);
+    const bool PreconditionPassed = Phase == EHorizonQuestEligibilityPhase::Accept</span>
+        ? Manager-&gt;EvaluateAcceptPrecondition(InParam, &amp;Result)
+        : Manager-&gt;EvaluateCompletePrecondition(InParam, &amp;Result);
+<span style = "background-color:#fdd">    if (PreconditionPassed)</span>
+    {
+<span style = "background-color:#fdd">        Result.Passed = Manager-&gt;EvaluatePrerequisite(Node, InQuestContext,</span>
+            Phase == EHorizonQuestEligibilityPhase::Accept
+                ? EHorizonQuestNodeDependencyType::AcceptQuest : EHorizonQuestNodeDependencyType::CompleteQuest,
+            &amp;Result);
+    }
+    return Result;
+<span style = "background-color:#fdd">}</span>
+
+bool UHorizonQuestLibrary::IsQuestAcceptable(const UHorizonQuestManagerComponent* InQuestManager,
+			UHorizonQuestGraph* InQuestGraph, 
+			const FHorizonQuestInfo&amp; InParam,
+			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestLibrary, IsQuestAcceptable);
+	bool bResult = false;</span>
+	do
+	{
+<span style = "background-color:#dfd">		if (!InQuestManager) break;
+		if (!InQuestGraph) break;
+		auto pQuestGraphNode = InQuestGraph-&gt;GetQuestGraphNode(InParam.QuestRowHandle.RowName);</span>
+		// Check if current quest progress is ok to Accept 
+<span style = "background-color:#dfd">		if (!InQuestManager-&gt;CheckQuestAcceptPrecondition(InParam))</span>
+		{
+<span style = "background-color:#dfd">			bResult = false;
+			break;</span>
+		}
+		// Check if 1. all required dependency node completed 2. all requirement pass. 3. all flag pass(TODO)
+<span style = "background-color:#dfd">		if (!InQuestManager-&gt;CheckQuestPrerequisite(pQuestGraphNode, InQuestContext, EHorizonQuestNodeDependencyType::AcceptQuest))</span>
+		{
+
+			bResult = false;
+			break;
+		}
+
+		bResult = true;
+	} while (0);
+
+<span style = "background-color:#dfd">	return bResult;
+}</span>
+
+bool UHorizonQuestLibrary::IsQuestCompletable(
+	const UHorizonQuestManagerComponent* InQuestManager,
+	UHorizonQuestGraph* InQuestGraph, 
+	const FHorizonQuestInfo&amp; InParam,
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONQUEST_QUICK_SCOPE_CYCLE_COUNTER(UHorizonQuestLibrary, IsQuestCompletable);
+	bool bResult = false;</span>
+	do
+	{
+<span style = "background-color:#dfd">		if (!InQuestManager) break;
+		if (!InQuestGraph) break;
+		auto pQuestGraphNode = InQuestGraph-&gt;GetQuestGraphNode(InParam.QuestRowHandle.RowName);</span>
+
+		// Check if the quest already in progress, we can only complete in progress quest
+<span style = "background-color:#dfd">		if (!InQuestManager-&gt;CheckQuestCompletePrecondition(InParam))</span>
+		{
+<span style = "background-color:#dfd">			bResult = false;
+			break;</span>
+		}
+
+		// check if all required Quest success
+<span style = "background-color:#dfd">		if (!InQuestManager-&gt;CheckQuestPrerequisite(pQuestGraphNode, InQuestContext, EHorizonQuestNodeDependencyType::CompleteQuest))</span>
+		{
+			// Can't Accept Quest because not all required quest success
+			bResult = false;
+			break;
+		}
+
+
+		bResult = true;
+	} while (0);
+<span style = "background-color:#dfd">	return bResult;
+}</span>
+
+void UHorizonQuestLibrary::GetQuestGraphDataInfo(
+	const UHorizonQuestManagerComponent* InQuestManager,
+	UHorizonQuestGraph* InQuestGraph, 
+	FHorizonQuestGraphDataInfo&amp; OutGraphDataInfo, bool bRetriveCompleteData)
+<span style = "background-color:#dfd">{</span>
+
+<span style = "background-color:#dfd">	if (InQuestGraph &amp;&amp; InQuestManager)</span>
+	{
+<span style = "background-color:#dfd">		OutGraphDataInfo = FHorizonQuestGraphDataInfo{};
+		OutGraphDataInfo.QuestGraphState = EHorizonQuestState::Init;
+		for (auto&amp; it : InQuestGraph-&gt;QuestGraphNodeMap)</span>
+		{
+<span style = "background-color:#dfd">			FHorizonQuestInfo param;
+			param.QuestRowHandle.RowName = it.Key;</span>
+
+			// Check if we have any Quest Accepted and recored in QuestGraphData 
+<span style = "background-color:#dfd">			if (EHorizonQuestState::Init == OutGraphDataInfo.QuestGraphState)</span>
+			{
+<span style = "background-color:#dfd">				const auto pQuestData = InQuestManager-&gt;GetQuestData(param);
+				if (pQuestData)</span>
+				{
+<span style = "background-color:#dfd">					OutGraphDataInfo.QuestGraphState = EHorizonQuestState::InProgress;</span>
+				}
+			}
+
+<span style = "background-color:#dfd">			auto pQuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(it.Value);
+			ensure(pQuestGraphNode);</span>
+
+<span style = "background-color:#dfd">			if (InQuestManager-&gt;IsQuestCompleted(param))</span>
+			{
+<span style = "background-color:#dfd">				++OutGraphDataInfo.NumCompletedQuests;</span>
+			}
+
+<span style = "background-color:#dfd">			if (pQuestGraphNode-&gt;IsQuestOptional())</span>
+			{
+<span style = "background-color:#dfd">				++OutGraphDataInfo.NumOptoinalQuests;
+				if (InQuestManager-&gt;IsQuestSuccess(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumOptoinalSuccessQuests;
+				}
+				else if (InQuestManager-&gt;IsQuestInProgress(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumOptoinalInProgressQuests;
+				}
+				else if (InQuestManager-&gt;IsQuestFailed(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumOptoinalFailedQuests;</span>
+				}
+
+<span style = "background-color:#dfd">			}</span>
+			else
+			{
+<span style = "background-color:#dfd">				++OutGraphDataInfo.NumRequiredQuests;
+				if (InQuestManager-&gt;IsQuestSuccess(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumRequiredSuccessQuests;
+				}
+				else if (InQuestManager-&gt;IsQuestInProgress(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumRequiredInProgressQuests;
+				}
+				else if (InQuestManager-&gt;IsQuestFailed(param))</span>
+				{
+<span style = "background-color:#dfd">					++OutGraphDataInfo.NumRequiredFailedQuests;
+					OutGraphDataInfo.QuestGraphState = EHorizonQuestState::Failed;</span>
+
+					// Stop early for performance
+<span style = "background-color:#dfd">					if (!bRetriveCompleteData)</span>
+					{
+						break;
+					}
+				}
+			}
+		}
+
+<span style = "background-color:#dfd">		if (EHorizonQuestState::InProgress == OutGraphDataInfo.QuestGraphState)</span>
+		{
+<span style = "background-color:#dfd">			const int32 optionalQuota = FMath::Max(0, InQuestGraph-&gt;RequiredOptionalQuestSucessCount);
+			if (OutGraphDataInfo.NumRequiredSuccessQuests == OutGraphDataInfo.NumRequiredQuests &amp;&amp;</span>
+				OutGraphDataInfo.NumOptoinalSuccessQuests &gt;= optionalQuota)
+			{
+<span style = "background-color:#dfd">				OutGraphDataInfo.QuestGraphState = EHorizonQuestState::Success;</span>
+			}
+<span style = "background-color:#dfd">			else if (OutGraphDataInfo.NumOptoinalQuests - OutGraphDataInfo.NumOptoinalFailedQuests &lt; optionalQuota)</span>
+			{
+				// Unaccepted and InProgress optional nodes retain capacity; failed nodes do not.
+<span style = "background-color:#dfd">				OutGraphDataInfo.QuestGraphState = EHorizonQuestState::Failed;</span>
+			}
+		}
+
+	}
+
+
+<span style = "background-color:#dfd">}</span>
+
+EHorizonQuestState UHorizonQuestLibrary::GetQuestGraphState(
+	const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph)
+<span style = "background-color:#fdd">{
+	FHorizonQuestGraphDataInfo graphDataInfo;
+	UHorizonQuestLibrary::GetQuestGraphDataInfo(InQuestManager, InQuestGraph, graphDataInfo, false);
+	return  graphDataInfo.QuestGraphState;
+}</span>
+
+bool UHorizonQuestLibrary::IsQuestGraphSuccess(const UHorizonQuestManagerComponent* InQuestManager,
+												UHorizonQuestGraph* InQuestGraph)
+<span style = "background-color:#fdd">{
+	return EHorizonQuestState::Success == GetQuestGraphState(InQuestManager, InQuestGraph);
+}</span>
+
+bool UHorizonQuestLibrary::IsQuestGraphInProgress(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph)
+<span style = "background-color:#fdd">{
+	return EHorizonQuestState::InProgress == GetQuestGraphState(InQuestManager, InQuestGraph);
+}</span>
+
+bool UHorizonQuestLibrary::IsQuestGraphFailed(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph)
+<span style = "background-color:#fdd">{
+	return EHorizonQuestState::Failed == GetQuestGraphState(InQuestManager, InQuestGraph);
+}</span>
+
+bool UHorizonQuestLibrary::IsQuestGraphCompleted(const UHorizonQuestManagerComponent* InQuestManager, UHorizonQuestGraph* InQuestGraph)
+<span style = "background-color:#dfd">{</span>
+	bool bResult = false;
+
+<span style = "background-color:#dfd">	if (InQuestGraph)</span>
+	{
+<span style = "background-color:#dfd">		bResult = IsQuestGraphSuccess(InQuestManager, InQuestGraph) || IsQuestGraphFailed(InQuestManager, InQuestGraph);</span>
+	}
+
+<span style = "background-color:#dfd">	return bResult;
+}</span>
+
+void UHorizonQuestLibrary::MessageWarning(const FText&amp; InMsg, const FText&amp; InNotifyMsg)
+<span style = "background-color:#fdd">{
+	static FMessageLog messageLog(FHorizonQuestName::PluginName);
+	messageLog.Warning(InMsg);
+	messageLog.Notify(InNotifyMsg);
+}</span>
+
+
+UHorizonQuestManagerComponent* UHorizonQuestLibrary::GetQuestManager(AActor* InOwner)
+<span style = "background-color:#dfd">{
+	UHorizonQuestManagerComponent* pResult = nullptr;
+	if (InOwner)</span>
+	{
+<span style = "background-color:#dfd">		pResult = InOwner-&gt;FindComponentByClass&lt;UHorizonQuestManagerComponent&gt;();</span>
+		
+<span style = "background-color:#dfd">		AController* pController = Cast&lt;AController&gt;(InOwner);</span>
+
+<span style = "background-color:#dfd">		if (nullptr == pResult &amp;&amp; pController)</span>
+		{
+<span style = "background-color:#dfd">			auto pPlayerState = pController-&gt;GetPlayerState&lt;APlayerState&gt;();</span>
+			if (pPlayerState)
+			{
+<span style = "background-color:#dfd">				pResult = pPlayerState-&gt;FindComponentByClass&lt;UHorizonQuestManagerComponent&gt;();</span>
+			}
+<span style = "background-color:#dfd">			if (nullptr == pResult)</span>
+			{
+<span style = "background-color:#dfd">				auto pWorld = pController-&gt;GetWorld();
+				ensure(pWorld);</span>
+				if(pWorld)
+				{
+<span style = "background-color:#dfd">					auto pGameState = pWorld-&gt;GetGameState();
+					ensure(pGameState);</span>
+<span style = "background-color:#fdd">					if(pGameState)</span>
+					{ 
+<span style = "background-color:#dfd">						pResult = pGameState-&gt;FindComponentByClass&lt;UHorizonQuestManagerComponent&gt;();</span>
+					}
+				}
+
+			}
+		}
+
+
+	}
+<span style = "background-color:#dfd">	return pResult;
+}</span>
+
+void UHorizonQuestLibrary::RefreshQuestListView(UListView* InListView, int32 InQuestStateFilter,
+	int32 InQuestTypeFilter, int32 InNumEntry)
+<span style = "background-color:#fdd">{</span>
+	do
+	{
+<span style = "background-color:#fdd">		if (nullptr == InListView) { break; }
+		const auto pOwningPlayer = InListView-&gt;GetOwningPlayer();
+		if (nullptr == pOwningPlayer) { break; }</span>
+
+<span style = "background-color:#fdd">		const auto pLocalPlayer = pOwningPlayer-&gt;GetLocalPlayer();
+		if (nullptr == pLocalPlayer) { break; }</span>
+		
+<span style = "background-color:#fdd">		auto pQuestManager = GetQuestManager(pOwningPlayer);</span>
+
+<span style = "background-color:#fdd">		if (nullptr == pQuestManager) { break; }</span>
+
+<span style = "background-color:#fdd">		auto pQuestGraph = pQuestManager-&gt;QuestGraph;</span>
+
+<span style = "background-color:#fdd">		if (nullptr == pQuestGraph) { break; }</span>
+
+
+<span style = "background-color:#fdd">		TArray&lt;FHorizonQuestInfo&gt; questList;
+		for (auto&amp; entry : pQuestGraph-&gt;QuestGraphNodeMap)</span>
+		{
+<span style = "background-color:#fdd">			auto pQuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(entry.Value);
+			if (pQuestGraphNode)</span>
+			{
+<span style = "background-color:#fdd">				FHorizonQuestInfo QuestInfo;
+				QuestInfo.QuestRowHandle.DataTable = pQuestGraph-&gt;QuestDataTable;
+				QuestInfo.QuestRowHandle.RowName = pQuestGraphNode-&gt;QuestRowName;
+				bool bAddToList = CheckQuestFilter(pQuestGraphNode-&gt;GetQuestType(), InQuestTypeFilter,</span>
+					pQuestManager-&gt;GetQuestState(QuestInfo), InQuestStateFilter);
+
+
+<span style = "background-color:#fdd">				if (bAddToList)</span>
+				{
+<span style = "background-color:#fdd">					questList.Add(QuestInfo);		</span>
+				}
+
+			}
+		}
+<span style = "background-color:#fdd">		RefreshQuestListViewByQuestList(InListView, questList, InNumEntry);</span>
+
+
+<span style = "background-color:#fdd">	} while (false);
+}</span>
+
+
+
+void UHorizonQuestLibrary::RefreshQuestListViewByTag(UListView* InListView, 
+		int32 InQuestStateFilter, FGameplayTagContainer InQuestTypeTagFilter, 
+		int32 InNumEntry)
+<span style = "background-color:#dfd">{</span>
+	do
+	{
+<span style = "background-color:#dfd">		if (nullptr == InListView) { break; }
+		const auto pOwningPlayer = InListView-&gt;GetOwningPlayer();
+		if (nullptr == pOwningPlayer) { break; }</span>
+
+<span style = "background-color:#dfd">		const auto pLocalPlayer = pOwningPlayer-&gt;GetLocalPlayer();
+		if (nullptr == pLocalPlayer) { break; }</span>
+
+<span style = "background-color:#dfd">		auto pQuestManager = GetQuestManager(pOwningPlayer);</span>
+
+<span style = "background-color:#dfd">		if (nullptr == pQuestManager) { break; }</span>
+
+<span style = "background-color:#dfd">		auto pQuestGraph = pQuestManager-&gt;QuestGraph;</span>
+
+<span style = "background-color:#dfd">		if (nullptr == pQuestGraph) { break; }</span>
+
+
+<span style = "background-color:#dfd">		TArray&lt;FHorizonQuestInfo&gt; questList;
+		for (auto&amp; entry : pQuestGraph-&gt;QuestGraphNodeMap)</span>
+		{
+<span style = "background-color:#dfd">			auto pQuestGraphNode = Cast&lt;UHorizonQuestGraphNode&gt;(entry.Value);
+			if (pQuestGraphNode)</span>
+			{
+<span style = "background-color:#dfd">				FHorizonQuestInfo QuestInfo;
+				QuestInfo.QuestRowHandle.DataTable = pQuestGraph-&gt;QuestDataTable;
+				QuestInfo.QuestRowHandle.RowName = pQuestGraphNode-&gt;QuestRowName;
+				bool bAddToList = UHorizonQuestLibrary::HasEnumFlag(InQuestStateFilter, pQuestManager-&gt;GetQuestState(QuestInfo));</span>
+
+<span style = "background-color:#dfd">				if (bAddToList &amp;&amp; !InQuestTypeTagFilter.IsEmpty())</span>
+				{
+<span style = "background-color:#dfd">					bAddToList &amp;= InQuestTypeTagFilter.HasAny(pQuestGraphNode-&gt;GetQuestTypeContainer());</span>
+				}
+<span style = "background-color:#dfd">				if (bAddToList)</span>
+				{
+<span style = "background-color:#dfd">					questList.Add(QuestInfo);</span>
+				}
+
+			}
+		}
+<span style = "background-color:#dfd">		RefreshQuestListViewByQuestList(InListView, questList, InNumEntry);</span>
+	
+<span style = "background-color:#dfd">	} while (false);
+}</span>
+
+void UHorizonQuestLibrary::RefreshQuestListViewByQuestList(UListView* InListView, 
+		TArray&lt;FHorizonQuestInfo&gt;&amp; InQuestList, int32 InNumEntry)
+<span style = "background-color:#fdd">{</span>
+
+	do
+	{
+<span style = "background-color:#fdd">		if (nullptr == InListView) { break; }
+		const auto pOwningPlayer = InListView-&gt;GetOwningPlayer();
+		if (nullptr == pOwningPlayer) { break; }</span>
+
+<span style = "background-color:#fdd">		const auto pLocalPlayer = pOwningPlayer-&gt;GetLocalPlayer();
+		if (nullptr == pLocalPlayer) { break; }</span>
+
+<span style = "background-color:#fdd">		auto pQuestManager = GetQuestManager(pOwningPlayer);
+		InQuestList.Sort([pQuestManager](const FHorizonQuestInfo&amp; InA, const FHorizonQuestInfo&amp; InB)</span>
+<span style = "background-color:#dfd">		{</span>
+
+<span style = "background-color:#dfd">			if ((pQuestManager-&gt;IsQuestInProgress(InA.QuestRowHandle.RowName) ? 1 : 0) &gt;</span>
+				(pQuestManager-&gt;IsQuestInProgress(InB.QuestRowHandle.RowName) ? 1 : 0))
+			{
+				return true;
+			}
+<span style = "background-color:#dfd">			auto pQuestDataA = pQuestManager-&gt;GetQuestData(InA);
+			auto pQuestDataB = pQuestManager-&gt;GetQuestData(InB);
+			if (pQuestDataA &amp;&amp; pQuestDataB)</span>
+			{
+<span style = "background-color:#dfd">				if (pQuestDataA-&gt;AcceptedTime &lt; pQuestDataB-&gt;AcceptedTime)</span>
+				{
+					return true;
+				}
+<span style = "background-color:#fdd">				if (pQuestDataA-&gt;CompletedTime &lt; pQuestDataB-&gt;CompletedTime)</span>
+				{
+<span style = "background-color:#dfd">					return true;</span>
+				}
+			}
+
+<span style = "background-color:#fdd">			return false;</span>
+
+<span style = "background-color:#dfd">		});</span>
+<span style = "background-color:#fdd">		TArrayView&lt;FHorizonQuestInfo&gt; questView = InQuestList;
+		if (InNumEntry &gt; 0 &amp;&amp; questView.Num() &gt; InNumEntry)</span>
+		{
+			questView = questView.Slice(0, InNumEntry);
+		}
+
+<span style = "background-color:#fdd">		TArray&lt;UObject*&gt; listItems;
+		for (auto&amp; it : questView)</span>
+		{
+
+<span style = "background-color:#fdd">			UHorizonQuestListIItemObject* pObj = NewObject&lt;UHorizonQuestListIItemObject&gt;(InListView);
+			pObj-&gt;QuestGraphNode = pQuestManager-&gt;GetQuestGraphNode(it);
+			auto pQuestData = pQuestManager-&gt;GetQuestData(it);
+			if (pQuestData)</span>
+			{
+<span style = "background-color:#fdd">				pObj-&gt;QuestData = *pQuestData;
+			}</span>
+			else
+			{
+<span style = "background-color:#fdd">				pObj-&gt;QuestData.QuestState = EHorizonQuestState::Init;</span>
+			}
+<span style = "background-color:#fdd">			listItems.Add(pObj);</span>
+
+		}
+
+<span style = "background-color:#fdd">		InListView-&gt;SetListItems(listItems);
+		InListView-&gt;RequestRefresh();
+		InListView-&gt;ScrollToTop();</span>
+
+<span style = "background-color:#fdd">	}while(false);</span>
+
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonQuestLibrary::ForceCompleteAllQuest(UHorizonQuestManagerComponent* InQuestManager,
+	UHorizonQuestGraph* InQuestGraph, TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bSuccess)
+<span style = "background-color:#fdd">{
+	if(InQuestGraph &amp;&amp; InQuestManager)</span>
+	{ 
+<span style = "background-color:#fdd">		TArray&lt;FHorizonQuestInfo&gt; allQuest_Step;
+		UHorizonQuestLibrary::GetAllQuestByPredicate(InQuestGraph, true,</span>
+			allQuest_Step, [](const FHorizonQuestInfo&amp; InQuestInfo) {
+			return true;
+		});
+<span style = "background-color:#fdd">		for (auto&amp; it : allQuest_Step)</span>
+		{
+<span style = "background-color:#fdd">			InQuestManager-&gt;AcceptQuest(it, InQuestContext, true);
+			InQuestManager-&gt;CompleteQuest(it, InQuestContext, bSuccess, true);</span>
+		}
+<span style = "background-color:#fdd">	}
+}</span>
+
+
+
+bool UHorizonQuestLibrary::TriggerQuest(
+	UHorizonQuestManagerComponent* InQuestManager,
+	const FHorizonQuestInfo&amp; InQuestInfo, 
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+	EHorizonQuestTriggerType InQuestTriggerType, bool bIsForce)
+<span style = "background-color:#dfd">{
+	bool bResult = false;
+	if (InQuestManager)</span>
+	{
+<span style = "background-color:#dfd">		switch (InQuestTriggerType)</span>
+		{
+		case EHorizonQuestTriggerType::Accept:
+		{
+<span style = "background-color:#dfd">			bResult = InQuestManager-&gt;AcceptQuest(InQuestInfo, InQuestContext, bIsForce);</span>
+		}
+		break;
+		case EHorizonQuestTriggerType::Success:
+		{
+<span style = "background-color:#fdd">			bResult = InQuestManager-&gt;CompleteQuest(InQuestInfo, InQuestContext, true, bIsForce);</span>
+		}
+		break;
+		case EHorizonQuestTriggerType::Fail:
+		{
+<span style = "background-color:#fdd">			bResult = InQuestManager-&gt;CompleteQuest(InQuestInfo, InQuestContext, false, bIsForce);</span>
+		}
+		break;
+		case EHorizonQuestTriggerType::AcceptAndSuccess:
+		{
+<span style = "background-color:#fdd">			bResult |= InQuestManager-&gt;AcceptQuest(InQuestInfo, InQuestContext, bIsForce);
+			bResult |= InQuestManager-&gt;CompleteQuest(InQuestInfo, InQuestContext, true, bIsForce);</span>
+		}
+		break;
+		case EHorizonQuestTriggerType::AcceptAndFail:
+		{
+<span style = "background-color:#fdd">			bResult |= InQuestManager-&gt;AcceptQuest(InQuestInfo, InQuestContext, bIsForce);
+			bResult |= InQuestManager-&gt;CompleteQuest(InQuestInfo, InQuestContext, false, bIsForce);</span>
+		}
+<span style = "background-color:#fdd">		break;</span>
+		case EHorizonQuestTriggerType::ForceAcceptAndSuccessAndDependence:
+			bResult = true;
+<span style = "background-color:#fdd">			InQuestManager-&gt;ForceAcceptCompleteQuestAndDependence(InQuestInfo, true);</span>
+			break;
+		case EHorizonQuestTriggerType::ForceAcceptAndFailAndDependence:
+			bResult = true;
+<span style = "background-color:#fdd">			InQuestManager-&gt;ForceAcceptCompleteQuestAndDependence(InQuestInfo, false);</span>
+			break;
+		default:
+<span style = "background-color:#fdd">			ensure(false);</span>
+			break;
+		}
+	}
+<span style = "background-color:#fdd">	return bResult;</span>
+<span style = "background-color:#dfd">}</span>
+
+
+FText UHorizonQuestLibrary::GetRequirementsDisplayText(AActor* InQuestOwner,
+	const FHorizonQuestInfo&amp; InQuestInfo,
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+	const TMap&lt;TSubclassOf&lt;class UHorizonQuestRequirement&gt;,
+			   FHorizonQuestRequirementTableData&gt;&amp; InRequirements)
+<span style = "background-color:#dfd">{
+	FString text;
+	for (auto&amp; it : InRequirements)</span>
+	{
+<span style = "background-color:#dfd">		auto key = it.Key;
+		if (key)</span>
+		{
+<span style = "background-color:#dfd">			auto pCDO = key.GetDefaultObject();
+			auto displayText = pCDO-&gt;GetDisplayText(InQuestOwner, InQuestInfo, InQuestContext, it.Value).ToString();
+			if (displayText.IsEmpty())</span>
+			{
+<span style = "background-color:#fdd">				displayText = pCDO-&gt;Title.ToString();</span>
+			}
+<span style = "background-color:#fdd">			if(text.IsEmpty())</span>
+			{ 
+<span style = "background-color:#dfd">				text = displayText;
+			}</span>
+			else
+			{
+<span style = "background-color:#fdd">				text = FString::Printf(TEXT("%s\n%s"), *text, *displayText);</span>
+			}
+<span style = "background-color:#dfd">		}</span>
+	}
+<span style = "background-color:#dfd">	return FText::FromString(text);
+}</span>
+
+FText UHorizonQuestLibrary::GetRewardsDisplayText(AActor* InQuestOwner,
+	const FHorizonQuestInfo&amp; InQuestInfo,
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+	const TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;&amp; InRewards)
+<span style = "background-color:#dfd">{
+	FString text;
+	for (auto&amp; it : InRewards)</span>
+	{
+<span style = "background-color:#dfd">		auto key = it.Key;
+		if (key)</span>
+		{
+<span style = "background-color:#dfd">			auto pCDO = key.GetDefaultObject();
+			auto displayText = pCDO-&gt;GetDisplayText(InQuestOwner, InQuestInfo, InQuestContext, it.Value).ToString();
+			if (displayText.IsEmpty())</span>
+			{
+<span style = "background-color:#dfd">				displayText = pCDO-&gt;Title.ToString();</span>
+			}
+<span style = "background-color:#fdd">			if (text.IsEmpty())</span>
+			{
+<span style = "background-color:#dfd">				text = displayText;
+			}</span>
+			else
+			{
+<span style = "background-color:#fdd">				text = FString::Printf(TEXT("%s\n%s"), *text, *displayText);</span>
+			}
+<span style = "background-color:#dfd">		}</span>
+	}
+<span style = "background-color:#dfd">	return FText::FromString(text);
+}</span>
+
+void UHorizonQuestLibrary::AddScore(APlayerState* InPlayerState, float InScore)
+<span style = "background-color:#fdd">{
+	if(InPlayerState)</span>
+	{
+		float currentScore = InPlayerState-&gt;GetScore();
+<span style = "background-color:#fdd">		InPlayerState-&gt;SetScore(currentScore + InScore);</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+bool UHorizonQuestLibrary::CheckQuestFilter(
+	EHorizonQuestType InQuestType, int32 InQuestTypeFilter,
+	EHorizonQuestState InQuestState, int32 InQuestStateFilter)
+<span style = "background-color:#fdd">{</span>
+	bool bResult = false;
+
+
+<span style = "background-color:#fdd">	if (UHorizonQuestLibrary::HasEnumFlag(InQuestStateFilter, InQuestState) &amp;&amp;</span>
+		UHorizonQuestLibrary::HasEnumFlag(InQuestTypeFilter, InQuestType))
+	{
+<span style = "background-color:#fdd">		bResult = true;</span>
+	}
+
+	
+
+<span style = "background-color:#fdd">	return bResult;
+}</span>
+
+FString UHorizonQuestLibrary::ToLongPackageName(const TArray&lt;FSoftClassPath&gt;&amp; InClassPathList)
+<span style = "background-color:#fdd">{
+	FString result;</span>
+
+<span style = "background-color:#fdd">	for(int32 i = 0; i &lt; InClassPathList.Num(); ++i)</span>
+	{
+<span style = "background-color:#fdd">		result = FString::Printf(TEXT("%s\n%s"), *result, InClassPathList[i].IsValid() ? *InClassPathList[i].GetLongPackageName() : TEXT("None"));</span>
+	}
+	
+	return result;
+<span style = "background-color:#fdd">}</span>
+
+
+
+bool UHorizonQuestLibrary::IsSameQuestContext(
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+	FSoftClassPath InExpectedQuestContextClass)
+<span style = "background-color:#fdd">{</span>
+	bool bResult = false;
+<span style = "background-color:#fdd">	auto pQuestContextObject = InQuestContext.GetObject();</span>
+
+<span style = "background-color:#fdd">	FSoftClassPath currentQuestContext;
+	if (pQuestContextObject)</span>
+	{
+<span style = "background-color:#fdd">		currentQuestContext = pQuestContextObject-&gt;GetClass();</span>
+	}
+
+<span style = "background-color:#fdd">	return currentQuestContext.GetLongPackageName() == InExpectedQuestContextClass.GetLongPackageName();
+}</span>
+
+bool UHorizonQuestLibrary::HasExpectedContext(
+	TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,
+	const TArray&lt;FSoftClassPath&gt;&amp; InExpectedQuestContexts)
+<span style = "background-color:#fdd">{</span>
+	bool bResult = false;
+
+<span style = "background-color:#fdd">	if(InExpectedQuestContexts.Num() &gt; 0)</span>
+	{
+<span style = "background-color:#fdd">		for (auto&amp; it : InExpectedQuestContexts)</span>
+		{
+<span style = "background-color:#fdd">			if (IsSameQuestContext(InQuestContext, it))</span>
+			{
+				bResult = true;
+				break;
+			}
+		}
+	}
+	else
+	{
+		// if no ExpectedQuestContexts, it means we want to accept/complete quest anyway
+		bResult = true;
+	}
+
+<span style = "background-color:#fdd">	return bResult;
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

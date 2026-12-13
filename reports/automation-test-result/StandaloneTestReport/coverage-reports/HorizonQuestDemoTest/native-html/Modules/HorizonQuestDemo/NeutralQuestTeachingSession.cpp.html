@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>NeutralQuestTeachingSession.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "NeutralQuestTeachingSession.h"
+#include "NeutralQuestTeachingPanel.h"
+#include "NeutralQuestDiagnosticPanel.h"
+
+#include "Engine/World.h"
+#include "UObject/Package.h"
+
+<span style = "background-color:#dfd">DEFINE_LOG_CATEGORY_STATIC(LogNeutralQuestTeaching, Log, All);</span>
+
+namespace
+{
+<span style = "background-color:#dfd">const FString TeachingMap(TEXT("/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap"));</span>
+
+TMap&lt;TWeakObjectPtr&lt;UWorld&gt;, TUniquePtr&lt;FNeutralQuestTeachingSession&gt;&gt;&amp; Sessions()
+<span style = "background-color:#dfd">{
+    static TMap&lt;TWeakObjectPtr&lt;UWorld&gt;, TUniquePtr&lt;FNeutralQuestTeachingSession&gt;&gt; Value;</span>
+    return Value;
+<span style = "background-color:#dfd">}</span>
+
+FDelegateHandle&amp; WorldCleanupHandle()
+{
+    static FDelegateHandle Value;
+    return Value;
+}
+
+void OnWorldCleanup(UWorld* World, bool, bool)
+<span style = "background-color:#fdd">{
+    FNeutralQuestTeachingSession::Release(World);
+}</span>
+
+bool IsTeachingWorld(const UWorld* World)
+{
+    if (!World || (World-&gt;WorldType != EWorldType::PIE &amp;&amp; World-&gt;WorldType != EWorldType::Game))
+    {
+        return false;
+    }
+    const UPackage* Package = World-&gt;GetOutermost();
+    return Package &amp;&amp; UWorld::RemovePIEPrefix(Package-&gt;GetName()) == TeachingMap;
+}
+
+bool ParseAction(const FString&amp; Name, ENeutralQuestTeachingAction&amp; OutAction)
+<span style = "background-color:#dfd">{
+    const FString Lower = Name.ToLower();
+    if (Lower == TEXT("reset-a")) OutAction = ENeutralQuestTeachingAction::ResetHandIn;
+    else if (Lower == TEXT("reset-b")) OutAction = ENeutralQuestTeachingAction::ResetEarlyInteraction;
+    else if (Lower == TEXT("reset-c")) OutAction = ENeutralQuestTeachingAction::ResetArchive;
+    else if (Lower == TEXT("reset-d")) OutAction = ENeutralQuestTeachingAction::ResetDependencyOptional;
+    else if (Lower == TEXT("reset-e")) OutAction = ENeutralQuestTeachingAction::ResetFiniteRepeat;
+    else if (Lower == TEXT("reset-context")) OutAction = ENeutralQuestTeachingAction::ResetContextInspection;
+    else if (Lower == TEXT("accept")) OutAction = ENeutralQuestTeachingAction::Accept;
+    else if (Lower == TEXT("accept-step")) OutAction = ENeutralQuestTeachingAction::AcceptStep;
+    else if (Lower == TEXT("prerequisite")) OutAction = ENeutralQuestTeachingAction::CompletePrerequisite;
+    else if (Lower == TEXT("optional")) OutAction = ENeutralQuestTeachingAction::CompleteOptional;
+    else if (Lower == TEXT("fail")) OutAction = ENeutralQuestTeachingAction::Fail;
+    else if (Lower == TEXT("collect")) OutAction = ENeutralQuestTeachingAction::Collect;
+    else if (Lower == TEXT("lose")) OutAction = ENeutralQuestTeachingAction::LoseSample;
+    else if (Lower == TEXT("interact")) OutAction = ENeutralQuestTeachingAction::Interact;
+    else if (Lower == TEXT("ready")) OutAction = ENeutralQuestTeachingAction::ProviderReady;
+    else if (Lower == TEXT("unavailable")) OutAction = ENeutralQuestTeachingAction::ProviderUnavailable;
+    else if (Lower == TEXT("handin")) OutAction = ENeutralQuestTeachingAction::Submit;
+    else if (Lower == TEXT("snapshot")) OutAction = ENeutralQuestTeachingAction::Snapshot;
+    else if (Lower == TEXT("restore")) OutAction = ENeutralQuestTeachingAction::Restore;
+    else if (Lower == TEXT("stale")) OutAction = ENeutralQuestTeachingAction::SubmitStale;</span>
+    else return false;
+<span style = "background-color:#dfd">    return true;
+}</span>
+}
+
+FNeutralQuestTeachingSession::~FNeutralQuestTeachingSession()
+<span style = "background-color:#fdd">{
+    Clear();
+}</span>
+
+FNeutralQuestTeachingSession* FNeutralQuestTeachingSession::FindOrCreate(UWorld* World)
+<span style = "background-color:#dfd">{
+    if (!IsTeachingWorld(World))</span>
+    {
+<span style = "background-color:#fdd">        return nullptr;</span>
+    }
+<span style = "background-color:#dfd">    if (!WorldCleanupHandle().IsValid())</span>
+    {
+<span style = "background-color:#dfd">        WorldCleanupHandle() = FWorldDelegates::OnWorldCleanup.AddStatic(&amp;OnWorldCleanup);</span>
+    }
+<span style = "background-color:#dfd">    TUniquePtr&lt;FNeutralQuestTeachingSession&gt;&amp; Session = Sessions().FindOrAdd(TWeakObjectPtr&lt;UWorld&gt;(World));
+    if (!Session)</span>
+    {
+<span style = "background-color:#dfd">        Session = MakeUnique&lt;FNeutralQuestTeachingSession&gt;();</span>
+    }
+<span style = "background-color:#dfd">    return Session.Get();
+}</span>
+
+FNeutralQuestTeachingSession* FNeutralQuestTeachingSession::Find(UWorld* World)
+<span style = "background-color:#fdd">{
+    const TUniquePtr&lt;FNeutralQuestTeachingSession&gt;* Session = Sessions().Find(TWeakObjectPtr&lt;UWorld&gt;(World));
+    return Session ? Session-&gt;Get() : nullptr;
+}</span>
+
+void FNeutralQuestTeachingSession::Release(UWorld* World)
+<span style = "background-color:#dfd">{
+    FNeutralQuestDiagnosticPanel::CloseWorld(World);
+    FNeutralQuestTeachingPanel::CloseWorld(World);
+    Sessions().Remove(TWeakObjectPtr&lt;UWorld&gt;(World));
+}</span>
+
+#if WITH_DEV_AUTOMATION_TESTS
+bool FNeutralQuestTeachingSession::HasSession(TWeakObjectPtr&lt;UWorld&gt; World)
+<span style = "background-color:#fdd">{
+    return Sessions().Contains(World);
+}</span>
+#endif
+
+void FNeutralQuestTeachingSession::Shutdown()
+<span style = "background-color:#fdd">{
+    FNeutralQuestDiagnosticPanel::Shutdown();
+    FNeutralQuestTeachingPanel::Shutdown();
+    if (WorldCleanupHandle().IsValid())</span>
+    {
+<span style = "background-color:#fdd">        FWorldDelegates::OnWorldCleanup.Remove(WorldCleanupHandle());
+        WorldCleanupHandle().Reset();</span>
+    }
+<span style = "background-color:#fdd">    Sessions().Empty();
+}</span>
+
+void FNeutralQuestTeachingSession::RunConsole(const TArray&lt;FString&gt;&amp; Args, UWorld* World)
+<span style = "background-color:#dfd">{
+    FNeutralQuestTeachingSession* Session = FindOrCreate(World);
+    if (!Session)</span>
+    {
+<span style = "background-color:#fdd">        UE_LOG(LogNeutralQuestTeaching, Warning, TEXT("Load the Demo map in a game or PIE world first."));
+        return;</span>
+    }
+<span style = "background-color:#dfd">    if (Args.Num() == 1 &amp;&amp; Args[0].Equals(TEXT("status"), ESearchCase::IgnoreCase))</span>
+    {
+        Session-&gt;LogStatus();
+        return;
+    }
+    ENeutralQuestTeachingAction Action;
+<span style = "background-color:#dfd">    if (Args.Num() != 1 || !ParseAction(Args[0], Action))</span>
+    {
+<span style = "background-color:#fdd">        UE_LOG(LogNeutralQuestTeaching, Warning,</span>
+            TEXT("Use HorizonQuestDemo.Teaching &lt;reset-a|reset-b|reset-c|reset-d|reset-e|reset-context|accept|")
+            TEXT("accept-step|prerequisite|optional|fail|collect|lose|interact|")
+            TEXT("ready|unavailable|handin|snapshot|restore|stale|status&gt;."));
+        return;
+    }
+<span style = "background-color:#dfd">    const bool bAccepted = Session-&gt;Perform(Action);
+    UE_LOG(LogNeutralQuestTeaching, Display, TEXT("Action %s: %s"), *Args[0],</span>
+        bAccepted ? TEXT("accepted") : TEXT("rejected"));
+    Session-&gt;LogStatus();
+<span style = "background-color:#dfd">}</span>
+
+bool FNeutralQuestTeachingSession::Reset(EScenario NewScenario)
+<span style = "background-color:#dfd">{
+    Clear();
+    Model = MakeUnique&lt;FNeutralQuestHostModel&gt;();</span>
+<span style = "background-color:#fdd">    if (NewScenario == EScenario::DependencyOptional) Model-&gt;ConfigureDependencyOptional();</span>
+<span style = "background-color:#dfd">    if (NewScenario == EScenario::FiniteRepeat) Model-&gt;ConfigureFiniteRepeat();
+    if (NewScenario == EScenario::ContextInspection) Model-&gt;ConfigureDiagnosticContext();
+    HandIn.Reset(NewObject&lt;UHorizonQuestDemoHandIn&gt;());
+    Observer.Reset(NewObject&lt;UHorizonQuestDemoConditionObserver&gt;());
+    if (!HandIn-&gt;Bind(Model-&gt;Manager.Get(), Model-&gt;Context.Get(), Model-&gt;StepInfo) ||</span>
+        !Observer-&gt;Bind(Model-&gt;Manager.Get(), Model-&gt;Context.Get(), Model-&gt;StepInfo))
+    {
+<span style = "background-color:#fdd">        Clear();
+        return false;</span>
+    }
+<span style = "background-color:#dfd">    Scenario = NewScenario;
+    if (Scenario != EScenario::EarlyInteraction)</span>
+    {
+<span style = "background-color:#dfd">        Model-&gt;Context-&gt;RecordInteraction();</span>
+    }
+<span style = "background-color:#dfd">    Model-&gt;Context-&gt;SetProviderState(true,</span>
+        Scenario != EScenario::HandIn &amp;&amp; Scenario != EScenario::FiniteRepeat);
+<span style = "background-color:#dfd">    return true;
+}</span>
+
+void FNeutralQuestTeachingSession::Clear()
+<span style = "background-color:#dfd">{
+    if (Observer.Get()) Observer-&gt;Unbind();
+    if (HandIn.Get()) HandIn-&gt;Unbind();
+    Observer.Reset();
+    HandIn.Reset();
+    Model.Reset();
+    SavedArchive.Data.Reset();
+    SnapshotToken.Invalidate();
+    Scenario = EScenario::None;
+    CollectedCount = 0;
+    bHasArchive = false;</span>
+    bLastActionAccepted = false;
+<span style = "background-color:#dfd">}</span>
+
+bool FNeutralQuestTeachingSession::Perform(ENeutralQuestTeachingAction Action)
+<span style = "background-color:#fdd">{
+    bLastActionAccepted = ExecuteAction(Action);</span>
+    return bLastActionAccepted;
+<span style = "background-color:#fdd">}</span>
+
+FString FNeutralQuestTeachingSession::GetScenarioLabel() const
+<span style = "background-color:#fdd">{
+    switch (Scenario)</span>
+    {
+<span style = "background-color:#fdd">    case EScenario::HandIn: return TEXT("A");
+    case EScenario::EarlyInteraction: return TEXT("B");
+    case EScenario::Archive: return TEXT("C");
+    case EScenario::DependencyOptional: return TEXT("D");
+    case EScenario::FiniteRepeat: return TEXT("E");
+    case EScenario::ContextInspection: return TEXT("F");
+    default: return TEXT("None");</span>
+    }
+<span style = "background-color:#fdd">}</span>
+
+bool FNeutralQuestTeachingSession::ExecuteAction(ENeutralQuestTeachingAction Action)
+<span style = "background-color:#dfd">{
+    switch (Action)</span>
+    {
+<span style = "background-color:#dfd">    case ENeutralQuestTeachingAction::ResetHandIn: return Reset(EScenario::HandIn);
+    case ENeutralQuestTeachingAction::ResetEarlyInteraction: return Reset(EScenario::EarlyInteraction);
+    case ENeutralQuestTeachingAction::ResetArchive: return Reset(EScenario::Archive);
+    case ENeutralQuestTeachingAction::ResetDependencyOptional: return Reset(EScenario::DependencyOptional);
+    case ENeutralQuestTeachingAction::ResetFiniteRepeat: return Reset(EScenario::FiniteRepeat);</span>
+<span style = "background-color:#fdd">    case ENeutralQuestTeachingAction::ResetContextInspection: return Reset(EScenario::ContextInspection);</span>
+    default: break;
+    }
+<span style = "background-color:#dfd">    if (!Model || !HandIn.Get())</span>
+    {
+<span style = "background-color:#fdd">        return false;</span>
+    }
+
+<span style = "background-color:#dfd">    switch (Action)</span>
+    {
+    case ENeutralQuestTeachingAction::Accept:
+<span style = "background-color:#dfd">        if (Scenario == EScenario::FiniteRepeat)
+            return Model-&gt;Manager-&gt;AcceptQuest(Model-&gt;StepInfo, Model-&gt;QuestContext(), false);
+        return Model-&gt;Activate();</span>
+    case ENeutralQuestTeachingAction::AcceptStep:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model-&gt;Manager-&gt;AcceptQuest(Model-&gt;StepInfo, Model-&gt;QuestContext(), false);</span>
+    case ENeutralQuestTeachingAction::CompletePrerequisite:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model-&gt;Manager-&gt;CompleteQuest(Model-&gt;PrerequisiteInfo, Model-&gt;QuestContext(), true, false);</span>
+    case ENeutralQuestTeachingAction::CompleteOptional:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::DependencyOptional) return false;
+        return Model-&gt;Manager-&gt;CompleteQuest(Model-&gt;OptionalInfo, Model-&gt;QuestContext(), true, false);</span>
+    case ENeutralQuestTeachingAction::Fail:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::FiniteRepeat) return false;
+        return Model-&gt;Manager-&gt;CompleteQuest(Model-&gt;StepInfo, Model-&gt;QuestContext(), false, false);</span>
+    case ENeutralQuestTeachingAction::Collect:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::HandIn) return false;
+        ++CollectedCount;
+        Model-&gt;Context-&gt;SetProviderState(true, CollectedCount &gt;= 3);
+        return true;</span>
+    case ENeutralQuestTeachingAction::LoseSample:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::HandIn || CollectedCount == 0) return false;
+        --CollectedCount;
+        Model-&gt;Context-&gt;SetProviderState(true, CollectedCount &gt;= 3);
+        return true;</span>
+    case ENeutralQuestTeachingAction::Interact:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::EarlyInteraction) return false;
+        Model-&gt;Context-&gt;RecordInteraction();
+        return true;</span>
+    case ENeutralQuestTeachingAction::ProviderReady:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::Archive &amp;&amp; Scenario != EScenario::HandIn &amp;&amp;</span>
+            Scenario != EScenario::FiniteRepeat) return false;
+<span style = "background-color:#dfd">        Model-&gt;Context-&gt;SetProviderState(true, Scenario != EScenario::HandIn || CollectedCount &gt;= 3);
+        return true;</span>
+    case ENeutralQuestTeachingAction::ProviderUnavailable:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::Archive &amp;&amp; Scenario != EScenario::HandIn &amp;&amp;</span>
+            Scenario != EScenario::FiniteRepeat) return false;
+<span style = "background-color:#dfd">        Model-&gt;Context-&gt;SetProviderState(false, false);
+        return true;</span>
+    case ENeutralQuestTeachingAction::Submit:
+<span style = "background-color:#dfd">        return HandIn-&gt;Submit(HandIn-&gt;GetOperationToken());</span>
+    case ENeutralQuestTeachingAction::Snapshot:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::Archive) return false;
+        Model-&gt;Manager-&gt;GetArchiveData(SavedArchive);
+        bHasArchive = !SavedArchive.Data.IsEmpty();
+        SnapshotToken = HandIn-&gt;GetOperationToken();
+        return bHasArchive;</span>
+    case ENeutralQuestTeachingAction::Restore:
+<span style = "background-color:#dfd">        if (Scenario != EScenario::Archive || !bHasArchive) return false;
+        HandIn-&gt;RestoreArchive(SavedArchive);
+        if (Observer.Get()) Observer-&gt;RefreshAfterRestore();
+        return true;</span>
+    case ENeutralQuestTeachingAction::SubmitStale:
+<span style = "background-color:#dfd">        return HandIn-&gt;Submit(SnapshotToken);</span>
+    default:
+        return false;
+    }
+<span style = "background-color:#dfd">}</span>
+
+void FNeutralQuestTeachingSession::LogStatus() const
+<span style = "background-color:#dfd">{
+    if (!Model)</span>
+    {
+<span style = "background-color:#fdd">        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("No scenario. Run reset-a through reset-e or reset-context."));</span>
+        return;
+    }
+<span style = "background-color:#dfd">    UE_LOG(LogNeutralQuestTeaching, Display,</span>
+        TEXT("collected=%d interaction=%d condition=%d active=%d eligible=%d complete=%d ")
+        TEXT("rewards=%d token=%d archive=%d"),
+        CollectedCount,
+        Model-&gt;Context-&gt;HasRecordedInteraction(),
+        Model-&gt;Context-&gt;IsCurrentConditionSatisfied(),
+        Model-&gt;Manager-&gt;IsQuestInProgress(Model-&gt;StepInfo),
+        Model-&gt;Manager-&gt;IsQuestCompletable(Model-&gt;StepInfo, Model-&gt;Context-&gt;AsQuestContext()),
+        Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;StepInfo),
+        Model-&gt;Context-&gt;GetRewardCount(),
+        HandIn.Get() &amp;&amp; HandIn-&gt;GetOperationToken().IsValid(),
+        bHasArchive);
+<span style = "background-color:#dfd">    if (Scenario == EScenario::DependencyOptional)</span>
+    {
+<span style = "background-color:#dfd">        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("parent_complete=%d prerequisite_complete=%d optional_complete=%d"),</span>
+            Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;ParentInfo),
+            Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;PrerequisiteInfo),
+            Model-&gt;Manager-&gt;IsQuestSuccess(Model-&gt;OptionalInfo));
+    }
+<span style = "background-color:#dfd">    if (Scenario == EScenario::FiniteRepeat)</span>
+    {
+<span style = "background-color:#dfd">        const FHorizonQuestGraphNodeData* Data = Model-&gt;Manager-&gt;GetQuestData(Model-&gt;StepInfo);
+        UE_LOG(LogNeutralQuestTeaching, Display, TEXT("success_count=%d failed_count=%d cap=2"),</span>
+            Data ? Data-&gt;SuccessCount : 0, Data ? Data-&gt;FailedCount : 0);
+    }
+<span style = "background-color:#dfd">}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>
