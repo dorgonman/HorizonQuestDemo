@@ -1,3 +1,9 @@
+## Get it on Fab
+
+[Horizon Quest: General Purpose Quest Graph System on Fab](https://www.fab.com/listings/78294e61-952e-41d3-ab62-fa6a0b07c337) — USD 54.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing).
+
+Try before you buy: this demo project plus the free NuGet editor build ([nuget.org/packages/HorizonQuestDemo](https://www.nuget.org/packages/HorizonQuestDemo/)) let you run the packaged demo before purchase. See "How to Run Demo Project before purchase" below.
+
 [Marketplace](https://www.unrealengine.com/marketplace/en-US/product/horizon-quest-general-purpose-quest-graph-system) 
 
 [![Build Status](https://dev.azure.com/hsgame/UEHorizonPlugin/_apis/build/status/HorizonQuestDemo-Shipping-CI?repoName=HorizonQuestDemo&branchName=main)](https://dev.azure.com/hsgame/UEHorizonPlugin/_build/latest?definitionId=54&repoName=HorizonQuestDemo&branchName=main)

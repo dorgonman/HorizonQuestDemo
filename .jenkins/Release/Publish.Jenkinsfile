@@ -1,8 +1,99 @@
 // .jenkins/Release/Publish.Jenkinsfile — release publish entrypoint.
 // Consumes upstream artifacts, syncs public GitHub mirror, publishes NuGet,
 // and builds/publishes the public GitHub Pages site.
+// Non-UI consumers must supply an explicit generic release profile; a CNAME
+// override alone fails closed in the shared library (ReleaseProfileResolver).
 @Library('kano-jenkins-unreal-pipeline-library') _
 
 unrealReleaseDeployPipeline(
-  githubPagesCname: 'ue-horizonquestplugin.kanohorizonia.com'
+  releaseProfile: [
+    name: 'generic',
+    projectName: 'HorizonQuestDemo',
+    upstreamJob: 'HorizonPlugin/HorizonQuestDemo/Build/Development',
+    ugsBuildJob: 'HorizonPlugin/HorizonQuestDemo/Build/UGSBuild',
+    defaults: [
+      UPSTREAM_JOB_TYPE: 'Development',
+      MARKETPLACE_UPLOAD_ACTION: 'DRY_RUN',
+      GITHUB_RELEASE_ACTION: 'SKIP',
+      bUseSpecificUpstreamBuild: false,
+      UPSTREAM_BUILD_NUMBER: '',
+      NUGET_FEED_URL: 'https://api.nuget.org/v3/index.json',
+      NUGET_CREDENTIAL_ID: 'NUGET_ORG_API_KEY',
+      bDeployNuGetPackage: true,
+      bPublishGitHubPages: true,
+      bSyncToGitHub: true,
+      bCreateGitHubRelease: false,
+      bGitHubReleaseNotesOnly: true,
+      bStageMarketplacePluginPackage: true,
+      bUploadMarketplacePluginPackage: false,
+      bMarketplacePluginUploadDryRun: true,
+      bConfirmMarketplacePluginUpload: false,
+      MARKETPLACE_PLUGIN_NAME: 'HorizonQuest',
+      MARKETPLACE_RCLONE_REMOTE: '',
+      MARKETPLACE_RCLONE_BASE_FOLDER: '',
+      MARKETPLACE_RCLONE_NODE_LABEL: '',
+      RELEASE_VERSION: '',
+      RELEASE_TAG: '',
+      EXPECTED_UNREAL_ENGINE_VERSION: '5.9.0',
+      RELEASE_NOTES_FILE: 'docs/releases/5.9.0.md',
+      GITHUB_RELEASE_REPOSITORY: 'dorgonman/HorizonQuestDemo',
+      GITHUB_RELEASE_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      bReleaseDraft: true,
+      bReleasePrerelease: false,
+      bForceUpdateReleaseTag: false,
+      bReplaceExistingGitHubRelease: false,
+      PUBLIC_RELEASE_ASSET_SUFFIXES: '.tar,.tar.gz,.tgz,.zip,.nupkg,.msi,.pkg,.dmg',
+      GITHUB_SYNC_REPO_URL: 'https://github.com/dorgonman/HorizonQuestDemo.git',
+      GITHUB_SYNC_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      GITHUB_PAGES_REPO_URL: 'https://github.com/dorgonman/HorizonQuestDemo.git',
+      QUARTZ_REPO_URL: 'https://github.com/jackyzha0/quartz.git',
+      QUARTZ_VERSION: 'v4.4.0',
+      GITHUB_PAGES_BRANCH: 'gh-pages',
+      GITHUB_PAGES_CNAME: 'ue-horizonquestplugin.kanohorizonia.com',
+      GITHUB_PAGES_SITE_DIR: '.',
+      GITHUB_PAGES_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+    ],
+    site: [
+      reportDirName: 'automation-test-result',
+      resultStaticFolder: 'HorizonQuestDemoTest',
+      title: 'HorizonQuestDemo Technical Release',
+      heading: 'HorizonQuestDemo Technical Release',
+      description: 'HorizonQuest is a general-purpose quest graph system for Unreal Engine: DataTable-defined quests, dependency graphs, Blueprint requirements and rewards, and flag tracking.',
+      packageUrl: 'https://www.nuget.org/packages/HorizonQuestDemo/',
+      repoUrl: 'https://github.com/dorgonman/HorizonQuestDemo',
+      engineVersion: '5.9',
+      featuresColumnHeading: 'What this demo validates',
+      packageLinkDescription: 'Public package feed for the demo release.',
+      features: [
+        [
+          area: 'Quest graph dependencies',
+          description: 'Design quest dependency graphs visually; QuestStep nodes nest recursively without a fixed depth limit.',
+        ],
+        [
+          area: 'Blueprint requirements and rewards',
+          description: 'Accept/complete requirements and accept/success/failure rewards defined as Blueprints with DataTable-driven parameters.',
+        ],
+        [
+          area: 'QuestContext gating',
+          description: 'AcceptFrom and CompletedBy contexts control who can accept or complete each quest.',
+        ],
+        [
+          area: 'FlagManager',
+          description: 'GameplayTag trigger counting for requirements such as slay-count objectives, with mutation-event contracts.',
+        ],
+        [
+          area: 'Serialization',
+          description: 'Save and load quest progress through GetArchiveData/SetArchiveData with the Unreal SaveGame system.',
+        ],
+      ],
+      integrationCode: 'PublicDependencyModuleNames.AddRange(new string[] { "HorizonQuest", "HorizonQuestFlag" });',
+      integrationHint: 'Define quests in a DataTable with FHorizonQuestTableRow, design dependencies in a QuestGraph, and query state through QuestManager; see the README quick start.',
+      reportPublicBaseUrl: 'https://ue-horizonquestplugin.kanohorizonia.com',
+      quartzPageTitle: 'HorizonQuestDemo Release',
+      quartzBaseUrl: 'dorgonman.github.io/HorizonQuestDemo',
+      pagesCommitAuthorName: 'Kano Horizon CI',
+      pagesCommitAuthorEmail: 'ci@horizon-studio.net',
+      pagesCommitMessage: 'docs: publish HorizonQuestDemo release reports',
+    ],
+  ]
 )
