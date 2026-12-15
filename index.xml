@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
     <channel>
-      <title>HorizonQuestDemo Release</title>
-      <link>https://dorgonman.github.io/HorizonQuestDemo</link>
-      <description>Last 10 notes on HorizonQuestDemo Release</description>
+      <title>Horizon Quest Plugin for Unreal Engine</title>
+      <link>https://ue-horizonquestplugin.kanohorizonia.com</link>
+      <description>Last 10 notes on Horizon Quest Plugin for Unreal Engine</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
-    <title>HorizonQuestDemo Technical Release</title>
-    <link>https://dorgonman.github.io/HorizonQuestDemo/</link>
-    <guid>https://dorgonman.github.io/HorizonQuestDemo/</guid>
-    <description>HorizonQuestDemo Technical Release HorizonQuest is a general-purpose quest graph system for Unreal Engine: DataTable-defined quests, dependency graphs, Blueprint requirements ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:58:28 GMT</pubDate>
+    <title>Horizon Quest Plugin for Unreal Engine | kanohorizonia</title>
+    <link>https://ue-horizonquestplugin.kanohorizonia.com/</link>
+    <guid>https://ue-horizonquestplugin.kanohorizonia.com/</guid>
+    <description>Horizon Quest is a general-purpose quest graph system for Unreal Engine: DataTable-defined quests, dependency graphs, Blueprint requirements and rewards, contexts and flag ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:38:46 GMT</pubDate>
   </item><item>
     <title>Coverage Summary</title>
-    <link>https://dorgonman.github.io/HorizonQuestDemo/coverage</link>
-    <guid>https://dorgonman.github.io/HorizonQuestDemo/coverage</guid>
-    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-17Release version[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-17Published ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:58:28 GMT</pubDate>
+    <link>https://ue-horizonquestplugin.kanohorizonia.com/coverage</link>
+    <guid>https://ue-horizonquestplugin.kanohorizonia.com/coverage</guid>
+    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-18Release version[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-18Published ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:38:46 GMT</pubDate>
   </item><item>
     <title>Automation Test Results</title>
-    <link>https://dorgonman.github.io/HorizonQuestDemo/testing</link>
-    <guid>https://dorgonman.github.io/HorizonQuestDemo/testing</guid>
-    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-17Release version[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-17Published ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:58:28 GMT</pubDate>
+    <link>https://ue-horizonquestplugin.kanohorizonia.com/testing</link>
+    <guid>https://ue-horizonquestplugin.kanohorizonia.com/testing</guid>
+    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-18Release version[build-pages] deploy-HorizonQuestDemo.5.9.0.260.nupkg-18Published ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:38:45 GMT</pubDate>
   </item><item>
     <title>readme</title>
-    <link>https://dorgonman.github.io/HorizonQuestDemo/readme</link>
-    <guid>https://dorgonman.github.io/HorizonQuestDemo/readme</guid>
+    <link>https://ue-horizonquestplugin.kanohorizonia.com/readme</link>
+    <guid>https://ue-horizonquestplugin.kanohorizonia.com/readme</guid>
     <description>Get it on Fab Horizon Quest: General Purpose Quest Graph System on Fab — USD 54.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing) ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:58:28 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 02:38:45 GMT</pubDate>
   </item><item>
     <title>project-readme</title>
-    <link>https://dorgonman.github.io/HorizonQuestDemo/project-readme</link>
-    <guid>https://dorgonman.github.io/HorizonQuestDemo/project-readme</guid>
+    <link>https://ue-horizonquestplugin.kanohorizonia.com/project-readme</link>
+    <guid>https://ue-horizonquestplugin.kanohorizonia.com/project-readme</guid>
     <description>Get it on Fab Horizon Quest: General Purpose Quest Graph System on Fab — USD 54.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing) ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:58:28 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 02:38:45 GMT</pubDate>
   </item>
     </channel>
   </rss>
