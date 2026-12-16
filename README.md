@@ -453,6 +453,20 @@ email: dorgonman@hotmail.com
 
 * Update to 5.9.0
 
+* Add checked eligibility diagnostics for accept and completion (HQST-TSK-0028)
+
+* Publish the selected-scope snapshot capture and restore API (HQST-TSK-0014)
+
+* Specify paired native and dynamic Flag mutation events (HQST-TSK-0027)
+
+* Fix graph aggregate progress and container invariants (HQST-TSK-0025, HQST-TSK-0026)
+
+* Replicate server Archive restores and invalidate replicated lookup caches (HQST-BUG-0009, HQST-BUG-0008)
+
+* Add Fab marketplace metadata (FabURL, MarketplaceURL) and per-module PlatformDenyList
+
+* Fix clang builds of the native reward delegate test specs and the Apple clang unreachable-code-loop-increment warning in the replication spec
+
 *5.8.0
 
 * Update to 5.8.0
