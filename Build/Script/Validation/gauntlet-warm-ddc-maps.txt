@@ -1,0 +1,4 @@
+# Maps the Editor Gauntlet lane loads; the map-scoped DDC warm-up fills exactly these.
+# One map per line. "#" starts a comment. Any number of maps is supported.
+# Override with KANOBUILD_GAUNTLET_WARM_DDC_MAP (env, "+" or "," separated).
+/Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap
