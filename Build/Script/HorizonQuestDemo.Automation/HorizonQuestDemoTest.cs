@@ -53,7 +53,11 @@ namespace UnrealGame
 			string RawTimeout = Environment.GetEnvironmentVariable("KANOBUILD_GAUNTLET_TEST_TIMEOUT_SECONDS");
 			if (string.IsNullOrEmpty(RawTimeout))
 			{
-				return 300;
+				// The CI lane documents a 900-second automation budget. The previous 300-second
+				// default was below a cold Editor start (Jenkins Build/Development #130 measured
+				// 278 seconds of editor startup before the first test could run), so the Editor
+				// role timed out before executing any case and published no JUnit payload.
+				return 900;
 			}
 			if (!int.TryParse(RawTimeout, NumberStyles.None, CultureInfo.InvariantCulture, out int TimeoutSeconds) ||
 				TimeoutSeconds < 1 || TimeoutSeconds > 3600)
