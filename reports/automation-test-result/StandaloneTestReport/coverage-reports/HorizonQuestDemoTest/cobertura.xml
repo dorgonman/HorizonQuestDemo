@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<coverage line-rate="0.7530" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1795462090" lines-covered="4011" lines-valid="5327" version="0">
-  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.267\Development\Standalone\HorizonQuestDemo\Binaries\Win64\HorizonQuestDemo.exe" line-rate="0.7530" branch-rate="0.0000" complexity="0" lines-covered="4011" lines-valid="5327" branches-covered="0" branches-valid="0">
+<coverage line-rate="0.7530" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1797550619" lines-covered="4011" lines-valid="5327" version="0">
+  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.290\Development\Standalone\HorizonQuestDemo\Binaries\Win64\HorizonQuestDemo.exe" line-rate="0.7530" branch-rate="0.0000" complexity="0" lines-covered="4011" lines-valid="5327" branches-covered="0" branches-valid="0">
       <classes><class name="HorizonQuestGraphDataContainer.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonQuestDemo/Package/Plugins/HorizonQuest/Source/HorizonQuest/Private/Data/HorizonQuestGraphDataContainer.cpp" line-rate="0.6207" branch-rate="0.0000" complexity="0" lines-covered="36" lines-valid="58" branches-covered="0" branches-valid="0">
           <methods />
           <lines>
@@ -2911,7 +2911,7 @@
           <methods />
           <lines>
             <line number="31" hits="0" />
-            <line number="338" hits="1" />
+            <line number="343" hits="1" />
           </lines>
         </class>
         <class name="HorizonQuestRequirement.h" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonQuestDemo/Package/Plugins/HorizonQuest/Source/HorizonQuest/Public/HorizonQuestRequirement.h" line-rate="1.0000" branch-rate="0.0000" complexity="0" lines-covered="1" lines-valid="1" branches-covered="0" branches-valid="0">

@@ -491,122 +491,122 @@ tbody tr:hover td {
   <td>34</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext);</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>35</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEventNative, const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;);</pre></td>
+  <td><pre>	// Public so the native reward delegate&#x27;s parameter type can be named by call sites</pre></td>
 </tr><tr class="source-neutral">
   <td>36</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// (the delegates themselves stay private).</pre></td>
 </tr><tr class="source-neutral">
   <td>37</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEvent, </pre></td>
+  <td><pre>	using THorizonQuestRewardData = TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;;</pre></td>
 </tr><tr class="source-neutral">
   <td>38</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestInfo&amp;, InQuestInfo, </pre></td>
+  <td><pre>private:</pre></td>
 </tr><tr class="source-neutral">
   <td>39</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext, bool, bIsSuccess);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>40</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEventNative,</pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext);</pre></td>
 </tr><tr class="source-neutral">
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestInfo&amp;, </pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEventNative, const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;);</pre></td>
 </tr><tr class="source-neutral">
   <td>42</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>43</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEvent, </pre></td>
 </tr><tr class="source-neutral">
   <td>44</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	using THorizonQuestRewardData = TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;;</pre></td>
+  <td><pre>		const FHorizonQuestInfo&amp;, InQuestInfo, </pre></td>
 </tr><tr class="source-neutral">
   <td>45</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FOnReceiveQuestRewardEvent,</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext, bool, bIsSuccess);</pre></td>
 </tr><tr class="source-neutral">
   <td>46</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext,</pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnCompleteQuestEventNative,</pre></td>
 </tr><tr class="source-neutral">
   <td>47</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TArray&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;&gt;, InRewardClasses,</pre></td>
+  <td><pre>		const FHorizonQuestInfo&amp;, </pre></td>
 </tr><tr class="source-neutral">
   <td>48</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TArray&lt;FHorizonQuestRewardTableData&gt;, InRewardDatas);</pre></td>
+  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool);</pre></td>
 </tr><tr class="source-neutral">
   <td>49</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnReceiveQuestRewardEventNative,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>50</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, </pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FOnReceiveQuestRewardEvent,</pre></td>
 </tr><tr class="source-neutral">
   <td>51</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			const THorizonQuestRewardData&amp;);</pre></td>
+  <td><pre>		const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>52</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		TArray&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;&gt;, InRewardClasses,</pre></td>
 </tr><tr class="source-neutral">
   <td>53</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		TArray&lt;FHorizonQuestRewardTableData&gt;, InRewardDatas);</pre></td>
 </tr><tr class="source-neutral">
   <td>54</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEvent, </pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnReceiveQuestRewardEventNative,</pre></td>
 </tr><tr class="source-neutral">
   <td>55</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestGraphNodeData&amp;, InGraphNodeData, EHorizonQuestState, InPreviousState, EHorizonQuestState, InCurrentState);</pre></td>
+  <td><pre>		const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, </pre></td>
 </tr><tr class="source-neutral">
   <td>56</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEventNative, </pre></td>
+  <td><pre>			const THorizonQuestRewardData&amp;);</pre></td>
 </tr><tr class="source-neutral">
   <td>57</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonQuestGraphNodeData&amp;, EHorizonQuestState, EHorizonQuestState);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>58</td>
   <td class="blame-cell no-blame"></td>
@@ -616,22 +616,22 @@ tbody tr:hover td {
   <td>59</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEvent, </pre></td>
 </tr><tr class="source-neutral">
   <td>60</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDropQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo);</pre></td>
+  <td><pre>		const FHorizonQuestGraphNodeData&amp;, InGraphNodeData, EHorizonQuestState, InPreviousState, EHorizonQuestState, InCurrentState);</pre></td>
 </tr><tr class="source-neutral">
   <td>61</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_OneParam(FOnDropQuestEventNative, const FHorizonQuestInfo&amp;);</pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE_ThreeParams(FOnQuestStateChangedEventNative, </pre></td>
 </tr><tr class="source-neutral">
   <td>62</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		const FHorizonQuestGraphNodeData&amp;, EHorizonQuestState, EHorizonQuestState);</pre></td>
 </tr><tr class="source-neutral">
   <td>63</td>
   <td class="blame-cell no-blame"></td>
@@ -641,67 +641,67 @@ tbody tr:hover td {
   <td>64</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNetworkReplicatedEvent);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>65</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE(FOnNetworkReplicatedEventNative);</pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDropQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo);</pre></td>
 </tr><tr class="source-neutral">
   <td>66</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:	</pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE_OneParam(FOnDropQuestEventNative, const FHorizonQuestInfo&amp;);</pre></td>
 </tr><tr class="source-neutral">
   <td>67</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Sets default values for this component&#x27;s properties</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>68</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonQuestManagerComponent();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>69</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNetworkReplicatedEvent);</pre></td>
 </tr><tr class="source-neutral">
   <td>70</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre>	DECLARE_MULTICAST_DELEGATE(FOnNetworkReplicatedEventNative);</pre></td>
 </tr><tr class="source-neutral">
   <td>71</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>public:	</pre></td>
 </tr><tr class="source-neutral">
   <td>72</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// Sets default values for this component&#x27;s properties</pre></td>
 </tr><tr class="source-neutral">
   <td>73</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#if 1 // ArchiveData</pre></td>
+  <td><pre>	UHorizonQuestManagerComponent();</pre></td>
 </tr><tr class="source-neutral">
   <td>74</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>75</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	</pre></td>
 </tr><tr class="source-neutral">
   <td>76</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetArchiveData(UPARAM(ref) FHorizonQuestArchiveData&amp; OutArchiveData);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>77</td>
   <td class="blame-cell no-blame"></td>
@@ -711,27 +711,27 @@ tbody tr:hover td {
   <td>78</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#if 1 // ArchiveData</pre></td>
 </tr><tr class="source-neutral">
   <td>79</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>80</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void SetArchiveData(const FHorizonQuestArchiveData&amp; InArchiveData);</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>81</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void GetArchiveData(UPARAM(ref) FHorizonQuestArchiveData&amp; OutArchiveData);</pre></td>
 </tr><tr class="source-neutral">
   <td>82</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ClearArchiveData();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>83</td>
   <td class="blame-cell no-blame"></td>
@@ -741,22 +741,22 @@ tbody tr:hover td {
   <td>84</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    /** Capture explicit IDs; step groups must be selected in full. Failure leaves output unchanged. */</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>85</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager|Snapshot&quot;)</pre></td>
+  <td><pre>	virtual void SetArchiveData(const FHorizonQuestArchiveData&amp; InArchiveData);</pre></td>
 </tr><tr class="source-neutral">
   <td>86</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    bool CaptureSelectedSnapshot(const TArray&lt;FName&gt;&amp; QuestIDs,</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>87</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        FHorizonQuestSelectedSnapshot&amp; OutSnapshot, FString&amp; OutError) const;</pre></td>
+  <td><pre>	virtual void ClearArchiveData();</pre></td>
 </tr><tr class="source-neutral">
   <td>88</td>
   <td class="blame-cell no-blame"></td>
@@ -766,7 +766,7 @@ tbody tr:hover td {
   <td>89</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    /** Authority/game-thread only. Validate all inputs before silently restoring stored state. */</pre></td>
+  <td><pre>    /** Capture explicit IDs; step groups must be selected in full. Failure leaves output unchanged. */</pre></td>
 </tr><tr class="source-neutral">
   <td>90</td>
   <td class="blame-cell no-blame"></td>
@@ -776,12 +776,12 @@ tbody tr:hover td {
   <td>91</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    bool RestoreSelectedSnapshot(const FHorizonQuestSelectedSnapshot&amp; Snapshot, FString&amp; OutError);</pre></td>
+  <td><pre>    bool CaptureSelectedSnapshot(const TArray&lt;FName&gt;&amp; QuestIDs,</pre></td>
 </tr><tr class="source-neutral">
   <td>92</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#endif // ArchiveData</pre></td>
+  <td><pre>        FHorizonQuestSelectedSnapshot&amp; OutSnapshot, FString&amp; OutError) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>93</td>
   <td class="blame-cell no-blame"></td>
@@ -791,57 +791,57 @@ tbody tr:hover td {
   <td>94</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>    /** Authority/game-thread only. Validate all inputs before silently restoring stored state. */</pre></td>
 </tr><tr class="source-neutral">
   <td>95</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#if 1 // Quest </pre></td>
+  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager|Snapshot&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>96</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>    bool RestoreSelectedSnapshot(const FHorizonQuestSelectedSnapshot&amp; Snapshot, FString&amp; OutError);</pre></td>
 </tr><tr class="source-neutral">
   <td>97</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>#endif // ArchiveData</pre></td>
 </tr><tr class="source-neutral">
   <td>98</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestAcceptable(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>99</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>100</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#if 1 // Quest </pre></td>
 </tr><tr class="source-neutral">
   <td>101</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>102</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestCompletable(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>103</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;</pre></td>
+  <td><pre>	virtual bool IsQuestAcceptable(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>104</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>105</td>
   <td class="blame-cell no-blame"></td>
@@ -851,72 +851,72 @@ tbody tr:hover td {
   <td>106</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>107</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool AcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
+  <td><pre>	virtual bool IsQuestCompletable(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
 </tr><tr class="source-neutral">
   <td>108</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>109</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bShouldSkipAcceptableCheck = false);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>110</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//UFUNCTION(Reliable, Server, WithValidation)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>111</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//void ServerAcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>112</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//void ServerAcceptQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
+  <td><pre>	virtual bool AcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
 </tr><tr class="source-neutral">
   <td>113</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//bool ServerAcceptQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>114</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		bool bShouldSkipAcceptableCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>115</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	//UFUNCTION(Reliable, Server, WithValidation)</pre></td>
 </tr><tr class="source-neutral">
   <td>116</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	//void ServerAcceptQuest(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>117</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool CompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
+  <td><pre>	//void ServerAcceptQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>118</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>	//bool ServerAcceptQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo, UObject* InQuestContext, bool bShouldSkipAcceptableCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>119</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>120</td>
   <td class="blame-cell no-blame"></td>
@@ -926,82 +926,82 @@ tbody tr:hover td {
   <td>121</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//UFUNCTION(Reliable, Server, WithValidation)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>122</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//void ServerCompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre>	virtual bool CompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo, </pre></td>
 </tr><tr class="source-neutral">
   <td>123</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//		UObject* InQuestContext,</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>124</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
+  <td><pre>		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>125</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//void ServerCompleteQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>126</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//	UObject* InQuestContext,</pre></td>
+  <td><pre>	//UFUNCTION(Reliable, Server, WithValidation)</pre></td>
 </tr><tr class="source-neutral">
   <td>127</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
+  <td><pre>	//void ServerCompleteQuest(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>128</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//bool ServerCompleteQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre>	//		UObject* InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>129</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//	UObject* InQuestContext,</pre></td>
+  <td><pre>	//		bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>130</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
+  <td><pre>	//void ServerCompleteQuest_Implementation(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>131</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	//	UObject* InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>132</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>133</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	//bool ServerCompleteQuest_Validate(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>134</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	//	UObject* InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>135</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	//	bool bIsSuccess = true, bool bShouldSkipCompleteCheck = false);</pre></td>
 </tr><tr class="source-neutral">
   <td>136</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ForceAcceptCompleteQuestAndDependence(const FHorizonQuestInfo&amp; InQuestInfo, bool bIsSuccess = true);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>137</td>
   <td class="blame-cell no-blame"></td>
@@ -1011,52 +1011,52 @@ tbody tr:hover td {
   <td>138</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>139</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ForceAcceptCompleteAllQuest(bool bIsSuccess = true);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>140</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>141</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void ForceAcceptCompleteQuestAndDependence(const FHorizonQuestInfo&amp; InQuestInfo, bool bIsSuccess = true);</pre></td>
 </tr><tr class="source-neutral">
   <td>142</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void DropQuest(const FHorizonQuestInfo&amp; InQuestInfo);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>143</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>144</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void ForceAcceptCompleteAllQuest(bool bIsSuccess = true);</pre></td>
 </tr><tr class="source-neutral">
   <td>145</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool HasAnyQuestAcceptable(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>146</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>147</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			bool bIncludeStep) const;</pre></td>
+  <td><pre>	virtual void DropQuest(const FHorizonQuestInfo&amp; InQuestInfo);</pre></td>
 </tr><tr class="source-neutral">
   <td>148</td>
   <td class="blame-cell no-blame"></td>
@@ -1071,47 +1071,47 @@ tbody tr:hover td {
   <td>150</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllAcceptableQuest(</pre></td>
+  <td><pre>	virtual bool HasAnyQuestAcceptable(</pre></td>
 </tr><tr class="source-neutral">
   <td>151</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>152</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIncludeStep,</pre></td>
+  <td><pre>			bool bIncludeStep) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>153</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>154</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>155</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void GetAllAcceptableQuest(</pre></td>
 </tr><tr class="source-neutral">
   <td>156</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>157</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		virtual bool HasAnyQuestCompletable(</pre></td>
+  <td><pre>		bool bIncludeStep,</pre></td>
 </tr><tr class="source-neutral">
   <td>158</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
+  <td><pre>		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>159</td>
   <td class="blame-cell no-blame"></td>
@@ -1121,72 +1121,72 @@ tbody tr:hover td {
   <td>160</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>161</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		virtual void GetAllCompletableQuest(</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>162</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>		virtual bool HasAnyQuestCompletable(</pre></td>
 </tr><tr class="source-neutral">
   <td>163</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			bool bIncludeStep,</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>164</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>165</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>166</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		virtual void GetAllCompletableQuest(</pre></td>
 </tr><tr class="source-neutral">
   <td>167</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>168</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>			bool bIncludeStep,</pre></td>
 </tr><tr class="source-neutral">
   <td>169</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>			TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>170</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>171</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllCompletedQuestWithContext(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>172</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>173</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>	virtual void GetAllCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>174</td>
   <td class="blame-cell no-blame"></td>
@@ -1196,42 +1196,42 @@ tbody tr:hover td {
   <td>175</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>176</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void GetAllCompletedQuestWithContext(</pre></td>
 </tr><tr class="source-neutral">
   <td>177</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllNotCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>178</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>179</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>180</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllNotCompletedQuestWithContext(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>181</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>182</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>	virtual void GetAllNotCompletedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>183</td>
   <td class="blame-cell no-blame"></td>
@@ -1241,87 +1241,87 @@ tbody tr:hover td {
   <td>184</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>185</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void GetAllNotCompletedQuestWithContext(</pre></td>
 </tr><tr class="source-neutral">
   <td>186</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllSuccessQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>187</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>			bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>188</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>189</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllSuccessQuestWithContext(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>190</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>191</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIncludeStep, </pre></td>
+  <td><pre>	virtual void GetAllSuccessQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>192</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>193</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>194</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual void GetAllSuccessQuestWithContext(</pre></td>
 </tr><tr class="source-neutral">
   <td>195</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllFailedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>196</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		bool bIncludeStep, </pre></td>
 </tr><tr class="source-neutral">
   <td>197</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>		TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>198</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllFailedQuestWithContext(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>199</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>200</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>	virtual void GetAllFailedQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>201</td>
   <td class="blame-cell no-blame"></td>
@@ -1336,32 +1336,32 @@ tbody tr:hover td {
   <td>203</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllInprogressQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>	virtual void GetAllFailedQuestWithContext(</pre></td>
 </tr><tr class="source-neutral">
   <td>204</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>205</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>206</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllInprogressQuestWithContext_CompleteBy(</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>207</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>208</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
+  <td><pre>	virtual void GetAllInprogressQuest(bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>209</td>
   <td class="blame-cell no-blame"></td>
@@ -1376,7 +1376,7 @@ tbody tr:hover td {
   <td>211</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetAllInprogressQuestWithContext_AcceptedFrom(</pre></td>
+  <td><pre>	virtual void GetAllInprogressQuestWithContext_CompleteBy(</pre></td>
 </tr><tr class="source-neutral">
   <td>212</td>
   <td class="blame-cell no-blame"></td>
@@ -1396,22 +1396,22 @@ tbody tr:hover td {
   <td>215</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>216</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void GetAllInprogressQuestWithContext_AcceptedFrom(</pre></td>
 </tr><tr class="source-neutral">
   <td>217</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>218</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool HasAnyQuestInprogressQuest(bool bIncludeStep) const;</pre></td>
+  <td><pre>		bool bIncludeStep, TArray&lt;FHorizonQuestInfo&gt;&amp; OutResult) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>219</td>
   <td class="blame-cell no-blame"></td>
@@ -1426,17 +1426,17 @@ tbody tr:hover td {
   <td>221</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>222</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool HasAnyQuestInprogressQuestWithContext_AcceptedFrom(</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>223</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
+  <td><pre>	virtual bool HasAnyQuestInprogressQuest(bool bIncludeStep) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>224</td>
   <td class="blame-cell no-blame"></td>
@@ -1456,7 +1456,7 @@ tbody tr:hover td {
   <td>227</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool HasAnyQuestInprogressQuestWithContext_CompleteBy(</pre></td>
+  <td><pre>	virtual bool HasAnyQuestInprogressQuestWithContext_AcceptedFrom(</pre></td>
 </tr><tr class="source-neutral">
   <td>228</td>
   <td class="blame-cell no-blame"></td>
@@ -1476,22 +1476,22 @@ tbody tr:hover td {
   <td>231</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>232</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre>	virtual bool HasAnyQuestInprogressQuestWithContext_CompleteBy(</pre></td>
 </tr><tr class="source-neutral">
   <td>233</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>private:</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>234</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	void SetQuestState(FHorizonQuestGraphNodeData&amp; InGraphNodeData, EHorizonQuestState InState);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>235</td>
   <td class="blame-cell no-blame"></td>
@@ -1501,62 +1501,62 @@ tbody tr:hover td {
   <td>236</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#endif // Quest</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>237</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	</pre></td>
 </tr><tr class="source-neutral">
   <td>238</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#if 1 // Quest State Query</pre></td>
+  <td><pre>private:</pre></td>
 </tr><tr class="source-neutral">
   <td>239</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>	void SetQuestState(FHorizonQuestGraphNodeData&amp; InGraphNodeData, EHorizonQuestState InState);</pre></td>
 </tr><tr class="source-neutral">
   <td>240</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>241</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>#endif // Quest</pre></td>
 </tr><tr class="source-neutral">
   <td>242</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FName&amp; InRowName) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>243</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#if 1 // Quest State Query</pre></td>
 </tr><tr class="source-neutral">
   <td>244</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;, meta = (DisplayName = &quot;GetQuestData&quot;))</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>245</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual FHorizonQuestGraphNodeData BP_GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo, bool&amp; bOutDataExist) const;</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>246</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual FHorizonQuestGraphNodeData* GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>247</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual FHorizonQuestGraphNodeData* GetQuestData(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	virtual UHorizonQuestGraphNode* GetQuestGraphNode(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>248</td>
   <td class="blame-cell no-blame"></td>
@@ -1566,27 +1566,27 @@ tbody tr:hover td {
   <td>249</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;, meta = (DisplayName = &quot;GetQuestData&quot;))</pre></td>
 </tr><tr class="source-neutral">
   <td>250</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual EHorizonQuestState GetQuestState(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	virtual FHorizonQuestGraphNodeData BP_GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo, bool&amp; bOutDataExist) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>251</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual EHorizonQuestState GetQuestState(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	virtual FHorizonQuestGraphNodeData* GetQuestData(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>252</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual FHorizonQuestGraphNodeData* GetQuestData(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>253</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// check if QuestState equal to EHorizonQuestState::Success</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>254</td>
   <td class="blame-cell no-blame"></td>
@@ -1596,57 +1596,57 @@ tbody tr:hover td {
   <td>255</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestSuccess(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	virtual EHorizonQuestState GetQuestState(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>256</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestSuccess(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	virtual EHorizonQuestState GetQuestState(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>257</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>258</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestInProgress(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	// check if QuestState equal to EHorizonQuestState::Success</pre></td>
 </tr><tr class="source-neutral">
   <td>259</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestInProgress(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>260</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual bool IsQuestSuccess(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>261</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual bool IsQuestSuccess(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>262</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestFailed(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>263</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestFailed(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	virtual bool IsQuestInProgress(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>264</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual bool IsQuestInProgress(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>265</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// check if QuestState equal to EHorizonQuestState::Success or HorizonQuestState::Failed</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>266</td>
   <td class="blame-cell no-blame"></td>
@@ -1656,12 +1656,12 @@ tbody tr:hover td {
   <td>267</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestCompleted(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>	virtual bool IsQuestFailed(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>268</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestCompleted(const FName&amp; InRowName) const;</pre></td>
+  <td><pre>	virtual bool IsQuestFailed(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>269</td>
   <td class="blame-cell no-blame"></td>
@@ -1671,37 +1671,37 @@ tbody tr:hover td {
   <td>270</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// check if QuestState equal to EHorizonQuestState::Success or HorizonQuestState::Failed</pre></td>
 </tr><tr class="source-neutral">
   <td>271</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// bRetriveCompleteData: if true, will use more time check all graph node to get complete GraphDataInfo</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>272</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual bool IsQuestCompleted(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>273</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetQuestGraphDataInfo(FHorizonQuestGraphDataInfo&amp; OutGraphDataInfo, bool bRetriveCompleteData = true) const;</pre></td>
+  <td><pre>	virtual bool IsQuestCompleted(const FName&amp; InRowName) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>274</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>275</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual EHorizonQuestState GetQuestGraphState() const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>276</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// bRetriveCompleteData: if true, will use more time check all graph node to get complete GraphDataInfo</pre></td>
 </tr><tr class="source-neutral">
   <td>277</td>
   <td class="blame-cell no-blame"></td>
@@ -1711,82 +1711,82 @@ tbody tr:hover td {
   <td>278</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestGraphSuccess() const;</pre></td>
+  <td><pre>	virtual void GetQuestGraphDataInfo(FHorizonQuestGraphDataInfo&amp; OutGraphDataInfo, bool bRetriveCompleteData = true) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>279</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>280</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual EHorizonQuestState GetQuestGraphState() const;</pre></td>
 </tr><tr class="source-neutral">
   <td>281</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestGraphInProgress() const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>282</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>283</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual bool IsQuestGraphSuccess() const;</pre></td>
 </tr><tr class="source-neutral">
   <td>284</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestGraphFailed() const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>285</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>286</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre>	virtual bool IsQuestGraphInProgress() const;</pre></td>
 </tr><tr class="source-neutral">
   <td>287</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsQuestGraphCompleted() const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>288</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>289</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual bool IsQuestGraphFailed() const;</pre></td>
 </tr><tr class="source-neutral">
   <td>290</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>291</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual int32 GetQuestContextAvaliableState(</pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>292</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
+  <td><pre>	virtual bool IsQuestGraphCompleted() const;</pre></td>
 </tr><tr class="source-neutral">
   <td>293</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#endif // Quest State Query</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>294</td>
   <td class="blame-cell no-blame"></td>
@@ -1796,122 +1796,122 @@ tbody tr:hover td {
   <td>295</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Quest|Manager&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>296</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual int32 GetQuestContextAvaliableState(</pre></td>
 </tr><tr class="source-neutral">
   <td>297</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, bool bIncludeStep) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>298</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>private:</pre></td>
+  <td><pre>#endif // Quest State Query</pre></td>
 </tr><tr class="source-neutral">
   <td>299</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    bool EvaluateAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>300</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>301</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    bool EvaluateCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>302</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>303</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    bool EvaluatePrerequisite(UHorizonQuestGraphNode* InQuestGraphNode,</pre></td>
+  <td><pre>private:</pre></td>
 </tr><tr class="source-neutral">
   <td>304</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
+  <td><pre>    bool EvaluateAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>305</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        EHorizonQuestNodeDependencyType InNodeDependencyType,</pre></td>
+  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>306</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
+  <td><pre>    bool EvaluateCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>307</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>308</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>protected:</pre></td>
+  <td><pre>    bool EvaluatePrerequisite(UHorizonQuestGraphNode* InQuestGraphNode,</pre></td>
 </tr><tr class="source-neutral">
   <td>309</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Check if current quest progress is ok to Accept </pre></td>
+  <td><pre>        TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext,</pre></td>
 </tr><tr class="source-neutral">
   <td>310</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool CheckQuestAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>        EHorizonQuestNodeDependencyType InNodeDependencyType,</pre></td>
 </tr><tr class="source-neutral">
   <td>311</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>        FHorizonQuestEligibilityDiagnostic* Diagnostic) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>312</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Check if current quest progress is ok to Complete </pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>313</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool CheckQuestCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
+  <td><pre>protected:</pre></td>
 </tr><tr class="source-neutral">
   <td>314</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// Check if current quest progress is ok to Accept </pre></td>
 </tr><tr class="source-neutral">
   <td>315</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Check if 1. all required dependency node completed 2. all requirement pass. 3. Is right quest context 4. all flag pass(TODO)</pre></td>
+  <td><pre>	virtual bool CheckQuestAcceptPrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>316</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool CheckQuestPrerequisite(UHorizonQuestGraphNode* InQuestGraphNode, </pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>317</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>	// Check if current quest progress is ok to Complete </pre></td>
 </tr><tr class="source-neutral">
   <td>318</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			EHorizonQuestNodeDependencyType InNodeDependencyType) const;</pre></td>
+  <td><pre>	virtual bool CheckQuestCompletePrecondition(const FHorizonQuestInfo&amp; InQuestInfo) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>319</td>
   <td class="blame-cell no-blame"></td>
@@ -1921,77 +1921,77 @@ tbody tr:hover td {
   <td>320</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// Check if 1. all required dependency node completed 2. all requirement pass. 3. Is right quest context 4. all flag pass(TODO)</pre></td>
 </tr><tr class="source-neutral">
   <td>321</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void OnReceiveReward(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
+  <td><pre>	virtual bool CheckQuestPrerequisite(UHorizonQuestGraphNode* InQuestGraphNode, </pre></td>
 </tr><tr class="source-neutral">
   <td>322</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
+  <td><pre>			TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>323</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		const THorizonQuestRewardData&amp; InRewards);</pre></td>
+  <td><pre>			EHorizonQuestNodeDependencyType InNodeDependencyType) const;</pre></td>
 </tr><tr class="source-neutral">
   <td>324</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>325</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void SetQuestGraph(UHorizonQuestGraph* InQuestGraph);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>326</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void OnReceiveReward(const FHorizonQuestInfo&amp; InQuestInfo,</pre></td>
 </tr><tr class="source-neutral">
   <td>327</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;, meta = (DeprecatedFunction, DeprecationMessage = &quot;ClearQuestGraphSaveGameData is deprecated, use ClearArchiveData.&quot;))</pre></td>
+  <td><pre>		TScriptInterface&lt;IHorizonQuestContextInterface&gt; InQuestContext, </pre></td>
 </tr><tr class="source-neutral">
   <td>328</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ClearQuestGraphSaveGameData();</pre></td>
+  <td><pre>		const THorizonQuestRewardData&amp; InRewards);</pre></td>
 </tr><tr class="source-neutral">
   <td>329</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>330</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void SetQuestGraph(UHorizonQuestGraph* InQuestGraph);</pre></td>
 </tr><tr class="source-neutral">
   <td>331</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>protected:</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>332</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void GetLifetimeReplicatedProps(TArray&lt; class FLifetimeProperty &gt;&amp; OutLifetimeProps) const override;</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Quest|Manager&quot;, meta = (DeprecatedFunction, DeprecationMessage = &quot;ClearQuestGraphSaveGameData is deprecated, use ClearArchiveData.&quot;))</pre></td>
 </tr><tr class="source-neutral">
   <td>333</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION()</pre></td>
+  <td><pre>	virtual void ClearQuestGraphSaveGameData();</pre></td>
 </tr><tr class="source-neutral">
   <td>334</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void OnRep_QuestGraphSaveGameDataContainer();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>335</td>
   <td class="blame-cell no-blame"></td>
@@ -2001,77 +2001,77 @@ tbody tr:hover td {
   <td>336</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>protected:</pre></td>
 </tr><tr class="source-neutral">
   <td>337</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = &quot;Quest&quot;)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	virtual void GetLifetimeReplicatedProps(TArray&lt; class FLifetimeProperty &gt;&amp; OutLifetimeProps) const override;</pre></td>
+</tr><tr class="source-neutral">
   <td>338</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	TObjectPtr&lt;UHorizonQuestGraph&gt; QuestGraph = nullptr;</pre></td>
+  <td><pre>	UFUNCTION()</pre></td>
 </tr><tr class="source-neutral">
   <td>339</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void OnRep_QuestGraphSaveGameDataContainer();</pre></td>
 </tr><tr class="source-neutral">
   <td>340</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, SaveGame, Category = &quot;Quest&quot;, ReplicatedUsing = OnRep_QuestGraphSaveGameDataContainer)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>341</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FHorizonQuestGraphDataContainer QuestGraphDataContainer;</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>342</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = &quot;Quest&quot;)</pre></td>
+</tr><tr class="source-covered">
   <td>343</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//UPROPERTY(EditAnywhere, Category = &quot;Network&quot;)</pre></td>
+  <td><pre>	TObjectPtr&lt;UHorizonQuestGraph&gt; QuestGraph = nullptr;</pre></td>
 </tr><tr class="source-neutral">
   <td>344</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	//bool bUseNetworkLocalPredition = true;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>345</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, SaveGame, Category = &quot;Quest&quot;, ReplicatedUsing = OnRep_QuestGraphSaveGameDataContainer)</pre></td>
 </tr><tr class="source-neutral">
   <td>346</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	FHorizonQuestGraphDataContainer QuestGraphDataContainer;</pre></td>
 </tr><tr class="source-neutral">
   <td>347</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>348</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+  <td><pre>	//UPROPERTY(EditAnywhere, Category = &quot;Network&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>349</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnAcceptQuestEvent OnAcceptQuestEvent;</pre></td>
+  <td><pre>	//bool bUseNetworkLocalPredition = true;</pre></td>
 </tr><tr class="source-neutral">
   <td>350</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnAcceptQuestEventNative OnAcceptQuestEventNative;</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>351</td>
   <td class="blame-cell no-blame"></td>
@@ -2081,67 +2081,67 @@ tbody tr:hover td {
   <td>352</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+  <td><pre>	</pre></td>
 </tr><tr class="source-neutral">
   <td>353</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnCompleteQuestEvent OnCompleteQuestEvent;</pre></td>
+  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
 </tr><tr class="source-neutral">
   <td>354</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnCompleteQuestEventNative OnCompleteQuestEventNative;</pre></td>
+  <td><pre>	FOnAcceptQuestEvent OnAcceptQuestEvent;</pre></td>
 </tr><tr class="source-neutral">
   <td>355</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	FOnAcceptQuestEventNative OnAcceptQuestEventNative;</pre></td>
 </tr><tr class="source-neutral">
   <td>356</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>357</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnReceiveQuestRewardEvent OnReceiveQuestRewardEvent;</pre></td>
+  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
 </tr><tr class="source-neutral">
   <td>358</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnReceiveQuestRewardEventNative OnReceiveQuestRewardEventNative;</pre></td>
+  <td><pre>	FOnCompleteQuestEvent OnCompleteQuestEvent;</pre></td>
 </tr><tr class="source-neutral">
   <td>359</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	FOnCompleteQuestEventNative OnCompleteQuestEventNative;</pre></td>
 </tr><tr class="source-neutral">
   <td>360</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>361</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnQuestStateChangedEvent OnQuestStateChangedEvent;</pre></td>
+  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
 </tr><tr class="source-neutral">
   <td>362</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnQuestStateChangedEventNative OnQuestStateChangedEventNative;</pre></td>
+  <td><pre>	FOnReceiveQuestRewardEvent OnReceiveQuestRewardEvent;</pre></td>
 </tr><tr class="source-neutral">
   <td>363</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	FOnReceiveQuestRewardEventNative OnReceiveQuestRewardEventNative;</pre></td>
 </tr><tr class="source-neutral">
   <td>364</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>365</td>
   <td class="blame-cell no-blame"></td>
@@ -2151,12 +2151,12 @@ tbody tr:hover td {
   <td>366</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnDropQuestEvent OnDropQuestEvent;</pre></td>
+  <td><pre>	FOnQuestStateChangedEvent OnQuestStateChangedEvent;</pre></td>
 </tr><tr class="source-neutral">
   <td>367</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnDropQuestEventNative OnDropQuestEventNative;</pre></td>
+  <td><pre>	FOnQuestStateChangedEventNative OnQuestStateChangedEventNative;</pre></td>
 </tr><tr class="source-neutral">
   <td>368</td>
   <td class="blame-cell no-blame"></td>
@@ -2166,29 +2166,54 @@ tbody tr:hover td {
   <td>369</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+  <td><pre>	</pre></td>
 </tr><tr class="source-neutral">
   <td>370</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnNetworkReplicatedEvent OnNetworkReplicatedEvent;</pre></td>
+  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
 </tr><tr class="source-neutral">
   <td>371</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FOnNetworkReplicatedEventNative OnNetworkReplicatedEventNative;</pre></td>
+  <td><pre>	FOnDropQuestEvent OnDropQuestEvent;</pre></td>
 </tr><tr class="source-neutral">
   <td>372</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre>	FOnDropQuestEventNative OnDropQuestEventNative;</pre></td>
 </tr><tr class="source-neutral">
   <td>373</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UPROPERTY(BlueprintAssignable)</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FOnNetworkReplicatedEvent OnNetworkReplicatedEvent;</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FOnNetworkReplicatedEventNative OnNetworkReplicatedEventNative;</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>};</pre></td>

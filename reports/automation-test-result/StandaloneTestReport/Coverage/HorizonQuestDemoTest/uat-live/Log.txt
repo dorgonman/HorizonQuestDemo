@@ -1,4 +1,4 @@
-Log started at 11/24/2026 3:27:43 AM (2026-11-23T19:27:43Z)
+Log started at 12/18/2026 7:36:33 AM (2026-12-17T23:36:33Z)
 Starting AutomationTool...
 Parsing command line: -NoP4 -NoSubmit RunUnreal -ScriptsForProject=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\HorizonQuestDemo.uproject -project=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\HorizonQuestDemo.uproject -platform=Win64 -configuration=Development -test=HorizonQuestDemoTest -build=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot -AdditionalCommandLine="-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -InjectionSandbox=../../../HorizonQuestDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package" -ArtifactName=HorizonQuestDemoTest_Win64_Development_standalone-client0 -TempDir=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0 -verbose -ExecCmds="Automation RunTests Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap; Quit" -logdir=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\Logs -ClientPlatform=Win64
 Found project file: E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\HorizonQuestDemo.uproject
@@ -9,7 +9,7 @@ CWD=E:\EpicGames\Installed\UE_5.9
 UnrealEngine ver. 5.8.0.0
 Initializing script modules...
 Find 2 directories time: 0.00 s
-Find 26 projects time: 0.19 s
+Find 25 projects time: 0.17 s
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Android.Automation.json
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Apple.Automation.json
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomatedPerfTesting.Automation.json
@@ -101,14 +101,14 @@ Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermedi
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Win.Automation.json
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\XLocLocalization.Automation.json
 Loaded script module build record E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\ScriptModules\HorizonQuestDemo.Automation.json
-[..\HorizonQuestDemo\Build\Script\HorizonQuestDemo.Automation\HorizonQuestDemo.Automation.csproj] recorded target build time (11/20/2026 9:26:34 PM) does not match ..\..\..\..\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\HorizonQuestDemo.Automation.dll (11/24/2026 3:27:30 AM)
+[..\HorizonQuestDemo\Build\Script\HorizonQuestDemo.Automation\HorizonQuestDemo.Automation.csproj] recorded target build time (12/17/2026 11:34:48 PM) does not match ..\..\..\..\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\HorizonQuestDemo.Automation.dll (12/18/2026 7:36:20 AM)
 Deleting invalid build record "E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\ScriptModules\HorizonQuestDemo.Automation.json"
-Setup 1 projects time: 0.04 s
-Load 1 projects time: 0.39 s
+Setup 1 projects time: 0.06 s
+Load 1 projects time: 0.47 s
 Generate 1 projects build records time: 0.05 s
 Validate 1 projects time: 0.02 s
 Wrote script module build record to E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\ScriptModules\HorizonQuestDemo.Automation.json
-Total script module initialization time: 0.82 s.
+Total script module initialization time: 0.98 s.
 IsBuildMachine=False
 ShouldKillProcesses=True
 Setting up command environment.
@@ -118,9 +118,9 @@ GetEnvironmentVariable uebp_EngineSavedFolder=
 SetEnvVar uebp_EngineSavedFolder=[redacted-path]
 GetEnvironmentVariable uebp_EngineSavedFolder=[redacted-path]
 GetEnvironmentVariable uebp_CSVFile=
-GetEnvironmentVariable uebp_LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-e6fb7f53be2c4ed1\uat-live
-DeleteDirectoryContents(C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-e6fb7f53be2c4ed1\uat-live)
-GetEnvironmentVariable uebp_FinalLogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-e6fb7f53be2c4ed1\uat-live
+GetEnvironmentVariable uebp_LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-65a4a8b103b34c95\uat-live
+DeleteDirectoryContents(C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-65a4a8b103b34c95\uat-live)
+GetEnvironmentVariable uebp_FinalLogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-65a4a8b103b34c95\uat-live
 SetEnvVar MallocNanoZone=0
 GetEnvironmentVariable uebp_UATChildInstance=0
 Found VisualStudio2026 installation: C:\Program Files\Microsoft Visual Studio\18\Community (Product=Microsoft.VisualStudio.Product.Community, Version=18.10.12224.181)
@@ -133,12 +133,12 @@ CmdExe=C:\WINDOWS\system32\cmd.exe
 EngineSavedFolder=[redacted-path]
 HasCapabilityToCompile=True
 LocalRoot=[redacted-path]
-LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-e6fb7f53be2c4ed1\uat-live
+LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-65a4a8b103b34c95\uat-live
 MountExe=C:\WINDOWS\system32\mount.exe
 FrameworkMsbuildExe=C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe
 DotnetMsbuildExe=E:\EpicGames\Installed\UE_5.9\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe
 RobocopyExe=C:\WINDOWS\system32\robocopy.exe
-TimestampAsString=2026-11-24_03.27.44
+TimestampAsString=2026-12-18_07.36.34
 AutomationToolDll=E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationTool.dll
 
 No project directory provided for project scope BuildConfiguration.xml resolution.
@@ -186,13 +186,6 @@ Win64 Installed SDK(s): MinVersion_Sdk=10.0.22621.0, MaxVersion_Sdk=10.9.99999.0
         Registering build platform: Win64 - buildable: True
     Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
     Registering build platform: UnrealBuildTool.WasmPlatformFactory
-Wasm emsdk: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (none found; not an AutoSDK folder)
-Wasm needs emscripten 6.0.10 (emsdk). Set WASM_EMSDK_ROOT (or EMSDK) to an emsdk folder with 'emsdk install 6.0.10' and 'emsdk activate 6.0.10' done, or place it at D:\UESDKRoot\HostWin64\Wasm\6.0.10 (or its Emscripten subfolder). Looked at: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (installed version: none)
-Unable to find valid SDK(s) for Wasm:
-  Found Sdk Version, Required=6.0.10.
-  Found AutoSdk Version, Required=6.0.10.
-Wasm needs emscripten 6.0.10 (emsdk). Set WASM_EMSDK_ROOT (or EMSDK) to an emsdk folder with 'emsdk install 6.0.10' and 'emsdk activate 6.0.10' done, or place it at D:\UESDKRoot\HostWin64\Wasm\6.0.10 (or its Emscripten subfolder). Looked at: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (installed version: none)
-        Registering build platform: Wasm - buildable: False
 Cleaning up project rules folder
 DeleteDirectoryContents(C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules)
 SafeDeleteFile C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-5c667295f06a0287637b9ad3b8090802.dll
@@ -234,7 +227,7 @@ Creating platform AndroidPlatformDXT from E:\EpicGames\Installed\UE_5.9\Engine\B
 Creating platform AndroidPlatformETC2 from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
 Creating platform AndroidPlatformASTC from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
 Creating platform AndroidPlatformOpenXR from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
-Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\Apple.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\Apple.Automation.dll
 Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomatedPerfTesting\net10.0\AutomatedPerfTesting.Automation.dll
 Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomationScripts.Automation.dll
 Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationUtils\net10.0\AutomationUtils.Automation.dll
@@ -355,12 +348,12 @@ Launching Gauntlet.WindowsAppInstall on LocalDevice0
 Launching GauntletBuildRoot on LocalDevice0
 	 -ExecCmds="Automation RunTests Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap; Quit"  -gauntlet  -windowed  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -InjectionSandbox=../../../HorizonQuestDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonQuestDemo_Client.log"
 Running: HorizonQuestDemo.exe  -ExecCmds="Automation RunTests Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap; Quit"  -gauntlet  -windowed  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -InjectionSandbox=../../../HorizonQuestDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonQuestDemo_Client.log"
-Launched test UnrealGame.HorizonQuestDemoTest at 3:27:47
+Launched test UnrealGame.HorizonQuestDemoTest at 7:36:37
 Client LocalDevice0: LogGauntlet: Display: Gauntlet Initialized
 Client LocalDevice0: LogGauntlet: Display: GauntletHeartbeat: Idle 
 *
 ****************************************************************
-Finished Test: UnrealGame.HorizonQuestDemoTest (Win64 Development Client) in 00:16
+Finished Test: UnrealGame.HorizonQuestDemoTest (Win64 Development Client) in 00:15
 Saving artifacts to E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\Logs\HorizonQuestDemoTest_Win64_Development_standalone-client0
 Did not find child directory named "Screenshots" within E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved. Searching next level down.
 Did not find child directory named "Screenshots" one level below E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved. Searching recursively through all subdirectories.
@@ -374,7 +367,7 @@ UnrealGame.HorizonQuestDemoTest (Win64 Development Client) result=Passed
 ****************************************************************
 *
 Test UnrealGame.HorizonQuestDemoTest (Win64 Development Client) Passed
-Test Time: 00:22 (Waited:00:00, Setup:00:00)
+Test Time: 00:21 (Waited:00:00, Setup:00:00)
  --------------------------------------------------------------------------------
  # Test Summary: UnrealGame.HorizonQuestDemoTest
  --------------------------------------------------------------------------------
@@ -383,7 +376,7 @@ Test Time: 00:22 (Waited:00:00, Setup:00:00)
  Client Role: Tests exited with error code 0 (ExitOk, ExitCode=0)
 
  * Main Context: Win64 Development Client
- * Log Warnings: 32
+ * Log Warnings: 16
  * Result: Passed
 
  See 'Role Report' below for more details on each role
@@ -396,7 +389,7 @@ Test Time: 00:22 (Waited:00:00, Setup:00:00)
  * CommandLine:  -ExecCmds="Automation RunTests Plugin.HorizonQuest+Plugin.HorizonQuestDemo.HostConditions+Plugin.HorizonQuestDemo.HostHandIn+Plugin.HorizonQuestDemo.HostArchive+Game.HorizonQuestDemo.Teaching+Game.HorizonQuestDemo.Teaching.ExplicitHandIn+Game.HorizonQuestDemo.Teaching.EarlyInteraction+Game.HorizonQuestDemo.Teaching.ArchiveRestore+Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep+Game.HorizonQuestDemo.Teaching.FiniteRepeat+Plugin.HorizonQuest.MapOpenFixture+Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable+Plugin.HorizonQuest.UHorizonQuestManagerComponent+Plugin.HorizonQuest.GraphAggregate+Plugin.HorizonQuest.DataContainer+Plugin.HorizonQuestFlag.DataContainer+Plugin.HorizonQuestFlag.FlagMutation+Plugin.HorizonQuest.EligibilityDiagnostics+Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main+Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap; Quit"  -gauntlet  -windowed  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -InjectionSandbox=../../../HorizonQuestDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonQuestDemo_Client.log"
  * Log: E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\Logs\HorizonQuestDemoTest_Win64_Development_standalone-client0\Client\ClientOutput.log
  * SavedDir: E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTemp\HorizonQuestDemoTest_Win64_Development_standalone-client0\Logs\HorizonQuestDemoTest_Win64_Development_standalone-client0\Client
- * Log Warnings: 32
+ * Log Warnings: 16
 
  --------------------------------------------------------------------------------
  # Gauntlet summary events:
@@ -431,5 +424,5 @@ Arguments used:
 	-ClientPlatform=Win64
   
 BUILD SUCCESSFUL
-AutomationTool executed for 0h 0m 27s
+AutomationTool executed for 0h 0m 25s
 AutomationTool exiting with ExitCode=0 (Success)

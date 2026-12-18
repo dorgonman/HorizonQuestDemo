@@ -42,6 +42,12 @@ class HORIZONQUEST_API UHorizonQuestManagerComponent : public UActorComponent
 <span style = "background-color:#fdd">	GENERATED_BODY()</span>
 	friend class UHorizonQuestLibrary;
 
+public:
+	// Public so the native reward delegate's parameter type can be named by call sites
+	// (the delegates themselves stay private).
+	using THorizonQuestRewardData = TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;;
+private:
+
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEvent, const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext);
 	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnAcceptQuestEventNative, const FHorizonQuestInfo&amp;, TScriptInterface&lt;IHorizonQuestContextInterface&gt;);
 
@@ -52,7 +58,6 @@ class HORIZONQUEST_API UHorizonQuestManagerComponent : public UActorComponent
 		const FHorizonQuestInfo&amp;, 
 			TScriptInterface&lt;IHorizonQuestContextInterface&gt;, bool);
 
-	using THorizonQuestRewardData = TMap&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;, FHorizonQuestRewardTableData&gt;;
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FOnReceiveQuestRewardEvent,
 		const FHorizonQuestInfo&amp;, InQuestInfo, TScriptInterface&lt;IHorizonQuestContextInterface&gt;, InQuestContext,
 		TArray&lt;TSubclassOf&lt;class UHorizonQuestReward&gt;&gt;, InRewardClasses,

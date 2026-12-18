@@ -1,182 +1,180 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="Unreal Automation" tests="124" failures="0" errors="0" skipped="0" time="4.413939">
-  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.ArchiveRestore" time="0.395884">
-    <system-out>[Warning] LogAudioMixer: FMixerNullCallback: Large time delta between simulated audio clock and realtime [-327ms], ThreadID=33732 | Context: log</system-out>
-  </testcase>
-  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep" time="0.105308" />
-  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.EarlyInteraction" time="0.029566" />
-  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.ExplicitHandIn" time="0.062993" />
-  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.FiniteRepeat" time="0.080016" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed" time="0.085533" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success" time="0.071664" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context" time="0.022217" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works" time="0.038080" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest" time="0.014481" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress" time="0.172069" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete " time="0.126121" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events" time="0.035056" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest" time="0.033297" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting" time="0.058486" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome" time="0.040636" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting" time="0.025367" />
-  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest" time="0.142410" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity" time="0.124809" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData" time="0.142859" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey" time="0.048007" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData" time="0.575688" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh" time="0.070585" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData" time="0.082796" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys" time="0.028462" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval" time="0.014666" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval" time="0.006229" />
-  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval" time="0.004566" />
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota" time="0.072788" />
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota" time="0.038312">
+<testsuite name="Unreal Automation" tests="124" failures="0" errors="0" skipped="0" time="4.458371">
+  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.ArchiveRestore" time="0.429639" />
+  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.CheckedDependencyAndOptionalStep" time="0.133647" />
+  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.EarlyInteraction" time="0.038768" />
+  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.ExplicitHandIn" time="0.128732" />
+  <testcase classname="Game.HorizonQuestDemo.Teaching" name="Game.HorizonQuestDemo.Teaching.FiniteRepeat" time="0.287212" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Failed" time="0.112895" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Force Complete All Quest.Success" time="0.115168" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Accept/Complete Context" time="0.084694" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if save load quest works" time="0.145101" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check if we can accept and finish a quest" time="0.033760" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check Quest progress" time="0.192557" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Check SQ002 steps Auto Accept/Complete " time="0.137980" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Dispatches accurate native quest events" time="0.037436" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.DropQuest" time="0.045768" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Honors the debug tile force setting" time="0.068889" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Library Force Complete All Quest preserves failed outcome" time="0.048576" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Propagates the quest trigger volume force setting" time="0.030587" />
+  <testcase classname="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main" name="Plugin.HorizonQuest./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap./Game/_HorizonQuestDemo/_Subsystem/Quest/Graph/QuestGraph_Main.Test Repeat Quest" time="0.145545" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.FindOrAddCreatesDefaultIdentity" time="0.023977" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.FindOrAddExistingPreservesIdentityAndData" time="0.014278" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.IndependentContainersIsolateSameKey" time="0.032346" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.MissingLookupsAndRemovePreserveExistingData" time="0.043193" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RemoveAndReinsertStartsFresh" time="0.037678" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RepeatedClearCachePreservesIdentityAndData" time="0.016121" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys" time="0.034206" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveFirstRemoval" time="0.018516" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveLastRemoval" time="0.011377" />
+  <testcase classname="Plugin.HorizonQuest.DataContainer" name="Plugin.HorizonQuest.DataContainer.WarmLookupsSurviveMiddleRemoval" time="0.013281" />
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.CheckedParentStepWaitsForOptionalQuota" time="0.080721" />
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.EmptyUnstartedBeforeImpossibleQuota" time="0.044661">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess" time="0.032398">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.MixedRequiredProgressWithOptionalSuccess" time="0.030846">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput" time="0.020039" />
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute" time="0.009505">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.NullInputsPreserveFreshDefaultAndSuppliedOutput" time="0.024356" />
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailedAfterPriorSuccessCannotContribute" time="0.011213">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1" time="0.006642">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureExhaustsQuota1" time="0.008090">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity" time="0.009881">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInitCapacity" time="0.010889">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity" time="0.006025">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalFailureStillHasInProgressCapacity" time="0.008403">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0" time="0.004863">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota0" time="0.008453">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1" time="0.098673">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyFailedQuota1" time="0.006883">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1" time="0.007035">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyPendingQuota1" time="0.009265">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0" time="0.008410">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyStartedQuota0" time="0.014669">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1" time="0.008985">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlySuccessQuota1" time="0.011155">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota" time="0.007553">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedBeforeImpossibleQuota" time="0.012790">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0" time="0.011130">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalOnlyUnstartedQuota0" time="0.011796">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable" time="0.008779">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalQuota2UnmetButReachable" time="0.014088">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes" time="0.010335">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.OptionalQuotaCountsDistinctCurrentSuccessNodes" time="0.009637">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota" time="0.008757">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.PendingRequiredWithImpossibleQuota" time="0.011830">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped" time="0.013824">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.PositiveQuotaAboveCapacityIsNotClamped" time="0.013747">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects" time="0.054368" />
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0" time="0.018066">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RejectedCheckedOperationsDoNotChangeAggregateOrEffects" time="0.051236" />
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredFailedQuota0" time="0.015867">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus" time="0.013946">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredFailureOverridesOptionalSurplus" time="0.011154">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0" time="0.008497">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredInitOptionalSuccessQuota0" time="0.008366">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota" time="0.009801">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredInProgressDefaultQuota" time="0.013915">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0" time="0.013888">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredPendingOptionalSuccessQuota0" time="0.014067">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota" time="0.014051">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessDefaultQuota" time="0.014605">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0" time="0.012110">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalFailedQuota0" time="0.014524">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1" time="0.007344">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalInitCapacityQuota1" time="0.013699">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0" time="0.006710">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalOmittedQuota0" time="0.014640">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0" time="0.008634">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota0" time="0.014418">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1" time="0.007410">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalPendingQuota1" time="0.012838">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met" time="0.006552">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalQuota1Met" time="0.012587">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0" time="0.007829">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessOptionalSuccessQuota0" time="0.012976">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0" time="0.007811">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredSuccessQuota0" time="0.011358">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota" time="0.005908">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedBeforeImpossibleQuota" time="0.013935">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota" time="0.006065">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.RequiredUnstartedDefaultQuota" time="0.014342">
     <system-out>[Info] Forward insertion order
 [Info] Reverse insertion order</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts" time="0.027185" />
-  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph" time="0.035918" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world" time="0.053828" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open" time="0.015380" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles" time="0.029923" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads" time="0.018892" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation" time="0.023196" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results" time="0.028459" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion" time="0.018699" />
-  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event" time="0.023276" />
-  <testcase classname="Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable" name="Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs" time="0.013085" />
-  <testcase classname="Plugin.HorizonQuest.UHorizonQuestManagerComponent" name="Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects" time="0.042694">
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.ReusedOutputReplacesCurrentGraphCounts" time="0.031579" />
+  <testcase classname="Plugin.HorizonQuest.GraphAggregate" name="Plugin.HorizonQuest.GraphAggregate.UnrelatedQuestRecordDoesNotStartGraph" time="0.040944" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Allows the editor route without a pre-existing game world" time="0.063594" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Defers completion when the requested map is already open" time="0.019859" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Executes Done once and tears down owned handles" time="0.031492" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Handles delayed and synchronous map loads" time="0.023953" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Invalidates callbacks from a repeated invocation" time="0.028546" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports null, mismatched, and failed map-open results" time="0.035999" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Reports preflight failures and defers their completion" time="0.023743" />
+  <testcase classname="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle" name="Plugin.HorizonQuest.MapOpenFixture.Open lifecycle.Waits for the requested game world without a post-load event" time="0.027830" />
+  <testcase classname="Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable" name="Plugin.HorizonQuest.UHorizonQuestLibrary::IsQuestAcceptable.Rejects missing quest manager or quest graph inputs" time="0.015365" />
+  <testcase classname="Plugin.HorizonQuest.UHorizonQuestManagerComponent" name="Plugin.HorizonQuest.UHorizonQuestManagerComponent.Rejects missing quest graph nodes without side effects" time="0.044204">
     <system-out>[Warning] LogOutputDevice: 
 
 Script Stack (0 frames) : | Context: log
@@ -185,52 +183,52 @@ Script Stack (0 frames) : | Context: log
 [Warning] LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log
 [Warning] LogHorizonQuest: CompleteQuest: Can't Find QuestNode HQSTMissingQuestNode | Context: log</system-out>
   </testcase>
-  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh" time="0.036109" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes" time="0.048783" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn" time="0.030988" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness" time="0.022171" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation" time="0.015779" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched" time="0.016178" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown" time="0.020556" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility" time="0.017119" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore" time="0.025867" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept" time="0.037788" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry" time="0.020947" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects" time="0.014007" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback" time="0.024528" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate" time="0.015856" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation" time="0.017949" />
-  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation" time="0.031653" />
-  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count" time="0.032470" />
-  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load" time="0.030836" />
-  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization" time="0.017739" />
-  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap" time="0.016818" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity" time="0.013208" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData" time="0.010089" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey" time="0.018474" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData" time="0.016240" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh" time="0.012312" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData" time="0.010345" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys" time="0.020881" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval" time="0.012255" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval" time="0.005913" />
-  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval" time="0.005264" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair" time="0.031658" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair" time="0.009252" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent" time="0.012074" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence" time="0.010257" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent" time="0.018616" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping" time="0.010004" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping" time="0.010340" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent" time="0.013232" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated" time="0.012818" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent" time="0.012446" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair" time="0.009993" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair" time="0.012121" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent" time="0.019089" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair" time="0.009211" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair" time="0.010884" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent" time="0.010157" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence" time="0.010278" />
-  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair" time="0.011073" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.ManagerIsolationAndRefresh" time="0.038876" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.MixedRowsHistoryAndTimes" time="0.049434" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostArchive" name="Plugin.HorizonQuestDemo.HostArchive.RestoredRepeatableHandIn" time="0.033685" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.ContinuousAndReadiness" time="0.022696" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.ManagerContextIsolation" time="0.015515" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.PreActivationLatched" time="0.018473" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.RestoreAndTeardown" time="0.021210" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostConditions" name="Plugin.HorizonQuestDemo.HostConditions.RestoreInProgressEligibility" time="0.017330" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ArchiveRestore" time="0.026973" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.CancelExpiryDropReaccept" time="0.036870" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.CheckedCompletionAndRetry" time="0.021094" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.EligibilityNoEffects" time="0.014485" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ReacceptDuringCompletionCallback" time="0.021210" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.ReentrantAndDuplicate" time="0.014694" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.RepeatableNewOperation" time="0.017433" />
+  <testcase classname="Plugin.HorizonQuestDemo.HostHandIn" name="Plugin.HorizonQuestDemo.HostHandIn.SkipAndManagerIsolation" time="0.029977" />
+  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Check QuestFlag count" time="0.035402" />
+  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Invalidates cached flag lookups after archive load" time="0.036276" />
+  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Save/Load Serialization" time="0.025069" />
+  <testcase classname="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap" name="Plugin.HorizonQuestFlag./Game/_HorizonQuestDemo/Map/HorizonQuestDemoMap.Triggers a valid QuestFlag on pawn overlap" time="0.025364" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.FindOrAddCreatesDefaultIdentity" time="0.019022" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.FindOrAddExistingPreservesIdentityAndData" time="0.013937" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.IndependentContainersIsolateSameKey" time="0.024649" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.MissingLookupsAndRemovePreserveExistingData" time="0.019276" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RemoveAndReinsertStartsFresh" time="0.015194" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RepeatedClearCachePreservesIdentityAndData" time="0.015019" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.RepeatedEmptyThenRebuildDropsOldKeys" time="0.024939" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveFirstRemoval" time="0.011715" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveLastRemoval" time="0.011147" />
+  <testcase classname="Plugin.HorizonQuestFlag.DataContainer" name="Plugin.HorizonQuestFlag.DataContainer.WarmLookupsSurviveMiddleRemoval" time="0.013868" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddChangedCountEmitsOnePair" time="0.040680" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddMissingCountEmitsOnePair" time="0.013063" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddZeroExistingIsSilent" time="0.015568" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.AddZeroMissingCreatesSilentPresence" time="0.016266" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.ArchiveRestoreIsSilentAndCacheCoherent" time="0.023907" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeAddWithoutClamping" time="0.013592" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.CharacterizesNegativeSetWithoutClamping" time="0.015397" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.ClearAndRepeatedClearAreSilent" time="0.018523" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.DifferentTagsRemainIsolated" time="0.016999" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveMissingIsSilent" time="0.013975" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveNonzeroEmitsOneRemovalPair" time="0.014582" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RemoveZeroEmitsOneRemovalPair" time="0.015261" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.RepeatedArchiveRestoreIsSilent" time="0.019952" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetChangedCountEmitsOnePair" time="0.013491" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetMissingCountEmitsOnePair" time="0.015043" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetSameCountIsSilent" time="0.012656" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetZeroMissingCreatesSilentPresence" time="0.016591" />
+  <testcase classname="Plugin.HorizonQuestFlag.FlagMutation" name="Plugin.HorizonQuestFlag.FlagMutation.SetZeroRetainsPresenceAndEmitsOnePair" time="0.014942" />
 </testsuite>
