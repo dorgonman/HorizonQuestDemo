@@ -1,13 +1,13 @@
 gauntletBuildResolutionVersion=1
-timestamp=2026-12-18 07:36:24
-hostMachine=PC-TiffanyHo
+timestamp=2026-12-22 19:56:21
+hostMachine=PC-DorgonChang-RTX3090
 requestedBuildArg=-build=local
-normalizedBuildArg=-build=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
-normalizedBuildPath=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
-selectedStandaloneBuildRoot=E:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.0.290/Development/Standalone
-adapterRoot=E:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot
-adapterLink=E:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot/Windows
-adapterResolvedTarget=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.290\Development\Standalone
+normalizedBuildArg=-build=H:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
+normalizedBuildPath=H:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
+selectedStandaloneBuildRoot=H:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.0.292/Development/Standalone
+adapterRoot=H:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot
+adapterLink=H:\EpicGames\Installed\UE_5.9/HorizonQuestDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot/Windows
+adapterResolvedTarget=H:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.292\Development\Standalone
 targetPlatform=Win64
 configuration=Development
 buildKind=Standalone
@@ -17,13 +17,13 @@ editorPlatform=<disabled>
 clientPlatform=Win64
 serverPlatform=<disabled>
 artifactName=HorizonQuestDemoTest_Win64_Development_standalone-client0
-reportRoot=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.290\Development\StandaloneTestReport
-testResultReportDirectory=E:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport
-qaRawLogDirectory=/e/EpicGames/Installed/UE_5.9/HorizonQuestDemo/Intermediate/BuildGauntletTemp/HorizonQuestDemoTest_Win64_Development_standalone-client0/Logs
+reportRoot=H:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.292\Development\StandaloneTestReport
+testResultReportDirectory=H:\EpicGames\Installed\UE_5.9\HorizonQuestDemo\Intermediate\BuildGauntletTestReports\HorizonQuestDemoTest_Win64_Development_standalone-client0\AutomationReport
+qaRawLogDirectory=/h/EpicGames/Installed/UE_5.9/HorizonQuestDemo/Intermediate/BuildGauntletTemp/HorizonQuestDemoTest_Win64_Development_standalone-client0/Logs
 notes=Device assignment/install target is resolved by Gauntlet runtime per platform and device pool.
-hostOsCaption=Microsoft Windows 10 ±M·~ª©
-hostOsVersion=10.0.19045
-hostMemoryGiB=31.96
-hostCpuName=Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz
-hostCpuLogicalCores=8
-hostGpuNames=NVIDIA GeForce RTX 3070
+hostOsCaption=Microsoft Windows 11 Pro
+hostOsVersion=10.0.26300
+hostMemoryGiB=127.91
+hostCpuName=AMD Ryzen 9 5950X 16-Core Processor
+hostCpuLogicalCores=32
+hostGpuNames=NVIDIA GeForce RTX 3090

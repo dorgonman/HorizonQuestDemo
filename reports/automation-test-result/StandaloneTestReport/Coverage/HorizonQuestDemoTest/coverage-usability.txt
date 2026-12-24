@@ -8,6 +8,6 @@ methods=0
 missing_modules=
 missing_sources=
 packages=1
-path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-65a4a8b103b34c95\cobertura.xml
+path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonQuestDemo\Package\Intermediate\JenkinsReports\cov\s-4dda559425444b45\cobertura.xml
 reason=expected-coverage-present
 status=usable
