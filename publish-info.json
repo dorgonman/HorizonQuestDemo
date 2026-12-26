@@ -1,6 +1,8 @@
 {
-  "publishDisplayName": "[build-pages] deploy-HorizonQuestDemo.5.9.0.292.nupkg-23",
-  "releaseVersion": "[build-pages] deploy-HorizonQuestDemo.5.9.0.292.nupkg-23",
-  "publishedAtUtc": "2026-12-24 08:14:48 UTC",
-  "publishedAtIso8601": "2026-12-24T08:14:48Z"
+  "packageId": "HorizonQuestDemo",
+  "packageVersion": "5.9.0.292",
+  "publishDisplayName": "[build-pages] deploy-HorizonQuestDemo.5.9.0.292.nupkg-24",
+  "publishedAtIso8601": "2026-12-26T06:53:32Z",
+  "publishedAtUtc": "2026-12-26 06:53:32 UTC",
+  "releaseVersion": "[build-pages] deploy-HorizonQuestDemo.5.9.0.292.nupkg-24"
 }
